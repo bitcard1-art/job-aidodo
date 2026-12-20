@@ -117,6 +117,7 @@
     applyStaticLang();
     renderPrinciples();
     renderChannels();
+    renderPool();
     if (state.interview) loadInterview();
     loadCases();
     loadRoadmap();
@@ -148,25 +149,39 @@
     if (r.ok && r.data && r.data.authenticated && r.data.member) state.member = r.data.member;
     else state.member = null;
   }
+  function reviewLoginHref() {
+    var base = location.href.split("#")[0];
+    return "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(base + "#reviews");
+  }
+  /** 정책: 리뷰 작성은 로그인한 통합회원만 — 비로그인은 작성 폼 대신 로그인 유도 카드를 보여 준다. */
+  function renderReviewGate() {
+    var form = $("reviewForm"), gate = $("reviewGate"), rl = $("reviewLogin");
+    var signed = Boolean(state.member);
+    if (form) form.hidden = !signed;
+    if (gate) gate.hidden = signed;
+    if (rl) rl.setAttribute("href", reviewLoginHref());
+  }
   function renderMember() {
     var strip = $("authStrip"), av = $("authAv"), name = $("authName"), sub = $("authSub"), login = $("authLogin"), top = $("topLogin");
-    if (!strip) return;
-    if (state.member) {
-      var label = state.member.name || state.member.email || "AIDODO";
-      strip.setAttribute("data-state", "signed");
-      if (av) av.textContent = String(label).slice(0, 1).toUpperCase();
-      if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authSignedName", { name: label }); }
-      if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authSignedSub"); }
-      if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job"); login.textContent = state.lang === "ko" ? "내 계정" : "My account"; }
-      if (top) { top.textContent = state.lang === "ko" ? "내 계정" : "My account"; }
-    } else {
-      strip.setAttribute("data-state", "guest");
-      if (av) av.textContent = "G";
-      if (name) { name.setAttribute("data-i18n", "authLoadingTitle"); name.textContent = state.lang === "ko" ? "AIDODO 통합회원 — 로그인 전" : t("authLoadingTitle"); }
-      if (sub) { sub.setAttribute("data-i18n", "authLoadingSub"); sub.textContent = state.lang === "ko" ? "Google OAuth 세션을 확인했습니다. 로그인하면 리뷰에 회원이 연결됩니다." : "Google OAuth session checked. Sign in to link reviews to your account."; }
-      if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(location.href)); login.textContent = t("authLogin"); }
-      if (top) top.textContent = t("navTopLogin");
+    if (strip) {
+      if (state.member) {
+        var label = state.member.name || state.member.email || "AIDODO";
+        strip.setAttribute("data-state", "signed");
+        if (av) av.textContent = String(label).slice(0, 1).toUpperCase();
+        if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authSignedName", { name: label }); }
+        if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authSignedSub"); }
+        if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job"); login.textContent = t("navMyAccount"); }
+        if (top) { top.textContent = t("navMyAccount"); }
+      } else {
+        strip.setAttribute("data-state", "guest");
+        if (av) av.textContent = "G";
+        if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authGuestTitle"); }
+        if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authGuestSub"); }
+        if (login) { login.setAttribute("href", reviewLoginHref()); login.textContent = t("authLogin"); }
+        if (top) top.textContent = t("navTopLogin");
+      }
     }
+    renderReviewGate();
   }
 
   /* ── cases ──────────────────────────────────────────── */
@@ -285,7 +300,12 @@
         if (rvS) rvS.value = c.situation;
         var target = $("reviews");
         if (target) target.scrollIntoView({ behavior: "smooth" });
-        var content = $("rvContent"); if (content) setTimeout(function () { content.focus(); }, 350);
+        renderReviewGate();
+        if (state.member) {
+          var content = $("rvContent"); if (content) setTimeout(function () { content.focus(); }, 350);
+        } else {
+          var gateLogin = $("reviewLogin"); if (gateLogin) setTimeout(function () { gateLogin.focus(); }, 350);
+        }
       });
     });
   }
@@ -362,6 +382,11 @@
     ev.preventDefault();
     var msg = $("reviewMsg");
     if (msg) msg.classList.add("hidden");
+    if (!state.member) {
+      renderReviewGate();
+      showMsg("reviewMsg", "err", t("revLoginRequired"));
+      return;
+    }
     var consent = $("rvConsent");
     if (consent && !consent.checked) { showMsg("reviewMsg", "err", t("revNeedConsent")); return; }
     var body = {
@@ -371,7 +396,7 @@
       title: ($("rvTitle").value || "").trim(),
       content: ($("rvContent").value || "").trim(),
       author_name: ($("rvAuthor").value || "").trim(),
-      lang: state.lang === "ko" ? "ko" : (state.lang === "en" ? "en" : "en")
+      lang: state.lang
     };
     var btn = $("reviewSubmit");
     if (btn) btn.disabled = true;
@@ -382,6 +407,10 @@
       var c = $("rvContent"), ti = $("rvTitle"); if (c) c.value = ""; if (ti) ti.value = "";
       state.reviewsLoaded = true;
       loadReviews();
+    } else if (r.status === 401) {
+      state.member = null;
+      renderMember();
+      showMsg("reviewMsg", "err", t("revLoginRequired"));
     } else if (r.status === 429) {
       showMsg("reviewMsg", "err", t("revRate"));
     } else {
@@ -397,16 +426,25 @@
   /* ── companies (read-only) ──────────────────────────── */
   function renderPool() {
     var el = $("compPool");
-    if (!el || !state.pool) return;
-    el.textContent = t("compPoolTpl", { c: fmt(state.pool.classified_total), r: fmt(state.pool.raw_total) });
+    var total = state.unifiedTotal || (state.pool && state.pool.unified_total) || 0;
+    var ub = (state.unified && state.unified.breakdown) || (state.pool && state.pool.unified_breakdown) || null;
+    if (el && total && ub) {
+      el.textContent = t("compPoolUnifiedTpl", {
+        total: fmt(total), short: liveShort(Number(total)),
+        overture: fmt(ub.overture_rows), stores: fmt(ub.stores), leads: fmt(ub.leads),
+        kr: fmt(ub.kr_companies), pub: fmt(ub.public_institutions), g2b: fmt(ub.g2b_awards)
+      });
+    }
     var sp = $("statPool");
-    if (sp) sp.textContent = liveShort(state.unifiedTotal) || "1억+";
+    if (sp) sp.textContent = liveShort(state.unifiedTotal) || "1.16억+";
   }
   /* ── 통합 DB 정본 실시간 총합 — /v1/public/stats.unified_total (어드민·aidodo.kr·kamf 와 같은 값) ── */
   var PUBLIC_STATS_URL = "https://api.aidodo.kr/v1/public/stats";
   function liveShort(n) {
     if (typeof n !== "number" || !isFinite(n)) return "";
     if (state.lang === "ko") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "억+" : Math.floor(n / 1e4).toLocaleString("ko-KR") + "만+";
+    if (state.lang === "ja") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "億+" : Math.floor(n / 1e4).toLocaleString("en-US") + "万+";
+    if (state.lang === "zh") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "亿+" : Math.floor(n / 1e4).toLocaleString("en-US") + "万+";
     return n >= 1e8 ? (Math.floor(n / 1e5) / 10).toFixed(1) + "M+" : Math.floor(n / 1e3) + "K+";
   }
   async function loadUnifiedPool() {
@@ -423,7 +461,8 @@
         var ub = (d.unified && d.unified.breakdown) || {};
         sp.title = "통합 DB 총합 " + fmt(state.unifiedTotal) + "건 = Overture " + fmt(ub.overture_rows) + " + 실시간 매장 " + fmt(ub.stores) + " + 발굴 리드 " + fmt(ub.leads) + " + 국내 중소기업 " + fmt(ub.kr_companies) + " + 공공기관 " + fmt(ub.public_institutions) + " + G2B " + fmt(ub.g2b_awards) + " · 60초마다 실시간 갱신";
       }
-    } catch (e) { /* 실패하면 1억+ 그대로 둔다 */ }
+      renderPool();
+    } catch (e) { /* 실패하면 기본 표기 유지 */ }
   }
   async function loadPool() {
     var r = await api("/v1/job/companies");
@@ -706,8 +745,15 @@
     });
     document.querySelectorAll("[data-rail-review]").forEach(function (a) {
       a.addEventListener("click", function () {
-        setTimeout(function () { var c = $("rvContent"); if (c) c.focus(); }, 350);
+        setTimeout(function () {
+          if (state.member) { var c = $("rvContent"); if (c) c.focus(); }
+          else { var g = $("reviewLogin"); if (g) g.focus(); }
+        }, 350);
       });
+    });
+    var aiBtn = $("aiChatBtn");
+    if (aiBtn) aiBtn.addEventListener("click", function () {
+      if (window.AIDODOCS && typeof window.AIDODOCS.open === "function") window.AIDODOCS.open();
     });
     // interview
     var ivb = $("ivBtn"); if (ivb) ivb.addEventListener("click", loadInterview);

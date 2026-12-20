@@ -1,6 +1,6 @@
 # job.aidodo.kr — AIDODO Global Job & Stay Hub
 
-> Global AI employment & stay case hub operated by KRSYS Inc. (AIDODO). Country- and visa-level work, stay and immigration cases with checked dates and official links, a live member experience review board, and read-only search over a 113M+ company/store DB. Stage 1 only: no direct employer–job-seeker connection yet (Stage 2 opens after legal review of job-placement licensing).
+> Global AI employment & stay case hub operated by KRSYS Inc. (AIDODO). Country- and visa-level work, stay and immigration cases with checked dates and official links, a live member experience review board, and read-only search over a 116M+ company/store DB. Stage 1 only: no direct employer–job-seeker connection yet (Stage 2 opens after legal review of job-placement licensing).
 
 ## Facts
 - Operator: 주식회사 케이알시스 (KRSYS Inc.), https://www.krsys.net — CEO & Chairman Youngdo Lee
@@ -8,7 +8,7 @@
 - Site: https://job.aidodo.kr/ (13th AIDODO site) · languages: ko, en, vi, ja, zh
 - API: https://api.aidodo.kr/v1/job/cases · /reviews · /companies · /principles · /roadmap · /health
 - Stage: 1 (live) — case DB, official help lines (1345, 1350, 1644-0644, each country's immigration service), experience reviews, company DB browsing only.
-- Stage 2 (locked until legal review): direct employer–job-seeker connection; POST /v1/job/connect returns 403 stage2_locked (JOB_STAGE2_ENABLED=false default).
+- Stage 2 (locked until legal review): direct employer–job-seeker connection; open-connection applications open in Stage 2 after legal review.
 - Fees: 0. AIDODO does not provide legal advice, paid job placement, or visa agency services.
 - Safety: PII auto-block (passport, alien registration, national ID, phone, bank account, email, card), illegal broker ad & defamation filter, rate limit, TRACE record.
 
