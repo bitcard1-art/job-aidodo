@@ -995,10 +995,6 @@
         }, 350);
       });
     });
-    var aiBtn = $("aiChatBtn");
-    if (aiBtn) aiBtn.addEventListener("click", function () {
-      if (window.AIDODOCS && typeof window.AIDODOCS.open === "function") window.AIDODOCS.open();
-    });
     // interview
     var ivb = $("ivBtn"); if (ivb) ivb.addEventListener("click", loadInterview);
     var ivc = $("ivCountry"); if (ivc) ivc.addEventListener("change", function () { state.interviewSel.country = this.value; if (state.interview) loadInterview(); });

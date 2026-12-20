@@ -392,8 +392,7 @@ window.JOB_I18N = {
       navMyAccount: "내 계정",
       authGuestSub: "아직 로그인하지 않았습니다. 통합회원으로 로그인하면 리뷰를 작성할 수 있습니다.",
       countryKR: "🇰🇷 한국", countryUS: "🇺🇸 미국", countryJP: "🇯🇵 일본", countryDE: "🇩🇪 독일", countryAU: "🇦🇺 호주", countryVN: "🇻🇳 베트남",
-      aiChatBtn: "AI 상담", railAccountLink: "통합회원 (cloud)",
-      aiChatNote: "Job 전담 상담 AI — 제12본부 윤지호 본부장·이다은·정민재 판크 연동", aiChatAll: "전체 상담 화면",
+      railAccountLink: "통합회원 (cloud)",
       footCopyright: "© 주식회사 케이알시스 (KRSYS Inc.) · AIDODO · job.aidodo.kr",
       compPoolUnifiedTpl: "통합 DB 정본 {total}건 ({short}) · Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + 나라장터 낙찰 {g2b} · 60초마다 갱신"
     },
@@ -406,8 +405,7 @@ window.JOB_I18N = {
       navMyAccount: "My account",
       authGuestSub: "You are not signed in. Sign in with your AIDODO account to write a review.",
       countryKR: "🇰🇷 South Korea", countryUS: "🇺🇸 United States", countryJP: "🇯🇵 Japan", countryDE: "🇩🇪 Germany", countryAU: "🇦🇺 Australia", countryVN: "🇻🇳 Vietnam",
-      aiChatBtn: "AI chat", railAccountLink: "AIDODO account (cloud)",
-      aiChatNote: "Job-dedicated support AI — linked with Division 12 PANC cards (Head Yun Ji-ho · Lee Da-eun · Jeong Min-jae)", aiChatAll: "Full consultation screen",
+      railAccountLink: "AIDODO account (cloud)",
       footCopyright: "© KRSYS Inc. · AIDODO · job.aidodo.kr",
       compPoolUnifiedTpl: "Unified DB total {total} ({short}) · Overture {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B awards {g2b} · refreshed every 60s"
     },
@@ -420,8 +418,7 @@ window.JOB_I18N = {
       navMyAccount: "Tài khoản của tôi",
       authGuestSub: "Bạn chưa đăng nhập. Đăng nhập tài khoản AIDODO để viết đánh giá.",
       countryKR: "🇰🇷 Hàn Quốc", countryUS: "🇺🇸 Hoa Kỳ", countryJP: "🇯🇵 Nhật Bản", countryDE: "🇩🇪 Đức", countryAU: "🇦🇺 Úc", countryVN: "🇻🇳 Việt Nam",
-      aiChatBtn: "AI tư vấn", railAccountLink: "Tài khoản AIDODO (cloud)",
-      aiChatNote: "AI tư vấn riêng của Job — liên kết thẻ PANC Ban 12 (Trưởng ban Yun Ji-ho · Lee Da-eun · Jeong Min-jae)", aiChatAll: "Màn hình tư vấn đầy đủ",
+      railAccountLink: "Tài khoản AIDODO (cloud)",
       footCopyright: "© Công ty KRSYS (KRSYS Inc.) · AIDODO · job.aidodo.kr",
       compPoolUnifiedTpl: "Tổng CSDL hợp nhất {total} ({short}) · Overture {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + trúng thầu G2B {g2b} · cập nhật mỗi 60 giây"
     },
@@ -434,8 +431,7 @@ window.JOB_I18N = {
       navMyAccount: "マイアカウント",
       authGuestSub: "まだログインしていません。統合会員でログインするとレビューを書けます。",
       countryKR: "🇰🇷 韓国", countryUS: "🇺🇸 アメリカ", countryJP: "🇯🇵 日本", countryDE: "🇩🇪 ドイツ", countryAU: "🇦🇺 オーストラリア", countryVN: "🇻🇳 ベトナム",
-      aiChatBtn: "AI 相談", railAccountLink: "統合会員 (cloud)",
-      aiChatNote: "Job専任相談AI — 第12本部のPANC（Yun Ji-ho本部長・Lee Da-eun・Jeong Min-jae）連携", aiChatAll: "全体相談画面",
+      railAccountLink: "統合会員 (cloud)",
       footCopyright: "© 株式会社ケイアルシス (KRSYS Inc.) · AIDODO · job.aidodo.kr",
       compPoolUnifiedTpl: "統合DB正本 {total}件（{short}）· Overture {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ ナラジャンマクター落札 {g2b} · 60秒ごとに更新"
     },
@@ -448,8 +444,7 @@ window.JOB_I18N = {
       navMyAccount: "我的账户",
       authGuestSub: "您尚未登录。登录统一会员后即可写评价。",
       countryKR: "🇰🇷 韩国", countryUS: "🇺🇸 美国", countryJP: "🇯🇵 日本", countryDE: "🇩🇪 德国", countryAU: "🇦🇺 澳大利亚", countryVN: "🇻🇳 越南",
-      aiChatBtn: "AI 咨询", railAccountLink: "统一会员 (cloud)",
-      aiChatNote: "Job 专属咨询 AI — 联动第12本部 PANC（Yun Ji-ho 本部长 · Lee Da-eun · Jeong Min-jae）", aiChatAll: "完整咨询界面",
+      railAccountLink: "统一会员 (cloud)",
       footCopyright: "© KRSYS Inc. · AIDODO · job.aidodo.kr",
       compPoolUnifiedTpl: "统一数据库正本 {total} 条（{short}）· Overture {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + 韩国采购厅中标 {g2b} · 每 60 秒刷新"
     }
