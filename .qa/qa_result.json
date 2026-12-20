@@ -1,0 +1,327 @@
+{
+  "base": "http://127.0.0.1:8899",
+  "passed": 64,
+  "total": 64,
+  "results": [
+    {
+      "name": "[desktop] 사례 25건 로드",
+      "ok": true,
+      "detail": "cards=25"
+    },
+    {
+      "name": "[desktop] 국가 칩 7개(전체+6)",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "[desktop] 상황 칩 6개(전체+5)",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "[desktop] 가로 넘침 0 (초기)",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "[desktop] ☰ 버튼 보임",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] ☰ 서랍 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 서랍에 KAMF·Pay·Pro·Trade 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 서랍 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 국가 필터 KR = 8건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 상황 필터 checklist → 안산 체크리스트",
+      "ok": true,
+      "detail": "안산출입국·외국인사무소 방문 체크리스트 — 두려워하지 않아도 되는 이유"
+    },
+    {
+      "name": "[desktop] 상세 펼침 + 하이코리아 공식 링크 + 기준일",
+      "ok": true,
+      "detail": "확인 기준일 2026-12-20"
+    },
+    {
+      "name": "[desktop] 사례 검색 ESTA",
+      "ok": true,
+      "detail": "🇺🇸 ESTA (VWP) 무비자 주의 미국 ESTA 무비자 — 90일 관광·상용만, 일하면 안 됩니다  비자"
+    },
+    {
+      "name": "[desktop] 빠른 칩 안산 → 안산 사례",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 로드맵 3단계 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 2단계 잠금 카드 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 10단계 프로세스",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 연결 신청 폼 없음(1단계 잠금)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 5대 원칙 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 리뷰 PII 자동 차단 오류 표시",
+      "ok": true,
+      "detail": "등록할 수 없습니다: 개인정보(여권번호, 전화번호, 계좌번호) 패턴이 포함되어 저장할 수 없습니다. 번호·주소는 지우고 경험만 적어 주세요."
+    },
+    {
+      "name": "[desktop] PII 원문 응답 미노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 리뷰 등록·목록 표시",
+      "ok": true,
+      "detail": "🇰🇷 E-9 출입국 방문 desktop 현장 점검 리뷰  desktop 점검: 하이코리아에서 비회원 예약 후 안산출입국 다녀왔습니다. 20분 만"
+    },
+    {
+      "name": "[desktop] 도움됐어요 +1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 기업 검색 결과 + 풀 표기",
+      "ok": true,
+      "detail": "분류 인덱스 85,008,330 · 원천 116,034,841"
+    },
+    {
+      "name": "[desktop] 통합회원 OAuth 스트립 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] EN 전환 (hero + 사례 재로드)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] VI 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] JA 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] ZH 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 가로 넘침 0 (최종)",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "[desktop] 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 페이지 예외 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 실패 요청(자사) 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 사례 25건 로드",
+      "ok": true,
+      "detail": "cards=25"
+    },
+    {
+      "name": "[mobile] 국가 칩 7개(전체+6)",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "[mobile] 상황 칩 6개(전체+5)",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "[mobile] 가로 넘침 0 (초기)",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "[mobile] ☰ 버튼 보임",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] ☰ 서랍 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 서랍에 KAMF·Pay·Pro·Trade 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 서랍 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 국가 필터 KR = 8건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 상황 필터 checklist → 안산 체크리스트",
+      "ok": true,
+      "detail": "안산출입국·외국인사무소 방문 체크리스트 — 두려워하지 않아도 되는 이유"
+    },
+    {
+      "name": "[mobile] 상세 펼침 + 하이코리아 공식 링크 + 기준일",
+      "ok": true,
+      "detail": "확인 기준일 2026-12-20"
+    },
+    {
+      "name": "[mobile] 사례 검색 ESTA",
+      "ok": true,
+      "detail": "🇺🇸 ESTA (VWP) 무비자 주의 미국 ESTA 무비자 — 90일 관광·상용만, 일하면 안 됩니다  비자"
+    },
+    {
+      "name": "[mobile] 빠른 칩 안산 → 안산 사례",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 로드맵 3단계 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 2단계 잠금 카드 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 10단계 프로세스",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 연결 신청 폼 없음(1단계 잠금)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 5대 원칙 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 리뷰 PII 자동 차단 오류 표시",
+      "ok": true,
+      "detail": "등록할 수 없습니다: 개인정보(여권번호, 전화번호, 계좌번호) 패턴이 포함되어 저장할 수 없습니다. 번호·주소는 지우고 경험만 적어 주세요."
+    },
+    {
+      "name": "[mobile] PII 원문 응답 미노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 리뷰 등록·목록 표시",
+      "ok": true,
+      "detail": "E-9 출입국 방문 desktop 현장 점검 리뷰  desktop 점검: 하이코리아에서 비회원 예약 후 안산출입국 다녀왔습니다. 20분 만에 끝"
+    },
+    {
+      "name": "[mobile] 도움됐어요 +1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 기업 검색 결과 + 풀 표기",
+      "ok": true,
+      "detail": "분류 인덱스 85,008,330 · 원천 116,034,841"
+    },
+    {
+      "name": "[mobile] 통합회원 OAuth 스트립 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] EN 전환 (hero + 사례 재로드)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] VI 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] JA 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] ZH 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 가로 넘침 0 (최종)",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "[mobile] 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 페이지 예외 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 실패 요청(자사) 0",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

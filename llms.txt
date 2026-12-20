@@ -1,0 +1,26 @@
+# job.aidodo.kr — AIDODO Global Job & Stay Hub
+
+> Global AI employment & stay case hub operated by KRSYS Inc. (AIDODO). Country- and visa-level work, stay and immigration cases with checked dates and official links, a live member experience review board, and read-only search over a 113M+ company/store DB. Stage 1 only: no direct employer–job-seeker connection yet (Stage 2 opens after legal review of job-placement licensing).
+
+## Facts
+- Operator: 주식회사 케이알시스 (KRSYS Inc.), https://www.krsys.net — CEO & Chairman Youngdo Lee
+- Business registration: 214-87-82859 · HQ: B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do 14322, Republic of Korea · +82-2-1544-7668 · cs@krsys.net
+- Site: https://job.aidodo.kr/ (13th AIDODO site) · languages: ko, en, vi, ja, zh
+- API: https://api.aidodo.kr/v1/job/cases · /reviews · /companies · /principles · /roadmap · /health
+- Stage: 1 (live) — case DB, official help lines (1345, 1350, 1644-0644, each country's immigration service), experience reviews, company DB browsing only.
+- Stage 2 (locked until legal review): direct employer–job-seeker connection; POST /v1/job/connect returns 403 stage2_locked (JOB_STAGE2_ENABLED=false default).
+- Fees: 0. AIDODO does not provide legal advice, paid job placement, or visa agency services.
+- Safety: PII auto-block (passport, alien registration, national ID, phone, bank account, email, card), illegal broker ad & defamation filter, rate limit, TRACE record.
+
+## Cases (checked 2026-12-20)
+- KR: E-9 EPS, alien registration within 90 days, Ansan Immigration Office checklist (HiKorea reservation required), workplace change, 6-month re-entry bar, E-8 seasonal work, HiKorea reservation steps, free help lines 1345 / 1644-0644 / 1350 / 132.
+- US: ESTA (90 days, no work), H-1B, H-2A / H-2B.
+- JP: Specified Skilled Worker (i) / (ii), Technical Intern → SSW, city registration within 14 days.
+- DE: Opportunity Card (Chancenkarte, §20a), EU Blue Card (2026: €50,700 / €45,934.20), skilled worker §18a/18b.
+- AU: Working Holiday 417, Skills in Demand 482, TFN/Super/Fair Work.
+- VN: work permit (Decree 219/2025/ND-CP), 45-day visa-free (visit only), e-visa 90 days, TRC.
+
+## AI assistants
+- MCP (AIDODO): https://api.aidodo.kr/mcp
+- Official docs: https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt
+- Family: KAMF (kamf.aidodo.kr), Pay (pay.aidodo.kr), Pro (pro.aidodo.kr), Trade (trade.aidodo.kr), CS (cs.aidodo.kr)

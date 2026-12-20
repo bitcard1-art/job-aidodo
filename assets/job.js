@@ -1,0 +1,534 @@
+/* job.aidodo.kr — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 (1단계: 사례·공식 창구·리뷰·기업 DB 조회 전용) */
+(function () {
+  "use strict";
+
+  var LANGS = ["ko", "en", "vi", "ja", "zh"];
+  var I18N = window.JOB_I18N || {};
+  var params = new URLSearchParams(location.search);
+
+  function resolveApi() {
+    var p = params.get("api");
+    if (p && (/^https:\/\/api\.aidodo\.kr$/.test(p) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(p))) return p.replace(/\/+$/, "");
+    return "https://api.aidodo.kr";
+  }
+  var API = resolveApi();
+
+  var state = {
+    lang: "ko",
+    cases: [],
+    caseMeta: null,
+    caseFilters: { country: "", situation: "", q: "" },
+    expanded: {},
+    reviews: [],
+    reviewTotal: 0,
+    reviewsLoaded: false,
+    helpfulDone: {},
+    roadmap: null,
+    pool: null,
+    member: null,
+    reviewCountryFilter: "",
+    reviewSitFilter: "",
+    reviewSort: "recent",
+    reviewQ: ""
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function t(key, vars) {
+    var dict = I18N[state.lang] || I18N.en || {};
+    var s = dict[key];
+    if (s === undefined) s = (I18N.en || {})[key];
+    if (s === undefined) s = (I18N.ko || {})[key];
+    if (s === undefined) return key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]); });
+    return s;
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({ accept: "application/json" }, opts.headers || {});
+    if (opts.body !== undefined) headers["content-type"] = "application/json";
+    try {
+      var res = await fetch(API + path, {
+        method: opts.method || "GET",
+        headers: headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        credentials: "include"
+      });
+      var data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      return { ok: res.ok, status: res.status, data: data || {} };
+    } catch (e) {
+      return { ok: false, status: 0, data: {}, networkError: true };
+    }
+  }
+
+  /* ── drawer ─────────────────────────────────────────── */
+  function openRail() {
+    var r = $("jobRail"), v = $("railVeil"), b = $("railOpen");
+    if (r) r.classList.add("open");
+    if (v) v.classList.remove("hidden");
+    if (b) b.setAttribute("aria-expanded", "true");
+  }
+  function closeRail() {
+    var r = $("jobRail"), v = $("railVeil"), b = $("railOpen");
+    if (r) r.classList.remove("open");
+    if (v) v.classList.add("hidden");
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+
+  /* ── language ───────────────────────────────────────── */
+  function applyStaticLang() {
+    document.documentElement.lang = state.lang;
+    var sel = $("langSelect");
+    if (sel) sel.value = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      var dict = I18N[state.lang] || {};
+      var v = dict[k];
+      if (v === undefined) v = (I18N.en || {})[k];
+      if (v === undefined) return;
+      el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      var dict = I18N[state.lang] || {};
+      var v = dict[k];
+      if (v === undefined) v = (I18N.en || {})[k];
+      if (v !== undefined) el.setAttribute("placeholder", v);
+    });
+  }
+  function applyLang(lang) {
+    state.lang = LANGS.indexOf(lang) >= 0 ? lang : "ko";
+    try { localStorage.setItem("job_lang", state.lang); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("lang", state.lang);
+      history.replaceState(null, "", u.toString());
+    } catch (e) {}
+    applyStaticLang();
+    renderPrinciples();
+    loadCases();
+    loadRoadmap();
+    if (state.reviewsLoaded) loadReviews();
+    renderMember();
+  }
+
+  /* ── principles ─────────────────────────────────────── */
+  function renderPrinciples() {
+    var box = $("principleList");
+    if (!box) return;
+    var html = "";
+    for (var i = 1; i <= 5; i += 1) {
+      html += '<div class="info"><span class="pill gold">0' + i + '</span><h3>' + esc(t("pri" + i + "t")) + '</h3><p>' + esc(t("pri" + i + "d")) + '</p></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ── auth strip ─────────────────────────────────────── */
+  async function loadSession() {
+    try {
+      var acc = window.aidodoAccount;
+      if (acc && acc.getSession) {
+        var cur = acc.getSession();
+        if (cur && cur.authenticated) { state.member = cur.member || cur; return; }
+      }
+    } catch (e) {}
+    var r = await api("/v1/account/session?probe=1");
+    if (r.ok && r.data && r.data.authenticated && r.data.member) state.member = r.data.member;
+    else state.member = null;
+  }
+  function renderMember() {
+    var strip = $("authStrip"), av = $("authAv"), name = $("authName"), sub = $("authSub"), login = $("authLogin"), top = $("topLogin");
+    if (!strip) return;
+    if (state.member) {
+      var label = state.member.name || state.member.email || "AIDODO";
+      strip.setAttribute("data-state", "signed");
+      if (av) av.textContent = String(label).slice(0, 1).toUpperCase();
+      if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authSignedName", { name: label }); }
+      if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authSignedSub"); }
+      if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job"); login.textContent = state.lang === "ko" ? "내 계정" : "My account"; }
+      if (top) { top.textContent = state.lang === "ko" ? "내 계정" : "My account"; }
+    } else {
+      strip.setAttribute("data-state", "guest");
+      if (av) av.textContent = "G";
+      if (name) { name.setAttribute("data-i18n", "authLoadingTitle"); name.textContent = state.lang === "ko" ? "AIDODO 통합회원 — 로그인 전" : t("authLoadingTitle"); }
+      if (sub) { sub.setAttribute("data-i18n", "authLoadingSub"); sub.textContent = state.lang === "ko" ? "Google OAuth 세션을 확인했습니다. 로그인하면 리뷰에 회원이 연결됩니다." : "Google OAuth session checked. Sign in to link reviews to your account."; }
+      if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(location.href)); login.textContent = t("authLogin"); }
+      if (top) top.textContent = t("navTopLogin");
+    }
+  }
+
+  /* ── cases ──────────────────────────────────────────── */
+  async function loadCases() {
+    var f = state.caseFilters;
+    var qs = new URLSearchParams();
+    qs.set("lang", state.lang);
+    if (f.country) qs.set("country", f.country);
+    if (f.situation) qs.set("situation", f.situation);
+    if (f.q) qs.set("q", f.q);
+    var listEl = $("caseList");
+    if (listEl && !state.cases.length) listEl.innerHTML = '<p class="case-empty">' + esc(t("casesLoading")) + '</p>';
+    var r = await api("/v1/job/cases?" + qs.toString());
+    if (!r.ok || !r.data || !r.data.ok) {
+      if (listEl) listEl.innerHTML = '<div class="case-empty">' + esc(t("caseError")) + ' <button class="btn sm" type="button" id="caseRetry">' + esc(t("retry")) + '</button></div>';
+      var rb = $("caseRetry"); if (rb) rb.addEventListener("click", loadCases);
+      return;
+    }
+    state.cases = r.data.cases || [];
+    state.caseMeta = r.data.meta || state.caseMeta;
+    var total = r.data.total || state.cases.length;
+    var sc = $("statCases"); if (sc) sc.textContent = String(total);
+    var cc = $("caseCount"); if (cc) cc.textContent = t("revCountTpl", { n: r.data.count !== undefined ? r.data.count : state.cases.length });
+    renderCaseChips();
+    renderCases();
+  }
+  function renderCaseChips() {
+    var meta = state.caseMeta; if (!meta) return;
+    var cBox = $("countryChips"), sBox = $("situationChips");
+    if (cBox) {
+      var ch = '<button type="button" class="fchip" data-country="" aria-pressed="' + (state.caseFilters.country === "" ? "true" : "false") + '">' + esc(t("filterAll")) + '</button>';
+      (meta.countries || []).forEach(function (c) {
+        ch += '<button type="button" class="fchip" data-country="' + esc(c.code) + '" aria-pressed="' + (state.caseFilters.country === c.code ? "true" : "false") + '">' + esc(c.flag || "") + ' ' + esc(c.name) + '<small>' + esc(c.count) + '</small></button>';
+      });
+      cBox.innerHTML = ch;
+      cBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.caseFilters.country = this.getAttribute("data-country") || ""; loadCases(); });
+      });
+    }
+    if (sBox) {
+      var sh = '<button type="button" class="fchip" data-situation="" aria-pressed="' + (state.caseFilters.situation === "" ? "true" : "false") + '">' + esc(t("filterAll")) + '</button>';
+      (meta.situations || []).forEach(function (s) {
+        sh += '<button type="button" class="fchip" data-situation="' + esc(s.key) + '" aria-pressed="' + (state.caseFilters.situation === s.key ? "true" : "false") + '">' + esc(s.label) + '<small>' + esc(s.count) + '</small></button>';
+      });
+      sBox.innerHTML = sh;
+      sBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.caseFilters.situation = this.getAttribute("data-situation") || ""; loadCases(); });
+      });
+    }
+  }
+  function countryName(code) {
+    var list = (state.caseMeta && state.caseMeta.countries) || [];
+    for (var i = 0; i < list.length; i += 1) if (list[i].code === code) return { flag: list[i].flag || "", name: list[i].name || code };
+    return { flag: "", name: code === "GLOBAL" ? t("optOther") : code };
+  }
+  function situationName(key) {
+    var list = (state.caseMeta && state.caseMeta.situations) || [];
+    for (var i = 0; i < list.length; i += 1) if (list[i].key === key) return list[i].label || key;
+    var m = { immigration_office: "sitImmigration", visa_application: "sitVisa", local_work: "sitWork", visa_free_warning: "sitVisaFree", checklist: "sitChecklist" };
+    return m[key] ? t(m[key]) : key;
+  }
+  function renderCases() {
+    var listEl = $("caseList"), empty = $("caseEmpty");
+    if (!listEl) return;
+    if (!state.cases.length) {
+      listEl.innerHTML = "";
+      if (empty) empty.classList.remove("hidden");
+      return;
+    }
+    if (empty) empty.classList.add("hidden");
+    var html = "";
+    state.cases.forEach(function (c) {
+      var cn = countryName(c.country);
+      var open = Boolean(state.expanded[c.id]);
+      html += '<article class="case-card' + (open ? " open" : "") + '" data-id="' + esc(c.id) + '">';
+      html += '<div class="case-top"><span class="case-flag">' + esc(cn.flag) + '</span><span class="pill blue">' + esc(c.visa) + '</span><span class="pill gray">' + esc(situationName(c.situation)) + '</span></div>';
+      html += '<h3 class="case-title">' + esc(c.title) + '</h3>';
+      html += '<p class="case-sum">' + esc(c.summary) + '</p>';
+      if (open) {
+        html += '<div class="case-detail">';
+        if (c.steps && c.steps.length) {
+          html += '<div><p class="case-h">' + esc(t("lblSteps")) + '</p><ol class="case-ol">' + c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ol></div>';
+        }
+        if (c.documents && c.documents.length) {
+          html += '<div><p class="case-h">' + esc(t("lblDocs")) + '</p><ul class="case-ul">' + c.documents.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join("") + '</ul></div>';
+        }
+        if (c.cautions && c.cautions.length) {
+          html += '<div><p class="case-h">' + esc(t("lblCautions")) + '</p><ul class="case-ul case-caution">' + c.cautions.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join("") + '</ul></div>';
+        }
+        if (c.official_links && c.official_links.length) {
+          html += '<div><p class="case-h">' + esc(t("lblLinks")) + '</p><div class="case-links">' + c.official_links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join("") + '</div></div>';
+        }
+        html += '</div>';
+      }
+      html += '<div class="case-foot"><span class="case-checked">' + esc(t("lblChecked")) + ' ' + esc(c.checked_at || "") + '</span><div class="case-actions">';
+      html += '<button type="button" class="btn sm" data-toggle="' + esc(c.id) + '">' + esc(open ? t("btnClose") : t("btnDetail")) + '</button>';
+      html += '<button type="button" class="btn sm primary" data-review-case="' + esc(c.id) + '">' + esc(t("btnWriteReview")) + '</button>';
+      html += '</div></div></article>';
+    });
+    listEl.innerHTML = html;
+    listEl.querySelectorAll("[data-toggle]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = this.getAttribute("data-toggle");
+        state.expanded[id] = !state.expanded[id];
+        renderCases();
+      });
+    });
+    listEl.querySelectorAll("[data-review-case]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = this.getAttribute("data-review-case");
+        var c = state.cases.filter(function (x) { return x.id === id; })[0];
+        if (!c) return;
+        var rvC = $("rvCountry"), rvV = $("rvVisa"), rvS = $("rvSituation");
+        if (rvC) rvC.value = c.country;
+        if (rvV) rvV.value = c.visa;
+        if (rvS) rvS.value = c.situation;
+        var target = $("reviews");
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        var content = $("rvContent"); if (content) setTimeout(function () { content.focus(); }, 350);
+      });
+    });
+  }
+
+  /* ── reviews ────────────────────────────────────────── */
+  async function loadReviews() {
+    var qs = new URLSearchParams();
+    qs.set("lang", state.lang);
+    if (state.reviewCountryFilter) qs.set("country", state.reviewCountryFilter);
+    if (state.reviewSitFilter) qs.set("situation", state.reviewSitFilter);
+    if (state.reviewQ) qs.set("q", state.reviewQ);
+    qs.set("sort", state.reviewSort);
+    qs.set("limit", "30");
+    var listEl = $("reviewList");
+    if (listEl && !state.reviewsLoaded) listEl.innerHTML = '<p class="review-empty">' + esc(t("revLoading")) + '</p>';
+    var r = await api("/v1/job/reviews?" + qs.toString());
+    state.reviewsLoaded = true;
+    if (!r.ok || !r.data || !r.data.ok) {
+      if (listEl) listEl.innerHTML = '<p class="review-empty">' + esc(t("caseError")) + '</p>';
+      return;
+    }
+    state.reviews = r.data.reviews || [];
+    state.reviewTotal = r.data.total || 0;
+    var rc = $("reviewCount"); if (rc) rc.textContent = t("revCountTpl", { n: state.reviewTotal });
+    renderReviews();
+  }
+  function renderReviews() {
+    var listEl = $("reviewList");
+    if (!listEl) return;
+    if (!state.reviews.length) {
+      listEl.innerHTML = '<p class="review-empty">' + esc(t("revEmpty")) + '</p>';
+      return;
+    }
+    var html = "";
+    state.reviews.forEach(function (rv) {
+      var cn = countryName(rv.country);
+      var done = state.helpfulDone[rv.id];
+      html += '<article class="review-item" data-id="' + esc(rv.id) + '">';
+      html += '<div class="review-top"><span>' + esc(cn.flag) + '</span><span class="pill blue">' + esc(rv.visa) + '</span><span class="pill gray">' + esc(situationName(rv.situation)) + '</span>' + (rv.member_attached ? '<span class="pill green">' + esc(t("revAttached")) + '</span>' : '') + '</div>';
+      if (rv.title) html += '<h3 class="review-title">' + esc(rv.title) + '</h3>';
+      html += '<p class="review-content">' + esc(rv.content) + '</p>';
+      html += '<div class="review-meta"><span class="who">' + esc(rv.author_name || "") + '</span><span>' + esc((rv.created_at || "").slice(0, 10)) + '</span>';
+      html += '<button type="button" class="helpful-btn" data-helpful="' + esc(rv.id) + '"' + (done ? ' disabled' : '') + '>' + esc(done ? t("revHelpfulDone") : t("revHelpful")) + ' · <b class="hc">' + esc(rv.helpful_count || 0) + '</b></button>';
+      html += '</div></article>';
+    });
+    listEl.innerHTML = html;
+    listEl.querySelectorAll("[data-helpful]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var id = this.getAttribute("data-helpful");
+        this.disabled = true;
+        var res = await api("/v1/job/reviews/" + encodeURIComponent(id) + "/helpful", { method: "POST" });
+        if (res.ok && res.data && res.data.ok) {
+          state.helpfulDone[id] = true;
+          state.reviews = state.reviews.map(function (x) {
+            if (x.id === id) x = Object.assign({}, x, { helpful_count: res.data.helpful_count });
+            return x;
+          });
+          renderReviews();
+        } else {
+          this.disabled = false;
+          showMsg("reviewMsg", "err", t("revRate"));
+        }
+      });
+    });
+  }
+  function showMsg(id, kind, text) {
+    var box = $(id);
+    if (!box) return;
+    box.className = "form-msg " + kind;
+    box.textContent = text;
+    box.classList.remove("hidden");
+  }
+  async function submitReview(ev) {
+    ev.preventDefault();
+    var msg = $("reviewMsg");
+    if (msg) msg.classList.add("hidden");
+    var consent = $("rvConsent");
+    if (consent && !consent.checked) { showMsg("reviewMsg", "err", t("revNeedConsent")); return; }
+    var body = {
+      country: $("rvCountry").value,
+      visa: ($("rvVisa").value || "").trim(),
+      situation: $("rvSituation").value,
+      title: ($("rvTitle").value || "").trim(),
+      content: ($("rvContent").value || "").trim(),
+      author_name: ($("rvAuthor").value || "").trim(),
+      lang: state.lang === "ko" ? "ko" : (state.lang === "en" ? "en" : "en")
+    };
+    var btn = $("reviewSubmit");
+    if (btn) btn.disabled = true;
+    var r = await api("/v1/job/reviews", { method: "POST", body: body });
+    if (btn) btn.disabled = false;
+    if (r.ok && r.data && r.data.ok) {
+      showMsg("reviewMsg", "ok", t("revSuccess"));
+      var c = $("rvContent"), ti = $("rvTitle"); if (c) c.value = ""; if (ti) ti.value = "";
+      state.reviewsLoaded = true;
+      loadReviews();
+    } else if (r.status === 429) {
+      showMsg("reviewMsg", "err", t("revRate"));
+    } else {
+      var reason = "";
+      if (state.lang === "ko") reason = r.data.reason || "";
+      else reason = r.data.reason_en || r.data.reason || "";
+      if (!reason && r.data && r.data.fields) reason = Object.keys(r.data.fields).map(function (k) { return k + ": " + r.data.fields[k]; }).join(", ");
+      if (!reason && r.data && r.data.error) reason = r.data.error;
+      showMsg("reviewMsg", "err", t("revErrorPrefix") + (reason || "error"));
+    }
+  }
+
+  /* ── companies (read-only) ──────────────────────────── */
+  function renderPool() {
+    var el = $("compPool");
+    if (!el || !state.pool) return;
+    el.textContent = t("compPoolTpl", { c: fmt(state.pool.classified_total), r: fmt(state.pool.raw_total) });
+    var sp = $("statPool");
+    if (sp) sp.textContent = "1.13억";
+  }
+  async function loadPool() {
+    var r = await api("/v1/job/companies");
+    if (r.ok && r.data && r.data.pool) { state.pool = r.data.pool; renderPool(); }
+  }
+  async function searchCompanies() {
+    var q = ($("compSearch").value || "").trim();
+    var country = ($("compCountry").value || "");
+    var listEl = $("companyList");
+    if (!listEl) return;
+    if (q.length < 2) { listEl.innerHTML = '<p class="review-empty">' + esc(t("compNeedQuery")) + '</p>'; return; }
+    listEl.innerHTML = '<p class="review-empty">' + esc(t("compLoading")) + '</p>';
+    var qs = new URLSearchParams();
+    qs.set("q", q);
+    if (country) qs.set("country", country);
+    qs.set("limit", "8");
+    var r = await api("/v1/job/companies?" + qs.toString());
+    if (!r.ok || !r.data || !r.data.ok) { listEl.innerHTML = '<p class="review-empty">' + esc(t("caseError")) + '</p>'; return; }
+    if (r.data.pool) { state.pool = r.data.pool; renderPool(); }
+    var items = r.data.items || [];
+    if (!items.length) { listEl.innerHTML = '<p class="review-empty">' + esc(t("compEmpty")) + '</p>'; return; }
+    listEl.innerHTML = items.map(function (c) {
+      var cn = countryName(c.country || "");
+      return '<div class="company-item"><b>' + esc(c.name) + '</b><span class="cmeta"><span class="pill gray">' + esc(cn.flag) + ' ' + esc(cn.name) + '</span>' + (c.category ? '<span class="pill">' + esc(c.category) + '</span>' : '') + (c.badge ? '<span class="pill blue">' + esc(c.badge) + '</span>' : '') + (c.city ? '<span>' + esc(c.city) + '</span>' : '') + '</span></div>';
+    }).join("");
+  }
+
+  /* ── roadmap ────────────────────────────────────────── */
+  async function loadRoadmap() {
+    var stageBox = $("stageCards"), procBox = $("processList");
+    if (!stageBox) return;
+    if (!state.roadmap) stageBox.innerHTML = '<p class="review-empty">' + esc(t("mapLoading")) + '</p>';
+    var r = await api("/v1/job/roadmap?lang=" + encodeURIComponent(state.lang));
+    if (!r.ok || !r.data || !r.data.ok) {
+      stageBox.innerHTML = '<p class="review-empty">' + esc(t("caseError")) + '</p>';
+      return;
+    }
+    state.roadmap = r.data;
+    var sh = "";
+    (r.data.stages || []).forEach(function (s) {
+      var live = s.status === "live";
+      sh += '<div class="stage-card ' + (live ? "is-live" : "is-locked") + '">';
+      sh += '<span class="stage-badge">' + esc(live ? t("mapStage1") : t("mapStageLocked")) + '</span>';
+      sh += '<h3>' + esc(s.title) + '</h3>';
+      sh += '<p>' + esc(s.summary) + '</p>';
+      if (s.items && s.items.length) sh += '<ul>' + s.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join("") + '</ul>';
+      sh += '</div>';
+    });
+    stageBox.innerHTML = sh;
+    if (procBox) {
+      procBox.innerHTML = (r.data.process || []).map(function (p) {
+        return '<li><span class="pn">' + esc(p.n) + '</span><b>' + esc(p.title) + '</b><span>' + esc(p.desc) + '</span></li>';
+      }).join("");
+    }
+  }
+
+  /* ── init ───────────────────────────────────────────── */
+  function bind() {
+    var ro = $("railOpen"); if (ro) ro.addEventListener("click", function () { var r = $("jobRail"); if (r && r.classList.contains("open")) closeRail(); else openRail(); });
+    document.querySelectorAll("[data-rail-close]").forEach(function (el) { el.addEventListener("click", closeRail); });
+    var sel = $("langSelect"); if (sel) sel.addEventListener("change", function () { applyLang(this.value); });
+
+    var cs = $("caseSearch");
+    var timer = null;
+    if (cs) cs.addEventListener("input", function () {
+      var v = this.value.trim();
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.caseFilters.q = v; loadCases(); }, 280);
+    });
+    document.querySelectorAll("[data-quick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var parts = (this.getAttribute("data-quick") || "").split("|");
+        state.caseFilters.country = parts[0] || "";
+        state.caseFilters.q = parts[1] || "";
+        var csEl = $("caseSearch"); if (csEl) csEl.value = state.caseFilters.q;
+        var target = $("cases"); if (target) target.scrollIntoView({ behavior: "smooth" });
+        loadCases();
+      });
+    });
+
+    var rs = $("reviewSearch");
+    if (rs) rs.addEventListener("input", function () {
+      var v = this.value.trim();
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.reviewQ = v; loadReviews(); }, 280);
+    });
+    var rcf = $("reviewCountryFilter"); if (rcf) rcf.addEventListener("change", function () { state.reviewCountryFilter = this.value; loadReviews(); });
+    var rsf = $("reviewSitFilter"); if (rsf) rsf.addEventListener("change", function () { state.reviewSitFilter = this.value; loadReviews(); });
+    var rso = $("reviewSort"); if (rso) rso.addEventListener("change", function () { state.reviewSort = this.value; loadReviews(); });
+
+    var rf = $("reviewForm"); if (rf) rf.addEventListener("submit", submitReview);
+
+    var hb = $("heroSearchBtn");
+    if (hb) hb.addEventListener("click", function () {
+      var q = ($("heroCompany").value || "").trim();
+      var co = $("heroCountry").value || "";
+      var ci = $("compSearch"), cc = $("compCountry");
+      if (ci) ci.value = q; if (cc) cc.value = co;
+      var target = $("companies"); if (target) target.scrollIntoView({ behavior: "smooth" });
+      if (q.length >= 2) searchCompanies(); else if ($("companyList")) $("companyList").innerHTML = '<p class="review-empty">' + esc(t("compNeedQuery")) + '</p>';
+    });
+    var hc = $("heroCompany"); if (hc) hc.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (hb) hb.click(); } });
+
+    var cb = $("compSearchBtn"); if (cb) cb.addEventListener("click", searchCompanies);
+    var ci2 = $("compSearch"); if (ci2) ci2.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); searchCompanies(); } });
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeRail(); });
+  }
+
+  function initialLang() {
+    var q = params.get("lang"); if (q && LANGS.indexOf(q) >= 0) return q;
+    try { var s = localStorage.getItem("job_lang"); if (s && LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var nav = (navigator.language || "ko").toLowerCase();
+    if (nav.indexOf("vi") === 0) return "vi"; if (nav.indexOf("ja") === 0) return "ja"; if (nav.indexOf("zh") === 0) return "zh"; if (nav.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+
+  function detectAccountWidget() {
+    var host = $("aidodoAccount");
+    if (host && host.shadowRoot) document.body.classList.add("has-aw");
+    else setTimeout(function () { if (host && host.shadowRoot) document.body.classList.add("has-aw"); }, 1500);
+  }
+
+  async function boot() {
+    bind();
+    detectAccountWidget();
+    state.lang = initialLang();
+    applyStaticLang();
+    renderPrinciples();
+    loadPool();
+    loadSession().then(renderMember);
+    await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
+    try { if (window.aidodoAccount && window.aidodoAccount.refresh) window.aidodoAccount.refresh().then(function (s) { if (s && s.authenticated && s.member) { state.member = s.member; renderMember(); } }).catch(function () {}); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();

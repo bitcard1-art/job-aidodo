@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리 안내 — job.aidodo.kr</title>
+<style>
+body{margin:0;background:#f3f5fb;color:#111f3c;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65}
+.box{max-width:820px;margin:28px auto;padding:26px;background:#fff;border:1px solid #dbe2ef;border-radius:16px}
+h1{font-size:22px;margin:0 0 10px} h2{font-size:16px;margin:20px 0 6px} p,li{font-size:14px;color:#39455f}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>개인정보 처리 안내 — AIDODO Job (job.aidodo.kr)</h1>
+<p>운영: 주식회사 케이알시스 (KRSYS Inc.) · 사업자등록번호 214-87-82859 · 경기도 광명시 하안로 60, 광명SK테크노파크 B동 1008호 · 대표전화 1544-7668 · cs@krsys.net</p>
+<h2>무엇을 받나요</h2>
+<ul>
+<li><b>경험 리뷰</b>: 국가·비자·상황, 제목·내용, 닉네임(선택), 언어. 로그인한 경우 통합회원 ID. IP는 원문이 아니라 해시로만 남깁니다.</li>
+<li><b>개인정보 자동 차단(PII Zero)</b>: 여권번호·외국인등록번호·주민번호·계좌번호·전화번호·이메일·카드번호 패턴이 보이면 저장을 거부하며, 원문을 응답·로그에 남기지 않습니다.</li>
+<li><b>2단계 오픈 연결(현재 잠김)</b>: <code>POST /v1/job/connect</code>는 환경변수 <code>JOB_STAGE2_ENABLED=false</code>(기본)에서 403 <code>stage2_locked</code>로 거부되며 아무것도 저장하지 않습니다. 2단계 개시 후에는 구분·국가·비자·업종·회사명·연락처(이메일/전화)·메모·동의를 접수하고, 연락처는 CS 상담 원장에만 원문으로, TRACE에는 마스킹 값만 남깁니다.</li>
+<li><b>기업 DB 조회</b>: 검색어와 국가만 사용하며, 결과에 연락처를 표시하지 않습니다.</li>
+</ul>
+<h2>어디에 쓰나요</h2>
+<p>사례·경험 공유, 스팸·불법 브로커 광고·명예훼손 차단, TRACE 감사 기록(누가 무엇을 기록했는지) 목적으로만 사용합니다. AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않으며, 수수료를 받지 않습니다.</p>
+<h2>보관·제3자</h2>
+<p>리뷰·연결 기록은 AIDODO API 서버(서울 Lightsail) 저장소에 보관합니다. 법령에 따른 경우를 제외하고 판매·제공하지 않습니다. TRACE 기록에는 마스킹한 값만 남깁니다.</p>
+<h2>권리</h2>
+<p>열람·정정·삭제 요청은 cs@krsys.net 또는 통합 고객센터(https://cs.aidodo.kr/)로 할 수 있습니다.</p>
+<p style="margin-top:18px"><a href="/">← job.aidodo.kr 로</a></p>
+</div>
+</body>
+</html>
