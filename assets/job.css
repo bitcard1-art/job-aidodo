@@ -327,3 +327,54 @@ html{scroll-padding-top:76px}
 @media(max-width:960px){.review-layout{grid-template-columns:minmax(0,1fr)}}
 .review-gate .btn{white-space:normal;text-align:center}
 .team-grid .info .kicker{align-self:flex-start}
+
+/* ── 2026-12-20 대기업·외국계 공식 채용관 · 도시별 방값·의료·초기 정착 가이드 ── */
+#careers,#settle,#settleHousing,#settleMedical,#settleChecklist{scroll-margin-top:76px}
+@media(max-width:560px){#careers,#settle,#settleHousing,#settleMedical,#settleChecklist{scroll-margin-top:70px}}
+.career-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1180px){.career-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.career-grid{grid-template-columns:1fr}}
+.career-card{gap:5px}
+.career-card .pill{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.collect-box{padding:16px;margin-top:2px}
+.collect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+@media(max-width:860px){.collect-grid{grid-template-columns:1fr}}
+.collect-step{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfcff;display:flex;flex-direction:column;gap:5px;min-width:0}
+.collect-step .pill{align-self:flex-start;white-space:normal}
+.collect-step b{font-size:13.5px;line-height:1.4}
+.collect-step p{margin:0;font-size:12.5px;color:#33415e}
+.settle-head{margin-top:4px}
+.settle-head-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.settle-flag{font-size:30px;line-height:1}
+.settle-head-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.settle-head-name h4{margin:0;font-size:20px}
+.settle-eme{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:13px;font-weight:800;color:#6f4c10;background:#fff8ea;border:1px solid #edd6a8;border-radius:11px;padding:7px 11px;min-width:0;max-width:100%}
+.settle-eme b{font-size:11.5px;color:var(--muted);font-weight:800}
+.settle-eme small{font-size:11.5px;font-weight:600;color:#5a4a2a;line-height:1.35}
+.settle-tag{margin:10px 0 0;font-size:13.5px;color:#33415e}
+.settle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1020px){.settle-grid{grid-template-columns:1fr}}
+.settle-card{padding:15px 15px 14px;min-width:0}
+.settle-h{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.settle-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.settle-body .case-h{margin:8px 0 2px}
+.settle-body .case-h:first-child{margin-top:0}
+.settle-rent{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.settle-rent p{margin:0;font-size:14px;font-weight:800;color:var(--ink);line-height:1.5}
+.settle-kv p{margin:0;font-size:13px;color:#24324f}
+.settle-list li{overflow-wrap:anywhere}
+.settle-progress{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.settle-checks{display:flex;flex-direction:column;gap:6px}
+.settle-check{flex-direction:row;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:#fbfcff;font-weight:600;min-width:0}
+.settle-check input{margin-top:3px;flex:0 0 auto}
+.settle-day{flex:0 0 auto;font-size:11px;font-weight:900;color:#173f8f;background:#e8f0fe;border:1px solid #c3d6fb;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.settle-ck{display:flex;flex-direction:column;gap:2px;min-width:0}
+.settle-ck b{font-size:13.5px;color:var(--ink)}
+.settle-ck em{font-style:normal;font-size:12.5px;font-weight:500;color:#33415e;line-height:1.45}
+.settle-check input:checked + .settle-day{background:#e6f7f3;border-color:#b7e4da;color:#06614f}
+.settle-check:has(input:checked) b{text-decoration:line-through;color:var(--muted)}
+.settle-official{margin-top:12px}
+.settle-official .case-links{margin-top:4px}
+.settle-disc{margin:12px 2px 0;font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:560px){.settle-eme{margin-left:0;align-items:flex-start;text-align:left}}

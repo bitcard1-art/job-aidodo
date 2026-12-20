@@ -20,6 +20,20 @@
 - AU: Working Holiday 417, Skills in Demand 482, TFN/Super/Fair Work.
 - VN: work permit (Decree 219/2025/ND-CP), 45-day visa-free (visit only), e-visa 90 days, TRC.
 
+## Official career portals (curated links only, checked 2026-12-20)
+- 54 official career portals filterable by region (KR/US/JP/EU/AU/VN/GLOBAL) and theme (tech, auto, IT, finance, consumer, public): Samsung, Hyundai, LG, SK, NAVER, Kakao, NCSoft, Coupang, Lotte, CJ, Korean Air, IKEA Korea; Google, Microsoft, Apple, Amazon, NVIDIA, OpenAI, IBM, Qualcomm, Boeing, Toyota NA, JPMorganChase, Goldman Sachs, Bain, P&G, J&J; LY (LINE/Yahoo), Hitachi; SAP, Siemens, ASML, Mercedes-Benz, Airbus, Roche, L'Oréal; Atlassian, Canva; Vingroup; Deloitte, HSBC, Unilever, Grab; Work24, WorldJob+, Invest KOREA, USAJOBS, EURES, HelloWork, Make it in Germany, Workforce Australia, MyCareersFuture, Job Bank Canada.
+- Links open each company's own official careers page. AIDODO does not place, broker, or submit applications.
+
+## City settlement guide (rent · healthcare · first week)
+- 9 cities in 5 languages: Seoul, Ansan, Ho Chi Minh City, Hanoi, New York, Silicon Valley, Tokyo, Berlin, Sydney.
+- Each city: rent/deposit reference ranges (2026), safe housing route, housing-scam prevention, health insurance, hospital/ER use, language & interpreting, first-week checklist, official links.
+- Reference information only; not legal, medical or financial advice. Checked 2026-12-20.
+
+## How job postings are gathered (disclosed)
+- Stage 1 (now): official channel curation + 116M+ company DB read-only search + verified cases & member reviews. No automated scraping, no application handling.
+- Next: Work24/Worknet public APIs and overseas official job feeds (RSS/open APIs) collected periodically.
+- Stage 2 (after legal review): employer-posted job board + PANC pre-interview; tracks where AIDODO cannot apply on the user's behalf (e.g. Korea E-9) are excluded.
+
 ## AI assistants
 - MCP (AIDODO): https://api.aidodo.kr/mcp
 - Official docs: https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt

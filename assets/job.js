@@ -27,6 +27,9 @@
     pool: null,
     member: null,
     youthRegion: "",
+    careerRegion: "",
+    careerTheme: "",
+    settleCity: "kr-seoul",
     interview: null,
     interviewSel: { country: "JP", track: "it" },
     reviewCountryFilter: "",
@@ -143,6 +146,8 @@
     applyStaticLang();
     renderPrinciples();
     renderChannels();
+    renderCareers();
+    renderSettle();
     renderPool();
     if (state.interview) loadInterview();
     if (prev !== state.lang) {
@@ -528,7 +533,14 @@
       });
     }
     var sp = $("statPool");
-    if (sp) sp.textContent = liveShort(state.unifiedTotal) || "1.16억+";
+    if (sp) sp.textContent = liveShort(state.unifiedTotal) || defaultPoolShort();
+  }
+  function defaultPoolShort() {
+    if (state.lang === "ko") return "1.16억+";
+    if (state.lang === "ja") return "1.16億+";
+    if (state.lang === "zh") return "1.16亿+";
+    if (state.lang === "vi") return "116 triệu+";
+    return "116M+";
   }
   /* ── 통합 DB 정본 실시간 총합 — /v1/public/stats.unified_total (어드민·aidodo.kr·kamf 와 같은 값) ── */
   var PUBLIC_STATS_URL = "https://api.aidodo.kr/v1/public/stats";
@@ -665,6 +677,147 @@
         '<span class="channel-desc">' + esc(t(c.descKey)) + '</span>' +
         '<span class="channel-url">' + esc(c.host) + ' ↗</span></a>';
     }).join("");
+  }
+
+  /* ── 🏢 대기업·외국계 공식 채용관 (국가·테마 필터) ────── */
+  var CAREERS = window.JOB_CAREERS || [];
+  var CAREER_REGIONS = ["KR", "US", "JP", "EU", "AU", "VN", "GLOBAL"];
+  var CAREER_THEMES = ["tech", "auto", "it", "finance", "consumer", "public"];
+  function themeLabel(k) { return t("theme" + k.charAt(0).toUpperCase() + k.slice(1)); }
+  function careerLoc(c) {
+    var m = c.name || {}, d = c.desc || {}, lg = state.lang;
+    return { name: m[lg] || m.en || m.ko || c.key, desc: d[lg] || d.en || d.ko || "" };
+  }
+  function careerHost(c) {
+    try { return new URL(c.url).host.replace(/^www\./, ""); } catch (e) { return ""; }
+  }
+  function renderCareers() {
+    var rBox = $("careerRegionChips"), tBox = $("careerThemeChips"), listEl = $("careerList"), empty = $("careerEmpty"), cnt = $("careerCount");
+    if (rBox) {
+      var rh = '<button type="button" class="fchip" data-career-region="" aria-pressed="' + (state.careerRegion === "" ? "true" : "false") + '">' + esc(t("regionAll")) + '<small>' + CAREERS.length + '</small></button>';
+      CAREER_REGIONS.forEach(function (r) {
+        var n = CAREERS.filter(function (c) { return c.region === r; }).length;
+        rh += '<button type="button" class="fchip" data-career-region="' + esc(r) + '" aria-pressed="' + (state.careerRegion === r ? "true" : "false") + '">' + esc(regionLabel(r)) + '<small>' + n + '</small></button>';
+      });
+      rBox.innerHTML = rh;
+      rBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.careerRegion = this.getAttribute("data-career-region") || ""; renderCareers(); });
+      });
+    }
+    if (tBox) {
+      var th = '<button type="button" class="fchip" data-career-theme="" aria-pressed="' + (state.careerTheme === "" ? "true" : "false") + '">' + esc(t("themeAll")) + '<small>' + CAREERS.length + '</small></button>';
+      CAREER_THEMES.forEach(function (k) {
+        var n = CAREERS.filter(function (c) { return c.theme === k; }).length;
+        th += '<button type="button" class="fchip" data-career-theme="' + esc(k) + '" aria-pressed="' + (state.careerTheme === k ? "true" : "false") + '">' + esc(themeLabel(k)) + '<small>' + n + '</small></button>';
+      });
+      tBox.innerHTML = th;
+      tBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.careerTheme = this.getAttribute("data-career-theme") || ""; renderCareers(); });
+      });
+    }
+    if (!listEl) return;
+    var list = CAREERS.filter(function (c) {
+      return (!state.careerRegion || c.region === state.careerRegion) && (!state.careerTheme || c.theme === state.careerTheme);
+    });
+    if (cnt) cnt.textContent = t("careerCountTpl", { n: list.length });
+    if (!list.length) { listEl.innerHTML = ""; if (empty) empty.classList.remove("hidden"); return; }
+    if (empty) empty.classList.add("hidden");
+    listEl.innerHTML = list.map(function (c) {
+      var loc = careerLoc(c);
+      return '<a class="channel-card career-card" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-career="' + esc(c.key) + '" data-region="' + esc(c.region) + '" data-theme="' + esc(c.theme) + '">' +
+        '<div class="channel-top"><span class="pill gray">' + esc(regionLabel(c.region)) + '</span><span class="pill gold">' + esc(themeLabel(c.theme)) + '</span></div>' +
+        '<span class="channel-name">' + esc(loc.name) + '</span>' +
+        '<span class="channel-desc">' + esc(loc.desc) + '</span>' +
+        '<span class="channel-url">' + esc(careerHost(c)) + ' ↗</span></a>';
+    }).join("");
+  }
+
+  /* ── 🏙️ 도시별 방값 · 의료 · 초기 정착 가이드 ─────────── */
+  function settleStore() {
+    try { return JSON.parse(localStorage.getItem("job_settle_v1") || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveSettleStore(o) { try { localStorage.setItem("job_settle_v1", JSON.stringify(o)); } catch (e) {} }
+  function settleCityStore() {
+    try { return localStorage.getItem("job_settle_city_v1") || ""; } catch (e) { return ""; }
+  }
+  function settleCityPref() { try { localStorage.setItem("job_settle_city_v1", state.settleCity); } catch (e) {} }
+  function settleData() {
+    var all = window.JOB_SETTLE || {};
+    return all[state.lang] || all.en || all.ko || { cities: [], links: {} };
+  }
+  function currentSettleCity() {
+    var cities = settleData().cities || [];
+    for (var i = 0; i < cities.length; i += 1) if (cities[i].id === state.settleCity) return cities[i];
+    return cities[0] || null;
+  }
+  function renderSettle() {
+    var d = settleData(), cities = d.cities || [], box = $("settleCities");
+    if (!cities.length) return;
+    var cur = currentSettleCity();
+    if (!cur || cur.id !== state.settleCity) state.settleCity = cities[0].id;
+    if (box) {
+      box.innerHTML = cities.map(function (c) {
+        return '<button type="button" class="fchip settle-city" data-city="' + esc(c.id) + '" aria-pressed="' + (c.id === state.settleCity ? "true" : "false") + '">' + esc(c.flag) + ' ' + esc(c.name) + '</button>';
+      }).join("");
+      box.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.settleCity = this.getAttribute("data-city") || state.settleCity; settleCityPref(); renderSettle(); });
+      });
+    }
+    var c = currentSettleCity();
+    if (!c) return;
+    var head = $("settleHead");
+    if (head) {
+      head.innerHTML = '<div class="settle-head-top"><span class="settle-flag" aria-hidden="true">' + esc(c.flag) + '</span>' +
+        '<div class="settle-head-name"><h4>' + esc(c.name) + '</h4><span class="pill gray">' + esc(t("country" + c.country)) + '</span></div>' +
+        '<span class="settle-eme"><b>☎ ' + esc(t("setEmergencyLabel")) + '</b> ' + esc(c.emergency) + '<small>' + esc(c.emergencyNote || "") + '</small></span></div>' +
+        '<p class="settle-tag">' + esc(c.tagline || "") + '</p>';
+    }
+    var hb = $("settleHousingBody");
+    if (hb) {
+      var h = c.housing || {};
+      hb.innerHTML = '<div class="settle-rent"><span class="case-h">' + esc(t("setRentLabel")) + '</span><p>' + esc(h.rent || "") + '</p></div>' +
+        '<p class="case-h">' + esc(t("setRoutesH")) + '</p><ol class="case-ol settle-list">' + (h.routes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>' +
+        '<p class="case-h">' + esc(t("setScamsH")) + '</p><ul class="case-ul case-caution settle-list">' + (h.scams || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+    }
+    var mb = $("settleMedicalBody");
+    if (mb) {
+      var m = c.medical || {};
+      mb.innerHTML = '<div class="settle-kv"><span class="case-h">' + esc(t("setInsLabel")) + '</span><p>' + esc(m.insurance || "") + '</p></div>' +
+        '<div class="settle-kv"><span class="case-h">' + esc(t("setHospLabel")) + '</span><p>' + esc(m.hospital || "") + '</p></div>' +
+        '<div class="settle-kv"><span class="case-h">' + esc(t("setLangLabel")) + '</span><p>' + esc(m.language || "") + '</p></div>' +
+        '<p class="case-h">' + esc(t("setMedTipsH")) + '</p><ul class="case-ul settle-list">' + (m.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+    }
+    var cb = $("settleChecklistBody");
+    if (cb) {
+      var store = settleStore(), done = store[c.id] || [], items = c.checklist || [];
+      var html = '<div class="settle-progress"><span class="count-pill" id="settleProgress">' + esc(t("setProgressTpl", { n: done.length, m: items.length })) + '</span>' +
+        '<button type="button" class="btn sm" id="settleReset">' + esc(t("setReset")) + '</button></div><div class="settle-checks">';
+      html += items.map(function (it, i) {
+        var id = "st_" + c.id + "_" + i, ck = done.indexOf(i) >= 0;
+        return '<label class="settle-check" for="' + id + '"><input type="checkbox" id="' + id + '" data-settle-item="' + i + '"' + (ck ? " checked" : "") + '>' +
+          '<span class="settle-day">' + esc(it.day) + '</span><span class="settle-ck"><b>' + esc(it.title) + '</b><em>' + esc(it.desc) + '</em></span></label>';
+      }).join("") + '</div><p class="youth-note">' + esc(t("setCheckNote")) + '</p>';
+      cb.innerHTML = html;
+      cb.querySelectorAll("[data-settle-item]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          var i = Number(this.getAttribute("data-settle-item"));
+          var st = settleStore(), arr = st[c.id] || [];
+          if (this.checked) { if (arr.indexOf(i) < 0) arr.push(i); }
+          else arr = arr.filter(function (x) { return x !== i; });
+          st[c.id] = arr;
+          saveSettleStore(st);
+          var pEl = $("settleProgress");
+          if (pEl) pEl.textContent = t("setProgressTpl", { n: arr.length, m: items.length });
+        });
+      });
+      var rb = $("settleReset");
+      if (rb) rb.addEventListener("click", function () { var st = settleStore(); delete st[c.id]; saveSettleStore(st); renderSettle(); });
+    }
+    var ob = $("settleOfficial");
+    if (ob) {
+      var links = (d.links || {})[c.country] || [];
+      ob.innerHTML = links.length ? ('<span class="case-h">' + esc(t("setLinksH")) + '</span><div class="case-links">' + links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join("") + '</div>') : "";
+    }
   }
 
   /* ── 🎤 AI 모의 사전면접 ─────────────────────────────── */
@@ -914,6 +1067,8 @@
     applyStaticLang();
     renderPrinciples();
     renderChannels();
+    renderCareers();
+    renderSettle();
     renderPool();
     if (state.interview) loadInterview();
     loadUnifiedPool();
@@ -927,11 +1082,16 @@
     bind();
     detectAccountWidget();
     state.lang = initialLang();
+    var savedCity = settleCityStore();
+    if (savedCity) state.settleCity = savedCity;
     applyStaticLang();
     renderReviewGate();
     syncFamilyLinks();
     renderPrinciples();
     renderChannels();
+    renderCareers();
+    renderSettle();
+    renderPool();
     loadPool();
     loadUnifiedPool();
     setInterval(loadUnifiedPool, 60000);
