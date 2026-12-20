@@ -275,3 +275,110 @@ window.JOB_I18N = {
     footFamilyH: "AIDODO 家族", footPrivacy: "隐私政策", footTerms: "使用条款", footCs: "统一客服中心"
   }
 };
+
+/* ── 글로벌 채용 큐레이션 · AI 모의 사전면접 · ☰ 테마 그룹 (추가분) ── */
+(function () {
+  var add = {
+    ko: {
+      grp1: "1. 국가별 사례 · 공식 안내", grp2: "2. 글로벌 채용 · 기업 · 모의면접", grp3: "3. 실시간 경험 리뷰", grp4: "4. 프로세스 · 보안 원칙", grp5: "5. AIDODO 패밀리",
+      navChecklist: "출입국사무소 방문 준비", navOfficial: "공식 창구 (1345·1350)", navYouth: "전 세계 공식 채용 공고 큐레이션", navInterview: "AI 모의 사전면접 연습", navWriteReview: "리뷰 작성하기", railProNote: "Pro(노무·법률·행정·세무) 전문가 연결",
+      youthKicker: "🌍 글로벌 청년 · 외국계·해외 채용 공고 큐레이션", youthTitle: "한국뿐 아니라 전 세계 공통 — 공식 채용 채널과 모의 면접으로 준비하세요",
+      youthLead: "AIDODO는 채용을 중개·알선하지 않습니다. 월드잡플러스·KOTRA·EURES·HelloWork·USAJOBS·Workforce Australia 등 검증된 공식 채널로만 연결하고, 1.13억 기업 DB에서 국가별 기업을 프리셋으로 추려 보여 드립니다.",
+      youthChTitle: "1) 전 세계 공식 채용 공고 채널 (국가·지역 필터)", youthChNote: "※ 공식·글로벌 채용 포털로 바로 이동하는 링크 큐레이션입니다. AIDODO가 공고를 대신 접수하거나 알선하지 않습니다.",
+      youthPresetTitle: "2) 1.13억 기업 DB — 해외·외국계 기업 원클릭 탐색 (조회만)", youthPresetNote: "클릭하면 아래 「1.13억 기업 탐색」에 국가와 검색어가 채워지고 바로 조회됩니다. 연락처·직접 연결은 없습니다(1단계 조회만).",
+      youthVisaTitle: "3) 청년 취업 비자 사례와 연결",
+      presetJpIt: "🇯🇵 일본 IT", presetUsTech: "🇺🇸 미국 테크", presetDeEng: "🇩🇪 독일 엔지니어링", presetVnMfg: "🇻🇳 베트남 제조·유통", presetAuSvc: "🇦🇺 호주 서비스", presetKrMfg: "🇰🇷 한국 제조·IT",
+      vyJpGijin: "🇯🇵 일본 기술·인문지식·국제업무", vyDeCard: "🇩🇪 독일 기회카드", vyDeBlue: "🇩🇪 EU Blue Card", vyUsH1b: "🇺🇸 미국 H-1B", vyUsJ1: "🇺🇸 미국 J-1 인턴", vyVnWp: "🇻🇳 베트남 워크퍼밋", vyAu482: "🇦🇺 호주 482", vyKrE9: "🇰🇷 한국 E-9",
+      ivTitle: "4) 🎤 AI 모의 사전면접 연습", ivNotice: "본 기능은 개인 면접 준비·연습용이며, 실제 기업 채용 연결(판크 사전 면접)은 2단계에서 오픈됩니다.",
+      ivCountry: "희망 국가", ivTrack: "직무 · 비자 트랙", trackIt: "IT · 개발", trackEng: "제조 · 엔지니어링", trackSvc: "서비스 · 호스피탈리티", trackOffice: "사무 · 영업 · 마케팅", trackGen: "공통 · 일반", ivBtn: "면접 질문 생성",
+      ivLoading: "질문을 준비하는 중…", ivError: "질문을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+      ivTypeSelf: "자기소개·동기", ivTypeJob: "직무", ivTypeLang: "언어", ivTypeVisa: "비자·근무조건", ivTypeClose: "마무리 질문",
+      ivCps: "답변 체크포인트", ivAnswer: "내 연습 답변 메모 (브라우저에만 저장)", ivAnswerPh: "여기에 답변을 메모하며 말해 보세요. 개인정보(여권·전화·계좌번호)는 적지 마세요.",
+      ivVisaChecks: "비자 · 근무조건 확인 포인트", ivProgressTpl: "체크포인트 {n} / {m} 확인", ivDisclaimer: "이 질문은 규칙 기반 연습용이며 합격·채용을 보장하지 않습니다.",
+      youthStage2Title: "2단계 예고 — 외국계·해외 기업 직접 채용 공고 보드 (직업알선 법률 검토 완료 후)", youthStage2Body: "변호사 직업알선 검토가 끝나면 외국계·해외 기업이 직접 채용 공고를 올리는 보드와 판크 사전 면접이 2단계에서 열립니다. 지금은 공식 채널 큐레이션·기업 DB 조회·개인 면접 연습까지입니다.",
+      regionAll: "전체", regionKR: "🇰🇷 한국", regionEU: "🇪🇺 유럽", regionJP: "🇯🇵 일본", regionUS: "🇺🇸 미국", regionAU: "🇦🇺 호주", regionDE: "🇩🇪 독일", regionGLOBAL: "🌐 글로벌·원격",
+      chWorldjob: "한국산업인력공단 해외취업 통합정보 — 해외 채용공고·설명회·취업교육", chKotra: "KOTRA 무역관 해외 취업정보·글로벌 인재 채용", chInvest: "외국인투자기업 채용박람회·외투기업 채용관", chGtf: "외투기업·해외기업·유학생 통합 글로벌 채용박람회", chWork24: "고용노동부 공공 고용서비스·채용박람회·청년 지원", chEures: "유럽연합 공식 구인·구직 포털 (EU/EEA)", chHelloWork: "일본 후생노동성 외국인 고용 서비스·공공직업안내", chUsajobs: "미국 연방정부 공식 채용 포털", chCareerOneStop: "미국 노동부 지원 경력·채용 정보", chWorkforceAu: "호주 정부 공식 고용 서비스", chMakeItDe: "독일 연방정부 공식 구인 정보·비자 안내", chLinkedIn: "글로벌 기업·원격 근무 채용 공고", chIndeed: "전 세계 채용 공고 검색"
+    },
+    en: {
+      grp1: "1. Country cases & official help", grp2: "2. Global jobs · companies · mock interview", grp3: "3. Live experience reviews", grp4: "4. Process · safety principles", grp5: "5. AIDODO family",
+      navChecklist: "Immigration office visit prep", navOfficial: "Official help lines (1345·1350)", navYouth: "Global official job-channel curation", navInterview: "AI mock pre-interview", navWriteReview: "Write a review", railProNote: "Pro experts (labour · legal · admin · tax)",
+      youthKicker: "🌍 Global youth · foreign & overseas job-channel curation", youthTitle: "Not only Korea — prepare with official job channels and mock interviews",
+      youthLead: "AIDODO does not place or broker jobs. It links only to verified official channels — WorldJob+, KOTRA, EURES, HelloWork, USAJOBS, Workforce Australia and more — and offers one-click presets over the 113M+ company DB by country.",
+      youthChTitle: "1) Official job channels worldwide (region filter)", youthChNote: "※ Curated links that open official/global job portals directly. AIDODO does not submit or place applications.",
+      youthPresetTitle: "2) 113M+ company DB — one-click overseas/foreign company browse (read-only)", youthPresetNote: "Clicking fills the country and query in the company search below and runs it. No contact details or direct connection (Stage 1 browse only).",
+      youthVisaTitle: "3) Linked youth work-visa cases",
+      presetJpIt: "🇯🇵 Japan IT", presetUsTech: "🇺🇸 US Tech", presetDeEng: "🇩🇪 Germany Engineering", presetVnMfg: "🇻🇳 Vietnam Mfg·Retail", presetAuSvc: "🇦🇺 Australia Services", presetKrMfg: "🇰🇷 Korea Mfg·IT",
+      vyJpGijin: "🇯🇵 Japan Engineer/Humanities/Intl", vyDeCard: "🇩🇪 Germany Opportunity Card", vyDeBlue: "🇩🇪 EU Blue Card", vyUsH1b: "🇺🇸 US H-1B", vyUsJ1: "🇺🇸 US J-1 Intern", vyVnWp: "🇻🇳 Vietnam Work Permit", vyAu482: "🇦🇺 Australia 482", vyKrE9: "🇰🇷 Korea E-9",
+      ivTitle: "4) 🎤 AI mock pre-interview practice", ivNotice: "This is a personal interview-preparation tool. Real employer connection (PANC pre-interview) opens in Stage 2.",
+      ivCountry: "Target country", ivTrack: "Job / visa track", trackIt: "IT / Software", trackEng: "Manufacturing / Engineering", trackSvc: "Service / Hospitality", trackOffice: "Office / Sales / Marketing", trackGen: "General", ivBtn: "Generate interview questions",
+      ivLoading: "Preparing questions…", ivError: "Could not load questions. Please try again.",
+      ivTypeSelf: "Intro · motivation", ivTypeJob: "Job skill", ivTypeLang: "Language", ivTypeVisa: "Visa · work terms", ivTypeClose: "Closing question",
+      ivCps: "Answer checkpoints", ivAnswer: "My practice notes (saved in this browser only)", ivAnswerPh: "Write your spoken answer here. Never add passport, phone or bank numbers.",
+      ivVisaChecks: "Visa & work-condition checks", ivProgressTpl: "Checkpoints checked {n} / {m}", ivDisclaimer: "Questions are rule-based practice only and do not guarantee any job or visa.",
+      youthStage2Title: "Stage 2 preview — direct job board from foreign/overseas employers (after legal review)", youthStage2Body: "After the lawyer's review of job-placement licensing, Stage 2 opens a board where foreign and overseas employers post jobs directly, with PANC pre-interviews. Stage 1 is channel curation, company browsing and personal interview practice.",
+      regionAll: "All", regionKR: "🇰🇷 Korea", regionEU: "🇪🇺 Europe", regionJP: "🇯🇵 Japan", regionUS: "🇺🇸 US", regionAU: "🇦🇺 Australia", regionDE: "🇩🇪 Germany", regionGLOBAL: "🌐 Global·Remote",
+      chWorldjob: "HRD Korea overseas employment hub — job posts, fairs, training", chKotra: "KOTRA overseas trade-office job info & global talent", chInvest: "Foreign-invested company job fairs & hiring zone", chGtf: "Global Talent Fair — foreign-invested, overseas & intl students", chWork24: "Ministry of Employment public employment service & youth support", chEures: "EU official job-mobility portal (EU/EEA)", chHelloWork: "Japan MHLW foreign employment service & public job guidance", chUsajobs: "US federal government official job portal", chCareerOneStop: "US Dept of Labor career & job information", chWorkforceAu: "Australian Government official employment service", chMakeItDe: "German federal official jobs & visa guide", chLinkedIn: "Global & remote job openings", chIndeed: "Worldwide job search"
+    },
+    vi: {
+      grp1: "1. Hồ sơ quốc gia & hướng dẫn chính thức", grp2: "2. Việc làm toàn cầu · doanh nghiệp · phỏng vấn thử", grp3: "3. Đánh giá trải nghiệm trực tiếp", grp4: "4. Quy trình · nguyên tắc an toàn", grp5: "5. Gia đình AIDODO",
+      navChecklist: "Chuẩn bị đến cơ quan xuất nhập cảnh", navOfficial: "Đường dây chính thức (1345·1350)", navYouth: "Tuyển chọn kênh tuyển dụng chính thức toàn cầu", navInterview: "Phỏng vấn thử AI", navWriteReview: "Viết đánh giá", railProNote: "Chuyên gia Pro (lao động·pháp lý·hành chính·thuế)",
+      youthKicker: "🌍 Thanh niên toàn cầu · tuyển chọn tin tuyển dụng nước ngoài", youthTitle: "Không chỉ Hàn Quốc — chuẩn bị bằng kênh tuyển dụng chính thức và phỏng vấn thử",
+      youthLead: "AIDODO không môi giới việc làm. Chỉ liên kết tới kênh chính thức đã xác minh — WorldJob+, KOTRA, EURES, HelloWork, USAJOBS, Workforce Australia… — và gợi ý doanh nghiệp theo quốc gia từ CSDL 113 triệu+ doanh nghiệp.",
+      youthChTitle: "1) Kênh tuyển dụng chính thức toàn cầu (lọc theo khu vực)", youthChNote: "※ Liên kết mở trực tiếp cổng tuyển dụng chính thức/toàn cầu. AIDODO không nộp hồ sơ hay môi giới thay bạn.",
+      youthPresetTitle: "2) CSDL 113 triệu+ doanh nghiệp — tra cứu nhanh doanh nghiệp nước ngoài (chỉ xem)", youthPresetNote: "Bấm để điền quốc gia và từ khóa vào ô tìm kiếm bên dưới. Không hiện liên hệ, không kết nối trực tiếp (Giai đoạn 1 chỉ xem).",
+      youthVisaTitle: "3) Liên kết hồ sơ visa làm việc cho người trẻ",
+      presetJpIt: "🇯🇵 Nhật IT", presetUsTech: "🇺🇸 Mỹ Tech", presetDeEng: "🇩🇪 Đức Kỹ thuật", presetVnMfg: "🇻🇳 Việt Sản xuất·Bán lẻ", presetAuSvc: "🇦🇺 Úc Dịch vụ", presetKrMfg: "🇰🇷 Hàn Sản xuất·IT",
+      vyJpGijin: "🇯🇵 Nhật Kỹ thuật·Nhân văn·Quốc tế", vyDeCard: "🇩🇪 Đức Thẻ cơ hội", vyDeBlue: "🇩🇪 EU Blue Card", vyUsH1b: "🇺🇸 Mỹ H-1B", vyUsJ1: "🇺🇸 Mỹ J-1 thực tập", vyVnWp: "🇻🇳 Việt Giấy phép lao động", vyAu482: "🇦🇺 Úc 482", vyKrE9: "🇰🇷 Hàn E-9",
+      ivTitle: "4) 🎤 Luyện phỏng vấn thử AI", ivNotice: "Đây là công cụ luyện tập cá nhân; kết nối doanh nghiệp thực tế (phỏng vấn trước PANC) mở ở Giai đoạn 2.",
+      ivCountry: "Quốc gia mong muốn", ivTrack: "Ngành · nhóm visa", trackIt: "IT · Phần mềm", trackEng: "Sản xuất · Kỹ thuật", trackSvc: "Dịch vụ · Khách sạn", trackOffice: "Văn phòng · Kinh doanh · Marketing", trackGen: "Chung", ivBtn: "Tạo câu hỏi phỏng vấn",
+      ivLoading: "Đang chuẩn bị câu hỏi…", ivError: "Không tải được câu hỏi. Vui lòng thử lại.",
+      ivTypeSelf: "Giới thiệu · động lực", ivTypeJob: "Chuyên môn", ivTypeLang: "Ngoại ngữ", ivTypeVisa: "Visa · điều kiện làm việc", ivTypeClose: "Câu hỏi kết thúc",
+      ivCps: "Điểm cần kiểm tra khi trả lời", ivAnswer: "Ghi chú câu trả lời (chỉ lưu trên trình duyệt)", ivAnswerPh: "Viết câu trả lời tại đây. Không ghi hộ chiếu, số điện thoại hay tài khoản ngân hàng.",
+      ivVisaChecks: "Điểm cần kiểm tra visa · điều kiện làm việc", ivProgressTpl: "Đã kiểm {n} / {m} điểm", ivDisclaimer: "Câu hỏi dựa trên quy tắc, chỉ để luyện tập và không bảo đảm việc làm hay visa.",
+      youthStage2Title: "Giai đoạn 2 sắp tới — bảng tin tuyển dụng trực tiếp từ doanh nghiệp nước ngoài (sau thẩm định pháp lý)", youthStage2Body: "Sau khi luật sư thẩm định quy định môi giới việc làm, Giai đoạn 2 mở bảng tin để doanh nghiệp nước ngoài tự đăng tuyển và phỏng vấn trước PANC. Giai đoạn 1 gồm tuyển chọn kênh chính thức, tra cứu doanh nghiệp và luyện phỏng vấn cá nhân.",
+      regionAll: "Tất cả", regionKR: "🇰🇷 Hàn Quốc", regionEU: "🇪🇺 Châu Âu", regionJP: "🇯🇵 Nhật Bản", regionUS: "🇺🇸 Hoa Kỳ", regionAU: "🇦🇺 Úc", regionDE: "🇩🇪 Đức", regionGLOBAL: "🌐 Toàn cầu·Từ xa",
+      chWorldjob: "Trung tâm việc làm nước ngoài HRD Hàn Quốc — tin tuyển, hội chợ, đào tạo", chKotra: "Thông tin việc làm từ văn phòng thương mại KOTRA", chInvest: "Hội chợ việc làm doanh nghiệp FDI & khu tuyển dụng", chGtf: "Global Talent Fair — FDI, doanh nghiệp nước ngoài & du học sinh", chWork24: "Dịch vụ việc làm công của Bộ Lao động Hàn Quốc", chEures: "Cổng việc làm chính thức của EU (EU/EEA)", chHelloWork: "Dịch vụ việc làm cho người nước ngoài của Bộ LĐ Nhật", chUsajobs: "Cổng tuyển dụng chính thức của Chính phủ liên bang Mỹ", chCareerOneStop: "Thông tin nghề nghiệp & việc làm của Bộ Lao động Mỹ", chWorkforceAu: "Dịch vụ việc làm chính thức của Chính phủ Úc", chMakeItDe: "Thông tin việc làm & visa chính thức của Chính phủ Đức", chLinkedIn: "Tin tuyển dụng doanh nghiệp toàn cầu & làm từ xa", chIndeed: "Tìm kiếm việc làm toàn cầu"
+    },
+    ja: {
+      grp1: "1. 国別事例・公式案内", grp2: "2. グローバル採用・企業・模擬面接", grp3: "3. リアルタイム体験レビュー", grp4: "4. プロセス・安全原則", grp5: "5. AIDODO ファミリー",
+      navChecklist: "出入国事務所の訪問準備", navOfficial: "公式窓口 (1345·1350)", navYouth: "世界の公式採用チャネル", navInterview: "AI 模擬面接練習", navWriteReview: "レビューを書く", railProNote: "Pro（労務・法律・行政・税務）専門家連携",
+      youthKicker: "🌍 グローバル若者 · 外資・海外採用情報キュレーション", youthTitle: "韓国だけでなく世界共通 — 公式採用チャネルと模擬面接で準備を",
+      youthLead: "AIDODO は職業紹介・仲介をしません。WorldJob+・KOTRA・EURES・HelloWork・USAJOBS・Workforce Australia など検証済みの公式チャネルに繋ぎ、1.13億企業DBから国別の企業をプリセットで紹介します。",
+      youthChTitle: "1) 世界の公式採用チャネル（地域フィルター）", youthChNote: "※ 公式・グローバル採用ポータルへ直接移動するリンク集です。AIDODO が応募を代行・斡旋することはありません。",
+      youthPresetTitle: "2) 1.13億企業DB — 海外・外資企業のワンクリック検索（閲覧のみ）", youthPresetNote: "クリックすると下の企業検索に国とキーワードが入り、すぐに検索します。連絡先・直接連携はありません（第1段階は閲覧のみ）。",
+      youthVisaTitle: "3) 若者向け就労ビザ事例と連携",
+      presetJpIt: "🇯🇵 日本 IT", presetUsTech: "🇺🇸 米国 テック", presetDeEng: "🇩🇪 ドイツ エンジニアリング", presetVnMfg: "🇻🇳 ベトナム 製造・流通", presetAuSvc: "🇦🇺 豪州 サービス", presetKrMfg: "🇰🇷 韓国 製造・IT",
+      vyJpGijin: "🇯🇵 日本 技術・人文知識・国際業務", vyDeCard: "🇩🇪 独 チャンスカード", vyDeBlue: "🇩🇪 EU ブルーカード", vyUsH1b: "🇺🇸 米 H-1B", vyUsJ1: "🇺🇸 米 J-1 インターン", vyVnWp: "🇻🇳 ベトナム 就労許可", vyAu482: "🇦🇺 豪 482", vyKrE9: "🇰🇷 韓国 E-9",
+      ivTitle: "4) 🎤 AI 模擬面接練習", ivNotice: "個人の面接準備・練習用です。実際の企業連携（PANC 事前面接）は第2段階で開きます。",
+      ivCountry: "希望国", ivTrack: "職種・ビザトラック", trackIt: "IT・開発", trackEng: "製造・エンジニアリング", trackSvc: "サービス・ホスピタリティ", trackOffice: "事務・営業・マーケティング", trackGen: "共通", ivBtn: "面接質問を生成",
+      ivLoading: "質問を準備中…", ivError: "質問を読み込めませんでした。しばらくして再度お試しください。",
+      ivTypeSelf: "自己紹介・志望動機", ivTypeJob: "職務", ivTypeLang: "言語", ivTypeVisa: "ビザ・労働条件", ivTypeClose: "締めの質問",
+      ivCps: "回答チェックポイント", ivAnswer: "練習回答メモ（このブラウザのみ保存）", ivAnswerPh: "ここに回答を書いて話してみましょう。旅券・電話・口座番号は書かないでください。",
+      ivVisaChecks: "ビザ・労働条件の確認ポイント", ivProgressTpl: "チェック {n} / {m}", ivDisclaimer: "ルールベースの練習用で、採用・ビザを保証しません。",
+      youthStage2Title: "第2段階の予告 — 外資・海外企業が直接掲載する求人ボード（職業紹介の法的検討後）", youthStage2Body: "弁護士による職業紹介の検討完了後、第2段階で外資・海外企業が直接求人を掲載するボードと PANC 事前面接が開きます。第1段階は公式チャネル集約・企業DB閲覧・個人面接練習までです。",
+      regionAll: "すべて", regionKR: "🇰🇷 韓国", regionEU: "🇪🇺 欧州", regionJP: "🇯🇵 日本", regionUS: "🇺🇸 アメリカ", regionAU: "🇦🇺 オーストラリア", regionDE: "🇩🇪 ドイツ", regionGLOBAL: "🌐 グローバル・リモート",
+      chWorldjob: "韓国産業人力公団 海外就職総合情報 — 求人・説明会・研修", chKotra: "KOTRA 貿易館の海外就職情報・グローバル人材募集", chInvest: "外資系企業の採用フェア・外投企業採用枠", chGtf: "外資・海外企業・留学生の統合グローバル採用フェア", chWork24: "韓国雇用労働部の公共雇用サービス・採用フェア", chEures: "EU 公式の求人・求職ポータル（EU/EEA）", chHelloWork: "日本厚生労働省の外国人雇用サービス・公共職業案内", chUsajobs: "米国連邦政府の公式採用ポータル", chCareerOneStop: "米国労働省支援のキャリア・採用情報", chWorkforceAu: "オーストラリア政府の公式雇用サービス", chMakeItDe: "ドイツ連邦政府の公式求人・ビザ案内", chLinkedIn: "グローバル企業・リモート求人", chIndeed: "世界の求人検索"
+    },
+    zh: {
+      grp1: "1. 各国案例·官方指引", grp2: "2. 全球招聘·企业·模拟面试", grp3: "3. 实时经验评价", grp4: "4. 流程·安全原则", grp5: "5. AIDODO 家族",
+      navChecklist: "出入境事务所到访准备", navOfficial: "官方窗口 (1345·1350)", navYouth: "全球官方招聘渠道精选", navInterview: "AI 模拟预面试", navWriteReview: "写评价", railProNote: "Pro（劳务·法律·行政·税务）专家连接",
+      youthKicker: "🌍 全球青年 · 外企·海外招聘信息精选", youthTitle: "不仅在韩国，全球共通 — 用官方招聘渠道与模拟面试做好准备",
+      youthLead: "AIDODO 不做招聘中介或介绍。只连接经核实的官方渠道——WorldJob+、KOTRA、EURES、HelloWork、USAJOBS、Workforce Australia 等——并从 1.13 亿企业库按国家预设推荐企业。",
+      youthChTitle: "1) 全球官方招聘渠道（地区筛选）", youthChNote: "※ 这是直达官方/全球招聘门户的链接精选。AIDODO 不代投简历、不介绍工作。",
+      youthPresetTitle: "2) 1.13 亿企业库 — 海外·外企一键查询（仅查看）", youthPresetNote: "点击后下方企业搜索自动填入国家和关键词并立即查询。不显示联系方式，不提供直接连接（第1阶段仅查看）。",
+      youthVisaTitle: "3) 与青年工作签证案例连接",
+      presetJpIt: "🇯🇵 日本 IT", presetUsTech: "🇺🇸 美国 科技", presetDeEng: "🇩🇪 德国 工程", presetVnMfg: "🇻🇳 越南 制造·零售", presetAuSvc: "🇦🇺 澳洲 服务", presetKrMfg: "🇰🇷 韩国 制造·IT",
+      vyJpGijin: "🇯🇵 日本 技术·人文知识·国际业务", vyDeCard: "🇩🇪 德国 机会卡", vyDeBlue: "🇩🇪 EU 蓝卡", vyUsH1b: "🇺🇸 美国 H-1B", vyUsJ1: "🇺🇸 美国 J-1 实习", vyVnWp: "🇻🇳 越南 工作许可", vyAu482: "🇦🇺 澳洲 482", vyKrE9: "🇰🇷 韩国 E-9",
+      ivTitle: "4) 🎤 AI 模拟预面试练习", ivNotice: "本功能仅用于个人面试准备与练习；真实企业连接（PANC 预面试）将在第2阶段开放。",
+      ivCountry: "意向国家", ivTrack: "职业·签证方向", trackIt: "IT·开发", trackEng: "制造·工程", trackSvc: "服务·酒店", trackOffice: "办公·销售·营销", trackGen: "通用", ivBtn: "生成面试问题",
+      ivLoading: "正在准备问题…", ivError: "问题加载失败，请稍后再试。",
+      ivTypeSelf: "自我介绍·动机", ivTypeJob: "职业能力", ivTypeLang: "语言", ivTypeVisa: "签证·工作条件", ivTypeClose: "收尾问题",
+      ivCps: "回答检查点", ivAnswer: "我的练习回答（仅保存在本浏览器）", ivAnswerPh: "在这里写下并开口练习。请勿填写护照、电话或银行账号。",
+      ivVisaChecks: "签证·工作条件确认要点", ivProgressTpl: "已检查 {n} / {m}", ivDisclaimer: "问题基于规则生成，仅供练习，不保证录用或签证。",
+      youthStage2Title: "第2阶段预告 — 外企·海外企业直接发布招聘的公告板（职业介绍法律审查后）", youthStage2Body: "律师完成职业介绍法律审查后，第2阶段将开放外企·海外企业直接发布招聘的公告板和 PANC 预面试。第1阶段仅限官方渠道精选、企业库查询与个人面试练习。",
+      regionAll: "全部", regionKR: "🇰🇷 韩国", regionEU: "🇪🇺 欧洲", regionJP: "🇯🇵 日本", regionUS: "🇺🇸 美国", regionAU: "🇦🇺 澳大利亚", regionDE: "🇩🇪 德国", regionGLOBAL: "🌐 全球·远程",
+      chWorldjob: "韩国产业人力公团 海外就业综合信息 — 招聘·说明会·培训", chKotra: "KOTRA 贸易馆海外就业信息·全球人才招聘", chInvest: "外资企业招聘会·外投企业招聘专区", chGtf: "外资·海外企业·留学生综合全球招聘会", chWork24: "韩国雇佣劳动部公共就业服务·招聘会", chEures: "欧盟官方求职招聘门户（EU/EEA）", chHelloWork: "日本厚生劳动省外国人就业服务·公共职业介绍", chUsajobs: "美国联邦政府官方招聘门户", chCareerOneStop: "美国劳工部支持的职业·招聘信息", chWorkforceAu: "澳大利亚政府官方就业服务", chMakeItDe: "德国联邦政府官方招聘·签证指南", chLinkedIn: "全球企业·远程招聘信息", chIndeed: "全球招聘搜索"
+    }
+  };
+  Object.keys(add).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], add[l]); });
+})();

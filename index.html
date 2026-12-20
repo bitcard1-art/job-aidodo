@@ -82,27 +82,36 @@
     <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
   </div>
   <nav class="rail-nav">
-    <div class="rail-grp">
-      <p class="rail-h" data-i18n="railHubH">이 허브</p>
-      <a class="rail-a" href="#cases" data-rail-close><span data-i18n="navCases">국가별·비자별 사례</span><b>→</b></a>
-      <a class="rail-a" href="#reviews" data-rail-close><span data-i18n="navReviews">실시간 경험 리뷰</span></a>
-      <a class="rail-a" href="#companies" data-rail-close><span data-i18n="navCompanies">1억+ 기업 탐색</span></a>
-      <a class="rail-a" href="#roadmap" data-rail-close><span data-i18n="navRoadmap">오픈 로드맵 · 10단계</span></a>
-      <a class="rail-a" href="#experts" data-rail-close><span data-i18n="navExperts">Pay · Pro 전문가</span></a>
-      <a class="rail-a" href="#principles" data-rail-close><span data-i18n="navPrinciples">5대 안전 원칙</span></a>
+    <div class="rail-grp" data-group="cases">
+      <p class="rail-h"><span class="rh-ico" aria-hidden="true">📂</span><span data-i18n="grp1">1. 국가별 사례 · 공식 안내</span></p>
+      <a class="rail-a" href="#cases" data-rail-close><span aria-hidden="true">🗂️</span><span data-i18n="navCases">국가별 비자·체류 사례 DB</span><b>→</b></a>
+      <a class="rail-a" href="#cases" data-rail-close data-rail-situation="checklist"><span aria-hidden="true">🏢</span><span data-i18n="navChecklist">출입국사무소 방문 준비</span></a>
+      <a class="rail-a" href="#cases" data-rail-close data-rail-case-q="1345"><span aria-hidden="true">☎️</span><span data-i18n="navOfficial">공식 창구 (1345·1350)</span></a>
     </div>
-    <div class="rail-grp">
-      <p class="rail-h" data-i18n="railFamilyH">AIDODO 패밀리</p>
-      <div class="rail-plat"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://pay.aidodo.kr/">Pay</a><a href="https://pro.aidodo.kr/">Pro</a><a href="https://trade.aidodo.kr/">Trade</a></div>
-      <div class="rail-plat"><a href="https://aidodo.kr/">aidodo.kr</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://cloud.aidodo.kr/">Cloud</a></div>
-      <div class="rail-plat"><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a></div>
-      <div class="rail-plat"><a href="https://axc.aidodo.kr/">AXC</a><a href="https://cs.aidodo.kr/">CS</a></div>
+    <div class="rail-grp" data-group="global">
+      <p class="rail-h"><span class="rh-ico" aria-hidden="true">💼</span><span data-i18n="grp2">2. 글로벌 채용 · 기업 · 모의면접</span></p>
+      <a class="rail-a" href="#companies" data-rail-close><span aria-hidden="true">🏭</span><span data-i18n="navCompanies">1.13억 기업 DB 탐색</span><b>→</b></a>
+      <a class="rail-a" href="#youth" data-rail-close><span aria-hidden="true">🌍</span><span data-i18n="navYouth">전 세계 공식 채용 공고 큐레이션</span></a>
+      <a class="rail-a" href="#interview" data-rail-close><span aria-hidden="true">🎤</span><span data-i18n="navInterview">AI 모의 사전면접 연습</span></a>
     </div>
-    <div class="rail-grp">
-      <p class="rail-h" data-i18n="railAcctH">연결 · 계정</p>
-      <a class="rail-a" href="https://cloud.aidodo.kr/account/?site=job" target="_blank" rel="noopener"><span data-i18n="navAccount">통합 계정 (SSO)</span></a>
-      <a class="rail-a" href="https://cs.aidodo.kr/" target="_blank" rel="noopener"><span data-i18n="navCs">통합 고객센터 (도리)</span></a>
-      <a class="rail-a" href="https://pro.aidodo.kr/" target="_blank" rel="noopener"><span data-i18n="navPro">PRO 전문가 4종</span></a>
+    <div class="rail-grp" data-group="reviews">
+      <p class="rail-h"><span class="rh-ico" aria-hidden="true">✍️</span><span data-i18n="grp3">3. 실시간 경험 리뷰</span></p>
+      <a class="rail-a" href="#reviews" data-rail-close><span aria-hidden="true">💬</span><span data-i18n="navReviews">회원 경험 리뷰 보드</span></a>
+      <a class="rail-a" href="#reviews" data-rail-close data-rail-review="1"><span aria-hidden="true">📝</span><span data-i18n="navWriteReview">리뷰 작성하기</span></a>
+    </div>
+    <div class="rail-grp" data-group="roadmap">
+      <p class="rail-h"><span class="rh-ico" aria-hidden="true">🗺️</span><span data-i18n="grp4">4. 프로세스 · 보안 원칙</span></p>
+      <a class="rail-a" href="#roadmap" data-rail-close><span aria-hidden="true">🧭</span><span data-i18n="navRoadmap">10단계 프로세스 &amp; 1·2·3단계 로드맵</span><b>→</b></a>
+      <a class="rail-a" href="#principles" data-rail-close><span aria-hidden="true">🛡️</span><span data-i18n="navPrinciples">보안·법적 안전 5대 원칙</span></a>
+      <a class="rail-a" href="#experts" data-rail-close><span aria-hidden="true">🤝</span><span data-i18n="navExperts">Pay · Pro 전문가 연결</span></a>
+    </div>
+    <div class="rail-grp" data-group="family">
+      <p class="rail-h"><span class="rh-ico" aria-hidden="true">🔗</span><span data-i18n="grp5">5. AIDODO 패밀리</span></p>
+      <div class="rail-plat"><a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">KAMF</a><a href="https://pay.aidodo.kr/" target="_blank" rel="noopener">Pay</a><a href="https://pro.aidodo.kr/" target="_blank" rel="noopener">Pro</a><a href="https://trade.aidodo.kr/" target="_blank" rel="noopener">Trade</a></div>
+      <div class="rail-plat"><a href="https://cloud.aidodo.kr/account/?site=job" target="_blank" rel="noopener">통합회원 (cloud)</a><a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">CS</a></div>
+      <div class="rail-plat"><a href="https://aidodo.kr/">aidodo.kr</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://cloud.aidodo.kr/">Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a></div>
+      <div class="rail-plat"><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a></div>
+      <p class="rail-note" data-i18n="railProNote">Pro(노무·법률·행정·세무) 전문가 연결</p>
     </div>
     <a class="rail-cta" href="#cases" data-rail-close><span data-i18n="railCta">국가별 사례 찾기</span><b aria-hidden="true">→</b></a>
   </nav>
@@ -220,6 +229,91 @@
       <div class="filter-row" id="situationChips" role="group" aria-label="상황 필터"></div>
       <div id="caseList" class="case-grid" aria-live="polite"></div>
       <p class="case-empty hidden" id="caseEmpty" data-i18n="casesEmpty">조건에 맞는 사례가 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ── 🌍 글로벌 청년 · 외국계·해외 채용 공고 큐레이션 & AI 모의 사전면접 ── -->
+  <section class="block" id="youth">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="kicker" data-i18n="youthKicker">🌍 글로벌 청년 · 외국계·해외 채용 공고 큐레이션</span>
+          <h2 data-i18n="youthTitle">한국뿐 아니라 전 세계 공통 — 공식 채용 채널과 모의 면접으로 준비하세요</h2>
+          <p data-i18n="youthLead">AIDODO는 채용을 중개·알선하지 않습니다. 월드잡플러스·KOTRA·EURES·HelloWork·USAJOBS·Workforce Australia 등 검증된 공식 채널로만 연결하고, 1.13억 기업 DB에서 국가별 기업을 프리셋으로 추려 보여 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="youth-block">
+        <h3 class="youth-h" data-i18n="youthChTitle">1) 전 세계 공식 채용 공고 채널 (국가·지역 필터)</h3>
+        <div class="filter-row" id="youthRegionChips" role="group" aria-label="Region filter"></div>
+        <div class="channel-grid" id="channelList" aria-live="polite"></div>
+        <p class="youth-note" data-i18n="youthChNote">※ 공식·글로벌 채용 포털로 바로 이동하는 링크 큐레이션입니다. AIDODO가 공고를 대신 접수하거나 알선하지 않습니다.</p>
+      </div>
+
+      <div class="youth-block">
+        <h3 class="youth-h" data-i18n="youthPresetTitle">2) 1.13억 기업 DB — 해외·외국계 기업 원클릭 탐색 (조회만)</h3>
+        <div class="filter-row" id="youthPresets">
+          <button type="button" class="fchip preset" data-country="JP" data-q="IT" data-i18n="presetJpIt">🇯🇵 일본 IT</button>
+          <button type="button" class="fchip preset" data-country="US" data-q="technology" data-i18n="presetUsTech">🇺🇸 미국 테크</button>
+          <button type="button" class="fchip preset" data-country="DE" data-q="engineering" data-i18n="presetDeEng">🇩🇪 독일 엔지니어링</button>
+          <button type="button" class="fchip preset" data-country="VN" data-q="manufacturing" data-i18n="presetVnMfg">🇻🇳 베트남 제조·유통</button>
+          <button type="button" class="fchip preset" data-country="AU" data-q="services" data-i18n="presetAuSvc">🇦🇺 호주 서비스</button>
+          <button type="button" class="fchip preset" data-country="KR" data-q="제조" data-i18n="presetKrMfg">🇰🇷 한국 제조·IT</button>
+        </div>
+        <p class="youth-note" data-i18n="youthPresetNote">클릭하면 아래 「1.13억 기업 탐색」에 국가와 검색어가 채워지고 바로 조회됩니다. 연락처·직접 연결은 없습니다(1단계 조회만).</p>
+      </div>
+
+      <div class="youth-block">
+        <h3 class="youth-h" data-i18n="youthVisaTitle">3) 청년 취업 비자 사례와 연결</h3>
+        <div class="filter-row" id="youthVisaChips">
+          <button type="button" class="fchip" data-country="JP" data-q="技術" data-i18n="vyJpGijin">🇯🇵 일본 기술·인문지식·국제업무</button>
+          <button type="button" class="fchip" data-country="DE" data-q="기회카드" data-i18n="vyDeCard">🇩🇪 독일 기회카드</button>
+          <button type="button" class="fchip" data-country="DE" data-q="Blue Card" data-i18n="vyDeBlue">🇩🇪 EU Blue Card</button>
+          <button type="button" class="fchip" data-country="US" data-q="H-1B" data-i18n="vyUsH1b">🇺🇸 미국 H-1B</button>
+          <button type="button" class="fchip" data-country="US" data-q="J-1" data-i18n="vyUsJ1">🇺🇸 미국 J-1 인턴</button>
+          <button type="button" class="fchip" data-country="VN" data-q="워크퍼밋" data-i18n="vyVnWp">🇻🇳 베트남 워크퍼밋</button>
+          <button type="button" class="fchip" data-country="AU" data-q="482" data-i18n="vyAu482">🇦🇺 호주 482</button>
+          <button type="button" class="fchip" data-country="KR" data-q="E-9" data-i18n="vyKrE9">🇰🇷 한국 E-9</button>
+        </div>
+      </div>
+
+      <!-- AI 모의 사전면접 -->
+      <div class="youth-block interview-wrap" id="interview">
+        <h3 class="youth-h" data-i18n="ivTitle">4) 🎤 AI 모의 사전면접 연습</h3>
+        <div class="iv-notice" role="note" data-i18n="ivNotice">본 기능은 개인 면접 준비·연습용이며, 실제 기업 채용 연결(판크 사전 면접)은 2단계에서 오픈됩니다.</div>
+        <div class="iv-controls">
+          <label><span data-i18n="ivCountry">희망 국가</span>
+            <select id="ivCountry">
+              <option value="KR">🇰🇷 한국</option>
+              <option value="US">🇺🇸 미국</option>
+              <option value="JP">🇯🇵 일본</option>
+              <option value="DE">🇩🇪 독일</option>
+              <option value="AU">🇦🇺 호주</option>
+              <option value="VN">🇻🇳 베트남</option>
+            </select>
+          </label>
+          <label><span data-i18n="ivTrack">직무 · 비자 트랙</span>
+            <select id="ivTrack">
+              <option value="it" data-i18n="trackIt">IT · 개발</option>
+              <option value="engineering" data-i18n="trackEng">제조 · 엔지니어링</option>
+              <option value="service" data-i18n="trackSvc">서비스 · 호스피탈리티</option>
+              <option value="office" data-i18n="trackOffice">사무 · 영업 · 마케팅</option>
+              <option value="general" data-i18n="trackGen">공통 · 일반</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" id="ivBtn" data-i18n="ivBtn">면접 질문 생성</button>
+        </div>
+        <p class="iv-progress hidden" id="ivProgress"></p>
+        <div id="ivResult" class="iv-result" aria-live="polite"></div>
+      </div>
+
+      <div class="lock-card youth-stage2" role="note">
+        <span class="lock-ico" aria-hidden="true">🔒</span>
+        <div class="lock-tx">
+          <b data-i18n="youthStage2Title">2단계 예고 — 외국계·해외 기업 직접 채용 공고 보드 (직업알선 법률 검토 완료 후)</b>
+          <p data-i18n="youthStage2Body">변호사 직업알선 검토가 끝나면 외국계·해외 기업이 직접 채용 공고를 올리는 보드와 판크 사전 면접이 2단계에서 열립니다. 지금은 공식 채널 큐레이션·기업 DB 조회·개인 면접 연습까지입니다.</p>
+        </div>
+      </div>
     </div>
   </section>
 

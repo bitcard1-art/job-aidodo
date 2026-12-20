@@ -1,12 +1,12 @@
 {
   "base": "http://127.0.0.1:8899",
-  "passed": 64,
-  "total": 64,
+  "passed": 90,
+  "total": 90,
   "results": [
     {
-      "name": "[desktop] 사례 25건 로드",
+      "name": "[desktop] 사례 27건 로드",
       "ok": true,
-      "detail": "cards=25"
+      "detail": "cards=27"
     },
     {
       "name": "[desktop] 국가 칩 7개(전체+6)",
@@ -29,14 +29,29 @@
       "detail": ""
     },
     {
-      "name": "[desktop] ☰ 서랍 열림",
+      "name": "[desktop] ☰ 서랍 열림(데스크톱 포함)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[desktop] 서랍에 KAMF·Pay·Pro·Trade 링크",
+      "name": "[desktop] 서랍 카테고리 그룹 5개(아이콘+소제목)",
+      "ok": true,
+      "detail": "['📂\\n1. 국가별 사례 · 공식 안내', '💼\\n2. 글로벌 채용 · 기업 · 모의면접', '✍️\\n3. 실시간 경험 리뷰', '🗺️\\n4. 프로세스 · 보안 원칙', '🔗\\n5. AIDODO 패밀리']"
+    },
+    {
+      "name": "[desktop] 서랍 그룹 문구(사례·채용·리뷰·프로세스·패밀리)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "[desktop] 서랍에 KAMF·Pay·Pro·Trade·통합회원 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 서랍 앵커 이동(#interview)·서랍 닫힘",
+      "ok": true,
+      "detail": "#interview top=0 h=900"
     },
     {
       "name": "[desktop] 서랍 닫힘",
@@ -119,6 +134,56 @@
       "detail": "분류 인덱스 85,008,330 · 원천 116,034,841"
     },
     {
+      "name": "[desktop] 공식 채용 채널 13개 + 지역 필터",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[desktop] 지역 필터 EU → EURES",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 지역 필터 KR → 5개(월드잡·KOTRA·인베스트코리아·GTF·고용24)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 기업 DB 프리셋(일본 IT) → 국가·검색어 채움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 프리셋 조회 결과/빈 안내 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 비자 사례 칩(일본 技人国) → 사례 연결",
+      "ok": true,
+      "detail": "일본 기술·인문지식·국제업무(技人国) — 한국 대졸자의 대표 일본 취업비자"
+    },
+    {
+      "name": "[desktop] 모의면접 안내문(개인 연습·2단계 오픈) 표시",
+      "ok": true,
+      "detail": "본 기능은 개인 면접 준비·연습용이며, 실제 기업 채용 연결(판크 사전 면접)은 2단계에서 오픈됩니다."
+    },
+    {
+      "name": "[desktop] 모의면접 질문 5개 + 체크포인트 + 비자 확인 포인트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 모의면접 체크·답변 메모 저장",
+      "ok": true,
+      "detail": "체크포인트 1 / 13 확인 | {\"q1\":{\"cp\":[0],\"text\":\"저는 3년간 백엔드 개발을 했고, 재고 시스템 장애를 해결했습니다"
+    },
+    {
+      "name": "[desktop] 청년 2단계 채용 공고 보드 예고 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "[desktop] 통합회원 OAuth 스트립 표시",
       "ok": true,
       "detail": ""
@@ -164,9 +229,9 @@
       "detail": ""
     },
     {
-      "name": "[mobile] 사례 25건 로드",
+      "name": "[mobile] 사례 27건 로드",
       "ok": true,
-      "detail": "cards=25"
+      "detail": "cards=27"
     },
     {
       "name": "[mobile] 국가 칩 7개(전체+6)",
@@ -189,14 +254,29 @@
       "detail": ""
     },
     {
-      "name": "[mobile] ☰ 서랍 열림",
+      "name": "[mobile] ☰ 서랍 열림(데스크톱 포함)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[mobile] 서랍에 KAMF·Pay·Pro·Trade 링크",
+      "name": "[mobile] 서랍 카테고리 그룹 5개(아이콘+소제목)",
+      "ok": true,
+      "detail": "['📂\\n1. 국가별 사례 · 공식 안내', '💼\\n2. 글로벌 채용 · 기업 · 모의면접', '✍️\\n3. 실시간 경험 리뷰', '🗺️\\n4. 프로세스 · 보안 원칙', '🔗\\n5. AIDODO 패밀리']"
+    },
+    {
+      "name": "[mobile] 서랍 그룹 문구(사례·채용·리뷰·프로세스·패밀리)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "[mobile] 서랍에 KAMF·Pay·Pro·Trade·통합회원 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 서랍 앵커 이동(#interview)·서랍 닫힘",
+      "ok": true,
+      "detail": "#interview top=0 h=844"
     },
     {
       "name": "[mobile] 서랍 닫힘",
@@ -266,7 +346,7 @@
     {
       "name": "[mobile] 리뷰 등록·목록 표시",
       "ok": true,
-      "detail": "E-9 출입국 방문 desktop 현장 점검 리뷰  desktop 점검: 하이코리아에서 비회원 예약 후 안산출입국 다녀왔습니다. 20분 만에 끝"
+      "detail": "🇰🇷 E-9 출입국 방문 desktop 현장 점검 리뷰  desktop 점검: 하이코리아에서 비회원 예약 후 안산출입국 다녀왔습니다. 20분 만"
     },
     {
       "name": "[mobile] 도움됐어요 +1",
@@ -277,6 +357,56 @@
       "name": "[mobile] 기업 검색 결과 + 풀 표기",
       "ok": true,
       "detail": "분류 인덱스 85,008,330 · 원천 116,034,841"
+    },
+    {
+      "name": "[mobile] 공식 채용 채널 13개 + 지역 필터",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[mobile] 지역 필터 EU → EURES",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 지역 필터 KR → 5개(월드잡·KOTRA·인베스트코리아·GTF·고용24)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 기업 DB 프리셋(일본 IT) → 국가·검색어 채움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 프리셋 조회 결과/빈 안내 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 비자 사례 칩(일본 技人国) → 사례 연결",
+      "ok": true,
+      "detail": "일본 기술·인문지식·국제업무(技人国) — 한국 대졸자의 대표 일본 취업비자"
+    },
+    {
+      "name": "[mobile] 모의면접 안내문(개인 연습·2단계 오픈) 표시",
+      "ok": true,
+      "detail": "본 기능은 개인 면접 준비·연습용이며, 실제 기업 채용 연결(판크 사전 면접)은 2단계에서 오픈됩니다."
+    },
+    {
+      "name": "[mobile] 모의면접 질문 5개 + 체크포인트 + 비자 확인 포인트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 모의면접 체크·답변 메모 저장",
+      "ok": true,
+      "detail": "체크포인트 1 / 13 확인 | {\"q1\":{\"cp\":[0],\"text\":\"저는 3년간 백엔드 개발을 했고, 재고 시스템 장애를 해결했습니다"
+    },
+    {
+      "name": "[mobile] 청년 2단계 채용 공고 보드 예고 표시",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "[mobile] 통합회원 OAuth 스트립 표시",

@@ -55,7 +55,7 @@ def main():
 
                 # 1) 사례 목록
                 n_all = page.locator("#caseList .case-card").count()
-                check(f"[{tag}] 사례 25건 로드", n_all == 25, f"cards={n_all}")
+                check(f"[{tag}] 사례 27건 로드", n_all == 27, f"cards={n_all}")
                 check(f"[{tag}] 국가 칩 7개(전체+6)", page.locator("#countryChips .fchip").count() == 7, page.locator("#countryChips .fchip").count())
                 check(f"[{tag}] 상황 칩 6개(전체+5)", page.locator("#situationChips .fchip").count() == 6, page.locator("#situationChips .fchip").count())
 
@@ -68,8 +68,17 @@ def main():
                 page.click("#railOpen")
                 page.wait_for_timeout(250)
                 opened = page.evaluate("document.getElementById('jobRail').classList.contains('open') && document.getElementById('jobRail').getBoundingClientRect().right > 100")
-                check(f"[{tag}] ☰ 서랍 열림", opened)
-                check(f"[{tag}] 서랍에 KAMF·Pay·Pro·Trade 링크", page.locator("#jobRail a[href*='kamf.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='pay.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='pro.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='trade.aidodo.kr']").count() >= 1)
+                check(f"[{tag}] ☰ 서랍 열림(데스크톱 포함)", opened)
+                check(f"[{tag}] 서랍 카테고리 그룹 5개(아이콘+소제목)", page.locator("#jobRail .rail-grp").count() == 5 and page.locator("#jobRail .rail-grp .rh-ico").count() == 5, page.locator("#jobRail .rail-grp .rail-h").all_inner_texts())
+                grp_txt = page.locator("#jobRail").inner_text()
+                check(f"[{tag}] 서랍 그룹 문구(사례·채용·리뷰·프로세스·패밀리)", all(k in grp_txt for k in ["국가별 사례", "글로벌 채용", "실시간 경험 리뷰", "프로세스", "AIDODO 패밀리"]) and "모의 사전면접" in grp_txt)
+                check(f"[{tag}] 서랍에 KAMF·Pay·Pro·Trade·통합회원 링크", page.locator("#jobRail a[href*='kamf.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='pay.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='pro.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='trade.aidodo.kr']").count() >= 1 and page.locator("#jobRail a[href*='cloud.aidodo.kr/account']").count() >= 1)
+                # 앵커 이동 검증: 모의면접 앵커 클릭 → 서랍 닫힘 + 해시 + 섹션 표시
+                page.click("#jobRail a[href='#interview']")
+                page.wait_for_timeout(1600)
+                check(f"[{tag}] 서랍 앵커 이동(#interview)·서랍 닫힘", page.evaluate("location.hash === '#interview' && !document.getElementById('jobRail').classList.contains('open') && Math.abs(document.getElementById('interview').getBoundingClientRect().top) < window.innerHeight"), page.evaluate("location.hash + ' top=' + Math.round(document.getElementById('interview').getBoundingClientRect().top) + ' h=' + window.innerHeight"))
+                page.evaluate("window.scrollTo(0,0)")
+                page.click("#railOpen"); page.wait_for_timeout(200)
                 page.click("#jobRail .rail-x")
                 page.wait_for_timeout(200)
                 check(f"[{tag}] 서랍 닫힘", page.evaluate("!document.getElementById('jobRail').classList.contains('open')"))
@@ -92,13 +101,13 @@ def main():
                 # 7) 필터 초기화 + 검색(ESTA)
                 page.click("#countryChips .fchip[data-country='']")
                 page.click("#situationChips .fchip[data-situation='']")
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=10000)
                 page.fill("#caseSearch", "ESTA")
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length >= 1 && document.querySelectorAll('#caseList .case-card').length < 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length >= 1 && document.querySelectorAll('#caseList .case-card').length < 27", timeout=10000)
                 t2 = page.locator("#caseList .case-card").first.inner_text()
                 check(f"[{tag}] 사례 검색 ESTA", "ESTA" in t2, t2[:60].replace("\n", " "))
                 page.fill("#caseSearch", "")
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=10000)
 
                 # 8) 빠른 칩 (안산)
                 page.click("#quickChips .chip[data-quick='KR|안산']")
@@ -106,7 +115,7 @@ def main():
                 check(f"[{tag}] 빠른 칩 안산 → 안산 사례", "안산" in page.locator("#caseList").inner_text())
                 page.click("#countryChips .fchip[data-country='']")
                 page.fill("#caseSearch", "")
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=10000)
 
                 # 9) 로드맵·잠금
                 check(f"[{tag}] 로드맵 3단계 카드", page.locator("#stageCards .stage-card").count() == 3)
@@ -151,6 +160,43 @@ def main():
                 pool_line = page.locator("#compPool").inner_text()
                 check(f"[{tag}] 기업 검색 결과 + 풀 표기", len(ci) > 2 and "85,008,330" in pool_line, pool_line)
 
+                # 13b) 🌍 글로벌 청년 채용 큐레이션 + 🎤 AI 모의 사전면접
+                page.locator("#youth").scroll_into_view_if_needed(); page.wait_for_timeout(300)
+                check(f"[{tag}] 공식 채용 채널 13개 + 지역 필터", page.locator("#channelList .channel-card").count() == 13 and page.locator("#youthRegionChips .fchip").count() == 8, page.locator("#channelList .channel-card").count())
+                page.click("#youthRegionChips .fchip[data-region='EU']")
+                page.wait_for_function("document.querySelectorAll('#channelList .channel-card').length === 1", timeout=6000)
+                eu_txt = page.locator("#channelList").inner_text()
+                check(f"[{tag}] 지역 필터 EU → EURES", "EURES" in eu_txt and "eures.europa.eu" in eu_txt)
+                page.click("#youthRegionChips .fchip[data-region='KR']")
+                page.wait_for_function("document.querySelectorAll('#channelList .channel-card').length === 5", timeout=6000)
+                check(f"[{tag}] 지역 필터 KR → 5개(월드잡·KOTRA·인베스트코리아·GTF·고용24)", "WorldJob" in page.locator("#channelList").inner_text() and "KOTRA" in page.locator("#channelList").inner_text())
+                page.click("#youthRegionChips .fchip[data-region='']")
+                page.wait_for_function("document.querySelectorAll('#channelList .channel-card').length === 13", timeout=6000)
+                # 기업 DB 프리셋
+                page.click("#youthPresets .preset[data-country='JP'][data-q='IT']")
+                page.wait_for_timeout(900)
+                check(f"[{tag}] 기업 DB 프리셋(일본 IT) → 국가·검색어 채움", page.input_value("#compCountry") == "JP" and page.input_value("#compSearch") == "IT")
+                check(f"[{tag}] 프리셋 조회 결과/빈 안내 표시", page.locator("#companyList > *").count() >= 1)
+                # 청년 취업 비자 사례 연결
+                page.click("#youthVisaChips .fchip[data-country='JP'][data-q='技術']")
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length >= 1 && document.querySelectorAll('#caseList .case-card').length < 27", timeout=8000)
+                check(f"[{tag}] 비자 사례 칩(일본 技人国) → 사례 연결", "技術" in page.locator("#caseList").inner_text() or "기술·인문지식" in page.locator("#caseList").inner_text(), page.locator("#caseList .case-title").first.inner_text())
+                page.click("#countryChips .fchip[data-country='']"); page.fill("#caseSearch", "")
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=8000)
+                # AI 모의 사전면접
+                check(f"[{tag}] 모의면접 안내문(개인 연습·2단계 오픈) 표시", "개인 면접 준비" in page.locator("#interview .iv-notice").inner_text() or "personal interview" in page.locator("#interview .iv-notice").inner_text(), page.locator("#interview .iv-notice").inner_text()[:60])
+                page.select_option("#ivCountry", "JP"); page.select_option("#ivTrack", "it")
+                page.click("#ivBtn")
+                page.wait_for_function("document.querySelectorAll('#ivResult .iv-q').length === 5", timeout=10000)
+                iv_txt = page.locator("#ivResult").inner_text()
+                check(f"[{tag}] 모의면접 질문 5개 + 체크포인트 + 비자 확인 포인트", page.locator("#ivResult .iv-q input[type=checkbox]").count() >= 10 and page.locator("#ivResult .iv-visa").count() == 1 and "特定技能" in iv_txt)
+                page.locator("#ivResult .iv-q input[type=checkbox]").first.check()
+                page.locator("#ivResult .iv-q textarea").first.fill("저는 3년간 백엔드 개발을 했고, 재고 시스템 장애를 해결했습니다.")
+                prog = page.locator("#ivProgress").inner_text()
+                saved = page.evaluate("localStorage.getItem('job_iv_v1_JP_it') || ''")
+                check(f"[{tag}] 모의면접 체크·답변 메모 저장", " / " in prog.replace("/", " / ") and "백엔드" in saved, prog + " | " + saved[:60])
+                check(f"[{tag}] 청년 2단계 채용 공고 보드 예고 표시", "2단계" in page.locator(".youth-stage2").inner_text())
+
                 # 14) OAuth 스트립
                 strip = page.locator("#authStrip").inner_text()
                 check(f"[{tag}] 통합회원 OAuth 스트립 표시", "Google OAuth" in strip and page.locator("#authLogin").is_visible())
@@ -158,7 +204,7 @@ def main():
                 # 15) 언어 전환
                 page.select_option("#langSelect", "en")
                 page.wait_for_function("document.querySelector('.hero h1').innerText.indexOf('113M+') >= 0", timeout=10000)
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=10000)
                 check(f"[{tag}] EN 전환 (hero + 사례 재로드)", "113M+" in page.locator(".hero h1").inner_text())
                 for lang, needle in [("vi", "113"), ("ja", "1.13"), ("zh", "1.13")]:
                     page.select_option("#langSelect", lang)
@@ -166,7 +212,7 @@ def main():
                     check(f"[{tag}] {lang.upper()} 전환", page.evaluate("document.documentElement.lang") == lang and needle in page.locator(".hero h1").inner_text())
                 page.select_option("#langSelect", "ko")
                 page.wait_for_function("document.querySelector('.hero h1').innerText.indexOf('1.13억') >= 0", timeout=10000)
-                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 25", timeout=10000)
+                page.wait_for_function("document.querySelectorAll('#caseList .case-card').length === 27", timeout=10000)
 
                 # 16) 최종 가로 넘침
                 ov2 = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")

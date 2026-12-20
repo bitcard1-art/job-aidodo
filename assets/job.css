@@ -250,3 +250,44 @@ label.check input{margin-top:3px;flex:0 0 auto}
 /* official account widget rendered → hide duplicate text login on desktop only */
 body.has-aw .top-link{display:none}
 @media(max-width:560px){body.has-aw .top-link{display:inline-block}}
+
+/* ── drawer theme groups (☰) ── */
+.rail-h{display:flex;align-items:center;gap:6px}
+.rh-ico{font-size:13px;line-height:1}
+.rail-a>span[aria-hidden]{width:18px;text-align:center;flex:0 0 auto}
+.rail-note{margin:4px 10px 0;font-size:11.5px;color:#8da2c9}
+.rail-grp{border-top:1px solid #1b2a49;padding-top:6px}
+.rail-grp:first-child{border-top:0}
+
+/* ── youth / curation / interview ── */
+.youth-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow2);margin-bottom:14px}
+.youth-h{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.youth-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:980px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.channel-grid{grid-template-columns:1fr}}
+.channel-card{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfcff;text-decoration:none;color:inherit;min-width:0}
+.channel-card:hover{text-decoration:none;border-color:var(--gold)}
+.channel-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.channel-name{font-weight:900;font-size:14px;color:var(--ink)}
+.channel-desc{font-size:12.5px;color:#33415e}
+.channel-url{font-size:11.5px;color:var(--blue);font-weight:700;margin-top:auto;word-break:break-all}
+.fchip.preset{background:#fbfcff}
+.iv-notice{background:#fff8ea;border:1px solid #edd6a8;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:800;color:#6f4c10;margin-bottom:10px}
+.iv-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.iv-controls label{flex:1 1 160px;max-width:240px}
+.iv-progress{margin:10px 2px 0;font-size:12.5px;font-weight:800;color:var(--teal-d)}
+.iv-result{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.iv-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.iv-q{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fbfcff}
+.iv-q-top{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.iv-q-text{margin:2px 0 8px;font-size:14.5px;font-weight:800;color:var(--ink)}
+.iv-cps{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}
+.iv-cps label{flex-direction:row;align-items:flex-start;gap:7px;font-size:12.5px;font-weight:600;color:#33415e}
+.iv-cps input{margin-top:3px}
+.iv-q textarea{min-height:64px;font-size:13px}
+.iv-visa{border:1px solid #c3d6fb;background:#eef4ff;border-radius:13px;padding:12px 13px}
+.iv-visa h4{margin:0 0 6px;font-size:13.5px}
+.iv-visa ul{margin:0;padding-left:18px;font-size:12.5px;color:#24324f;display:flex;flex-direction:column;gap:4px}
+.iv-disclaimer{font-size:12px;color:var(--muted)}
+.youth-stage2{margin-top:0}

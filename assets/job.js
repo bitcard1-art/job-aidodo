@@ -26,6 +26,9 @@
     roadmap: null,
     pool: null,
     member: null,
+    youthRegion: "",
+    interview: null,
+    interviewSel: { country: "JP", track: "it" },
     reviewCountryFilter: "",
     reviewSitFilter: "",
     reviewSort: "recent",
@@ -113,6 +116,8 @@
     } catch (e) {}
     applyStaticLang();
     renderPrinciples();
+    renderChannels();
+    if (state.interview) loadInterview();
     loadCases();
     loadRoadmap();
     if (state.reviewsLoaded) loadReviews();
@@ -452,6 +457,144 @@
     }
   }
 
+  /* ── 🌍 글로벌 청년 · 공식 채용 채널 큐레이션 ─────────── */
+  var CHANNELS = [
+    { key: "worldjob", name: "WorldJob+ 월드잡플러스", url: "https://www.worldjob.or.kr", region: "KR", host: "worldjob.or.kr", descKey: "chWorldjob" },
+    { key: "kotra", name: "KOTRA", url: "https://www.kotra.or.kr", region: "KR", host: "kotra.or.kr", descKey: "chKotra" },
+    { key: "investkorea", name: "Invest KOREA 채용지원", url: "https://www.investkorea.org/ik-kr/cntnts/i-262/web.do", region: "KR", host: "investkorea.org", descKey: "chInvest" },
+    { key: "gtf", name: "Global Talent Fair", url: "https://jffis.kotra.biz", region: "KR", host: "jffis.kotra.biz", descKey: "chGtf" },
+    { key: "work24", name: "고용24", url: "https://www.work24.go.kr", region: "KR", host: "work24.go.kr", descKey: "chWork24" },
+    { key: "eures", name: "EURES", url: "https://eures.europa.eu", region: "EU", host: "eures.europa.eu", descKey: "chEures" },
+    { key: "hellowork", name: "HelloWork 外国人雇用サービス", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html", region: "JP", host: "mhlw.go.jp", descKey: "chHelloWork" },
+    { key: "usajobs", name: "USAJOBS", url: "https://www.usajobs.gov", region: "US", host: "usajobs.gov", descKey: "chUsajobs" },
+    { key: "careeronestop", name: "CareerOneStop", url: "https://www.careeronestop.org", region: "US", host: "careeronestop.org", descKey: "chCareerOneStop" },
+    { key: "workforceau", name: "Workforce Australia", url: "https://www.workforceaustralia.gov.au", region: "AU", host: "workforceaustralia.gov.au", descKey: "chWorkforceAu" },
+    { key: "makeitde", name: "Make it in Germany", url: "https://www.make-it-in-germany.com/en/jobs", region: "DE", host: "make-it-in-germany.com", descKey: "chMakeItDe" },
+    { key: "linkedin", name: "LinkedIn Jobs", url: "https://www.linkedin.com/jobs/", region: "GLOBAL", host: "linkedin.com/jobs", descKey: "chLinkedIn" },
+    { key: "indeed", name: "Indeed", url: "https://www.indeed.com", region: "GLOBAL", host: "indeed.com", descKey: "chIndeed" }
+  ];
+  var YOUTH_REGIONS = ["KR", "EU", "JP", "US", "AU", "DE", "GLOBAL"];
+  function regionLabel(code) {
+    var m = { KR: "regionKR", EU: "regionEU", JP: "regionJP", US: "regionUS", AU: "regionAU", DE: "regionDE", GLOBAL: "regionGLOBAL" };
+    return t(m[code] || code);
+  }
+  function renderChannels() {
+    var box = $("channelList"), chips = $("youthRegionChips");
+    if (chips) {
+      var ch = '<button type="button" class="fchip" data-region="" aria-pressed="' + (state.youthRegion === "" ? "true" : "false") + '">' + esc(t("regionAll")) + '<small>' + CHANNELS.length + '</small></button>';
+      YOUTH_REGIONS.forEach(function (r) {
+        var n = CHANNELS.filter(function (c) { return c.region === r; }).length;
+        ch += '<button type="button" class="fchip" data-region="' + esc(r) + '" aria-pressed="' + (state.youthRegion === r ? "true" : "false") + '">' + esc(regionLabel(r)) + '<small>' + n + '</small></button>';
+      });
+      chips.innerHTML = ch;
+      chips.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.youthRegion = this.getAttribute("data-region") || ""; renderChannels(); });
+      });
+    }
+    if (!box) return;
+    var list = CHANNELS.filter(function (c) { return !state.youthRegion || c.region === state.youthRegion; });
+    box.innerHTML = list.map(function (c) {
+      return '<a class="channel-card" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-channel="' + esc(c.key) + '" data-region="' + esc(c.region) + '">' +
+        '<div class="channel-top"><span class="pill gray">' + esc(regionLabel(c.region)) + '</span><span class="channel-name">' + esc(c.name) + '</span></div>' +
+        '<span class="channel-desc">' + esc(t(c.descKey)) + '</span>' +
+        '<span class="channel-url">' + esc(c.host) + ' ↗</span></a>';
+    }).join("");
+  }
+
+  /* ── 🎤 AI 모의 사전면접 ─────────────────────────────── */
+  var IV_TYPES = { self_intro: "ivTypeSelf", job: "ivTypeJob", language: "ivTypeLang", visa: "ivTypeVisa", closing: "ivTypeClose" };
+  function ivStoreKey() { return "job_iv_v1_" + state.interviewSel.country + "_" + state.interviewSel.track; }
+  function loadIvStore() {
+    try { return JSON.parse(localStorage.getItem(ivStoreKey()) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveIvStore(obj) { try { localStorage.setItem(ivStoreKey(), JSON.stringify(obj)); } catch (e) {} }
+  async function loadInterview() {
+    var box = $("ivResult");
+    if (!box) return;
+    var c = $("ivCountry"), tr = $("ivTrack");
+    if (c) state.interviewSel.country = c.value;
+    if (tr) state.interviewSel.track = tr.value;
+    box.innerHTML = '<p class="review-empty">' + esc(t("ivLoading")) + '</p>';
+    var qs = new URLSearchParams();
+    qs.set("country", state.interviewSel.country);
+    qs.set("track", state.interviewSel.track);
+    qs.set("lang", state.lang);
+    var r = await api("/v1/job/interview?" + qs.toString());
+    if (!r.ok || !r.data || !r.data.ok) {
+      state.interview = null;
+      box.innerHTML = '<p class="review-empty">' + esc(t("ivError")) + '</p>';
+      return;
+    }
+    state.interview = r.data;
+    state.ivStore = loadIvStore();
+    renderInterview();
+  }
+  function renderInterview() {
+    var box = $("ivResult"), prog = $("ivProgress");
+    var d = state.interview;
+    if (!box || !d) return;
+    var store = loadIvStore();
+    var total = 0, done = 0;
+    var html = '<div class="iv-meta"><span class="pill blue">' + esc(d.country_name) + '</span><span class="pill gray">' + esc(d.track_label) + '</span><span>' + esc(d.disclaimer || "") + '</span></div>';
+    (d.questions || []).forEach(function (q) {
+      var key = "q" + q.n;
+      var saved = store[key] || { cp: [], text: "" };
+      html += '<div class="iv-q" data-q="' + esc(q.n) + '">';
+      html += '<div class="iv-q-top"><span class="pill gold">Q' + esc(q.n) + '</span><span class="pill gray">' + esc(t(IV_TYPES[q.type] || "ivTypeJob")) + '</span></div>';
+      html += '<p class="iv-q-text">' + esc(q.question) + '</p>';
+      html += '<p class="case-h">' + esc(t("ivCps")) + '</p><div class="iv-cps">';
+      (q.checkpoints || []).forEach(function (cp, i) {
+        var cid = "ivcp_" + q.n + "_" + i;
+        var checked = (saved.cp || []).indexOf(i) >= 0;
+        total += 1; if (checked) done += 1;
+        html += '<label for="' + cid + '"><input type="checkbox" id="' + cid + '" data-iv-cp="' + esc(q.n) + '|' + i + '"' + (checked ? " checked" : "") + '><span>' + esc(cp) + '</span></label>';
+      });
+      html += '</div>';
+      html += '<label><span>' + esc(t("ivAnswer")) + '</span><textarea data-iv-ans="' + esc(q.n) + '" maxlength="1200" placeholder="' + esc(t("ivAnswerPh")) + '">' + esc(saved.text || "") + '</textarea></label>';
+      html += '</div>';
+    });
+    if ((d.visa_checks || []).length) {
+      html += '<div class="iv-visa"><h4>' + esc(t("ivVisaChecks")) + '</h4><ul>' + d.visa_checks.map(function (v) { return '<li><b>' + esc(v.visa) + '</b> — ' + esc(v.note) + '</li>'; }).join("") + '</ul></div>';
+    }
+    if (d.stage2_note) html += '<p class="iv-disclaimer">🔒 ' + esc(d.stage2_note) + '</p>';
+    box.innerHTML = html;
+    if (prog) {
+      prog.classList.remove("hidden");
+      prog.textContent = t("ivProgressTpl", { n: done, m: total });
+    }
+    box.querySelectorAll("[data-iv-cp]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var parts = this.getAttribute("data-iv-cp").split("|");
+        var store2 = loadIvStore();
+        var key = "q" + parts[0];
+        var saved = store2[key] || { cp: [], text: "" };
+        var i = Number(parts[1]);
+        saved.cp = saved.cp || [];
+        if (this.checked) { if (saved.cp.indexOf(i) < 0) saved.cp.push(i); }
+        else saved.cp = saved.cp.filter(function (x) { return x !== i; });
+        store2[key] = saved;
+        saveIvStore(store2);
+        var dn = 0, tt = 0;
+        (state.interview.questions || []).forEach(function (q) {
+          var s2 = store2["q" + q.n] || { cp: [] };
+          tt += (q.checkpoints || []).length;
+          dn += (s2.cp || []).length;
+        });
+        var pEl = $("ivProgress"); if (pEl) pEl.textContent = t("ivProgressTpl", { n: dn, m: tt });
+      });
+    });
+    box.querySelectorAll("[data-iv-ans]").forEach(function (el) {
+      el.addEventListener("input", function () {
+        var store2 = loadIvStore();
+        var key = "q" + this.getAttribute("data-iv-ans");
+        var saved = store2[key] || { cp: [], text: "" };
+        saved.text = this.value.slice(0, 1200);
+        store2[key] = saved;
+        saveIvStore(store2);
+      });
+    });
+  }
+
   /* ── init ───────────────────────────────────────────── */
   function bind() {
     var ro = $("railOpen"); if (ro) ro.addEventListener("click", function () { var r = $("jobRail"); if (r && r.classList.contains("open")) closeRail(); else openRail(); });
@@ -499,6 +642,55 @@
     });
     var hc = $("heroCompany"); if (hc) hc.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (hb) hb.click(); } });
 
+    // youth: 1.13억 기업 DB 프리셋
+    document.querySelectorAll("#youthPresets .preset").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var co = this.getAttribute("data-country") || "";
+        var q = this.getAttribute("data-q") || "";
+        var ci = $("compSearch"), cc = $("compCountry");
+        if (ci) ci.value = q; if (cc) cc.value = co;
+        var target = $("companies"); if (target) target.scrollIntoView({ behavior: "smooth" });
+        searchCompanies();
+      });
+    });
+    // youth: 청년 취업 비자 사례 칩
+    document.querySelectorAll("#youthVisaChips .fchip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.caseFilters.country = this.getAttribute("data-country") || "";
+        state.caseFilters.situation = "";
+        state.caseFilters.q = this.getAttribute("data-q") || "";
+        var csEl = $("caseSearch"); if (csEl) csEl.value = state.caseFilters.q;
+        var target = $("cases"); if (target) target.scrollIntoView({ behavior: "smooth" });
+        loadCases();
+      });
+    });
+    // ☰ drawer: filter shortcuts
+    document.querySelectorAll("[data-rail-situation]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        state.caseFilters.country = ""; state.caseFilters.q = "";
+        state.caseFilters.situation = this.getAttribute("data-rail-situation") || "";
+        var csEl = $("caseSearch"); if (csEl) csEl.value = "";
+        loadCases();
+      });
+    });
+    document.querySelectorAll("[data-rail-case-q]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        state.caseFilters.country = ""; state.caseFilters.situation = "";
+        state.caseFilters.q = this.getAttribute("data-rail-case-q") || "";
+        var csEl = $("caseSearch"); if (csEl) csEl.value = state.caseFilters.q;
+        loadCases();
+      });
+    });
+    document.querySelectorAll("[data-rail-review]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        setTimeout(function () { var c = $("rvContent"); if (c) c.focus(); }, 350);
+      });
+    });
+    // interview
+    var ivb = $("ivBtn"); if (ivb) ivb.addEventListener("click", loadInterview);
+    var ivc = $("ivCountry"); if (ivc) ivc.addEventListener("change", function () { state.interviewSel.country = this.value; if (state.interview) loadInterview(); });
+    var ivt = $("ivTrack"); if (ivt) ivt.addEventListener("change", function () { state.interviewSel.track = this.value; if (state.interview) loadInterview(); });
+
     var cb = $("compSearchBtn"); if (cb) cb.addEventListener("click", searchCompanies);
     var ci2 = $("compSearch"); if (ci2) ci2.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); searchCompanies(); } });
 
@@ -525,6 +717,7 @@
     state.lang = initialLang();
     applyStaticLang();
     renderPrinciples();
+    renderChannels();
     loadPool();
     loadSession().then(renderMember);
     await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
