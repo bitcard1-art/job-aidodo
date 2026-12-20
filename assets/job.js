@@ -400,7 +400,30 @@
     if (!el || !state.pool) return;
     el.textContent = t("compPoolTpl", { c: fmt(state.pool.classified_total), r: fmt(state.pool.raw_total) });
     var sp = $("statPool");
-    if (sp) sp.textContent = "1.13억";
+    if (sp) sp.textContent = liveShort(state.unifiedTotal) || "1억+";
+  }
+  /* ── 통합 DB 정본 실시간 총합 — /v1/public/stats.unified_total (어드민·aidodo.kr·kamf 와 같은 값) ── */
+  var PUBLIC_STATS_URL = "https://api.aidodo.kr/v1/public/stats";
+  function liveShort(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "";
+    if (state.lang === "ko") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "억+" : Math.floor(n / 1e4).toLocaleString("ko-KR") + "만+";
+    return n >= 1e8 ? (Math.floor(n / 1e5) / 10).toFixed(1) + "M+" : Math.floor(n / 1e3) + "K+";
+  }
+  async function loadUnifiedPool() {
+    try {
+      var res = await fetch(PUBLIC_STATS_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      var d = await res.json();
+      if (!d || d.ok === false || d.unified_total == null) return;
+      state.unifiedTotal = Number(d.unified_total);
+      state.unified = d.unified || null;
+      var sp = $("statPool");
+      if (sp) {
+        sp.textContent = liveShort(state.unifiedTotal);
+        var ub = (d.unified && d.unified.breakdown) || {};
+        sp.title = "통합 DB 총합 " + fmt(state.unifiedTotal) + "건 = Overture " + fmt(ub.overture_rows) + " + 실시간 매장 " + fmt(ub.stores) + " + 발굴 리드 " + fmt(ub.leads) + " + 국내 중소기업 " + fmt(ub.kr_companies) + " + 공공기관 " + fmt(ub.public_institutions) + " + G2B " + fmt(ub.g2b_awards) + " · 60초마다 실시간 갱신";
+      }
+    } catch (e) { /* 실패하면 1억+ 그대로 둔다 */ }
   }
   async function loadPool() {
     var r = await api("/v1/job/companies");
@@ -642,7 +665,7 @@
     });
     var hc = $("heroCompany"); if (hc) hc.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (hb) hb.click(); } });
 
-    // youth: 1.13억 기업 DB 프리셋
+    // youth: 1억+ 기업 DB 프리셋
     document.querySelectorAll("#youthPresets .preset").forEach(function (b) {
       b.addEventListener("click", function () {
         var co = this.getAttribute("data-country") || "";
@@ -719,6 +742,8 @@
     renderPrinciples();
     renderChannels();
     loadPool();
+    loadUnifiedPool();
+    setInterval(loadUnifiedPool, 60000);
     loadSession().then(renderMember);
     await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
     try { if (window.aidodoAccount && window.aidodoAccount.refresh) window.aidodoAccount.refresh().then(function (s) { if (s && s.authenticated && s.member) { state.member = s.member; renderMember(); } }).catch(function () {}); } catch (e) {}
