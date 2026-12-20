@@ -1,0 +1,217 @@
+{
+  "base": "https://job.aidodo.kr",
+  "passed": 42,
+  "total": 42,
+  "results": [
+    {
+      "name": "[live desktop] HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "[live desktop] 사례 27건",
+      "ok": true,
+      "detail": "27"
+    },
+    {
+      "name": "[live desktop] 가로 넘침 0(초기)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] ☰ 서랍 5그룹",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] ☰ 앵커 #interview 이동",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 사례 필터·상세·하이코리아 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 리뷰 PII 422 차단 오류",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 리뷰 등록·목록 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 도움됐어요 +1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 기업 검색·연락처 미노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 공식 채널 13개·지역 필터",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] JP 필터 → HelloWork",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 기업 프리셋(미국 tech) → 검색창 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] AI 모의면접 질문 5 + 비자 확인 포인트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 모의면접 개인 연습·2단계 안내문",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 2단계 잠금 카드·10단계",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] EN 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 가로 넘침 0(최종)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 페이지 예외 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live desktop] 자사 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "[live mobile] 사례 27건",
+      "ok": true,
+      "detail": "27"
+    },
+    {
+      "name": "[live mobile] 가로 넘침 0(초기)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] ☰ 서랍 5그룹",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] ☰ 앵커 #interview 이동",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 사례 필터·상세·하이코리아 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 리뷰 PII 422 차단 오류",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 리뷰 등록·목록 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 도움됐어요 +1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 기업 검색·연락처 미노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 공식 채널 13개·지역 필터",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] JP 필터 → HelloWork",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 기업 프리셋(미국 tech) → 검색창 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] AI 모의면접 질문 5 + 비자 확인 포인트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 모의면접 개인 연습·2단계 안내문",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 2단계 잠금 카드·10단계",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] EN 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 가로 넘침 0(최종)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 페이지 예외 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[live mobile] 자사 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
