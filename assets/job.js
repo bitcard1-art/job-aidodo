@@ -32,7 +32,10 @@
     reviewCountryFilter: "",
     reviewSitFilter: "",
     reviewSort: "recent",
-    reviewQ: ""
+    reviewQ: "",
+    casesCache: {},
+    casesKey: "",
+    roadmapCache: {}
   };
 
   function $(id) { return document.getElementById(id); }
@@ -106,20 +109,57 @@
       if (v === undefined) v = (I18N.en || {})[k];
       if (v !== undefined) el.setAttribute("placeholder", v);
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      var dict = I18N[state.lang] || {};
+      var v = dict[k];
+      if (v === undefined) v = (I18N.en || {})[k];
+      if (v !== undefined) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-title");
+      var dict = I18N[state.lang] || {};
+      var v = dict[k];
+      if (v === undefined) v = (I18N.en || {})[k];
+      if (v !== undefined) el.setAttribute("title", v);
+    });
   }
-  function applyLang(lang) {
-    state.lang = LANGS.indexOf(lang) >= 0 ? lang : "ko";
+  function langUrl(lang) {
+    var u = new URL(location.href);
+    if (lang === "ko") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang);
+    return u.toString();
+  }
+  function applyLang(lang, opts) {
+    opts = opts || {};
+    var next = LANGS.indexOf(lang) >= 0 ? lang : "ko";
+    var prev = state.lang;
+    state.lang = next;
     try { localStorage.setItem("job_lang", state.lang); } catch (e) {}
     try {
-      var u = new URL(location.href);
-      u.searchParams.set("lang", state.lang);
-      history.replaceState(null, "", u.toString());
+      var url = langUrl(state.lang);
+      if (opts.push) history.pushState({ lang: state.lang }, "", url);
+      else history.replaceState({ lang: state.lang }, "", url);
     } catch (e) {}
     applyStaticLang();
     renderPrinciples();
     renderChannels();
     renderPool();
     if (state.interview) loadInterview();
+    if (prev !== state.lang) {
+      // 언어를 바꿨을 때 캐시가 없으면 옛 언어 사례·로드맵이 남아 보이지 않게 즉시 로딩 표시로 바꾼다.
+      var ck0 = caseCacheKey();
+      var listEl = $("caseList");
+      if (!state.casesCache[ck0]) {
+        if (listEl) { listEl.setAttribute("aria-busy", "true"); listEl.innerHTML = '<p class="case-empty">' + esc(t("casesLoading")) + '</p>'; }
+        var cc0 = $("caseCount"); if (cc0) cc0.textContent = "…";
+      }
+      if (!state.roadmapCache[state.lang]) {
+        var sb = $("stageCards"); if (sb) sb.innerHTML = '<p class="review-empty">' + esc(t("mapLoading")) + '</p>';
+        var pb = $("processList"); if (pb) pb.innerHTML = "";
+      }
+    }
+    if (state.casesCache[caseCacheKey()]) applyCasesPayload(state.casesCache[caseCacheKey()]);
+    if (state.roadmapCache[state.lang]) applyRoadmapPayload(state.roadmapCache[state.lang]);
     loadCases();
     loadRoadmap();
     if (state.reviewsLoaded) loadReviews();
@@ -154,8 +194,20 @@
         if (m0) { state.member = m0; return; }
       }
     } catch (e) {}
+    // 통합회원 세션 쿠키(aidodo_sid, .aidodo.kr) — 이메일 계정도 같은 쿠키로 인증된다.
     var r = await api("/v1/account/session?probe=1");
-    state.member = (r.ok && r.data) ? memberFromSession(r.data) : null;
+    var m1 = (r.ok && r.data) ? memberFromSession(r.data) : null;
+    if (!m1) {
+      // 위젯이 아직 세션을 불러오는 중일 수 있으므로 위젯 갱신을 한 번 기다려 다시 확인한다.
+      try {
+        var acc2 = window.aidodoAccount;
+        if (acc2 && acc2.refresh) {
+          var s2 = await acc2.refresh();
+          m1 = memberFromSession(s2);
+        }
+      } catch (e) {}
+    }
+    state.member = m1;
   }
   function reviewLoginHref(withProvider) {
     var base = location.href.split("#")[0];
@@ -211,6 +263,20 @@
   }
 
   /* ── cases ──────────────────────────────────────────── */
+  function caseCacheKey() {
+    var f = state.caseFilters;
+    return state.lang + "|" + (f.country || "") + "|" + (f.situation || "") + "|" + (f.q || "");
+  }
+  function applyCasesPayload(data) {
+    state.cases = data.cases || [];
+    state.caseMeta = data.meta || state.caseMeta;
+    var total = data.total || state.cases.length;
+    var sc = $("statCases"); if (sc) sc.textContent = String(total);
+    var cc = $("caseCount"); if (cc) cc.textContent = t("caseCountTpl", { n: data.count !== undefined ? data.count : state.cases.length });
+    renderCaseChips();
+    renderCases();
+    var listEl = $("caseList"); if (listEl) listEl.removeAttribute("aria-busy");
+  }
   async function loadCases() {
     var f = state.caseFilters;
     var qs = new URLSearchParams();
@@ -218,21 +284,21 @@
     if (f.country) qs.set("country", f.country);
     if (f.situation) qs.set("situation", f.situation);
     if (f.q) qs.set("q", f.q);
+    var wantLang = state.lang;
+    var key = caseCacheKey();
     var listEl = $("caseList");
-    if (listEl && !state.cases.length) listEl.innerHTML = '<p class="case-empty">' + esc(t("casesLoading")) + '</p>';
+    if (state.casesCache[key]) applyCasesPayload(state.casesCache[key]);
+    else if (listEl && (!state.cases.length || !state.casesKey || state.casesKey.split("|")[0] !== wantLang)) listEl.innerHTML = '<p class="case-empty">' + esc(t("casesLoading")) + '</p>';
     var r = await api("/v1/job/cases?" + qs.toString());
+    if (state.lang !== wantLang) return; // 언어가 바뀐 뒤 도착한 옛 언어 응답은 버린다
     if (!r.ok || !r.data || !r.data.ok) {
-      if (listEl) listEl.innerHTML = '<div class="case-empty">' + esc(t("caseError")) + ' <button class="btn sm" type="button" id="caseRetry">' + esc(t("retry")) + '</button></div>';
+      if (listEl && !state.casesCache[key]) listEl.innerHTML = '<div class="case-empty">' + esc(t("caseError")) + ' <button class="btn sm" type="button" id="caseRetry">' + esc(t("retry")) + '</button></div>';
       var rb = $("caseRetry"); if (rb) rb.addEventListener("click", loadCases);
       return;
     }
-    state.cases = r.data.cases || [];
-    state.caseMeta = r.data.meta || state.caseMeta;
-    var total = r.data.total || state.cases.length;
-    var sc = $("statCases"); if (sc) sc.textContent = String(total);
-    var cc = $("caseCount"); if (cc) cc.textContent = t("revCountTpl", { n: r.data.count !== undefined ? r.data.count : state.cases.length });
-    renderCaseChips();
-    renderCases();
+    state.casesCache[key] = r.data;
+    state.casesKey = key;
+    applyCasesPayload(r.data);
   }
   function renderCaseChips() {
     var meta = state.caseMeta; if (!meta) return;
@@ -521,18 +587,12 @@
   }
 
   /* ── roadmap ────────────────────────────────────────── */
-  async function loadRoadmap() {
+  function applyRoadmapPayload(data) {
     var stageBox = $("stageCards"), procBox = $("processList");
     if (!stageBox) return;
-    if (!state.roadmap) stageBox.innerHTML = '<p class="review-empty">' + esc(t("mapLoading")) + '</p>';
-    var r = await api("/v1/job/roadmap?lang=" + encodeURIComponent(state.lang));
-    if (!r.ok || !r.data || !r.data.ok) {
-      stageBox.innerHTML = '<p class="review-empty">' + esc(t("caseError")) + '</p>';
-      return;
-    }
-    state.roadmap = r.data;
+    state.roadmap = data;
     var sh = "";
-    (r.data.stages || []).forEach(function (s) {
+    (data.stages || []).forEach(function (s) {
       var live = s.status === "live";
       sh += '<div class="stage-card ' + (live ? "is-live" : "is-locked") + '">';
       sh += '<span class="stage-badge">' + esc(live ? t("mapStage1") : t("mapStageLocked")) + '</span>';
@@ -543,10 +603,25 @@
     });
     stageBox.innerHTML = sh;
     if (procBox) {
-      procBox.innerHTML = (r.data.process || []).map(function (p) {
+      procBox.innerHTML = (data.process || []).map(function (p) {
         return '<li><span class="pn">' + esc(p.n) + '</span><b>' + esc(p.title) + '</b><span>' + esc(p.desc) + '</span></li>';
       }).join("");
     }
+  }
+  async function loadRoadmap() {
+    var stageBox = $("stageCards"), procBox = $("processList");
+    if (!stageBox) return;
+    var wantLang = state.lang;
+    if (state.roadmapCache[wantLang]) applyRoadmapPayload(state.roadmapCache[wantLang]);
+    else if (!state.roadmap) stageBox.innerHTML = '<p class="review-empty">' + esc(t("mapLoading")) + '</p>';
+    var r = await api("/v1/job/roadmap?lang=" + encodeURIComponent(wantLang));
+    if (state.lang !== wantLang) return;
+    if (!r.ok || !r.data || !r.data.ok) {
+      if (!state.roadmapCache[wantLang]) stageBox.innerHTML = '<p class="review-empty">' + esc(t("caseError")) + '</p>';
+      return;
+    }
+    state.roadmapCache[wantLang] = r.data;
+    applyRoadmapPayload(r.data);
   }
 
   /* ── 🌍 글로벌 청년 · 공식 채용 채널 큐레이션 ─────────── */
@@ -690,7 +765,7 @@
   function bind() {
     var ro = $("railOpen"); if (ro) ro.addEventListener("click", function () { var r = $("jobRail"); if (r && r.classList.contains("open")) closeRail(); else openRail(); });
     document.querySelectorAll("[data-rail-close]").forEach(function (el) { el.addEventListener("click", closeRail); });
-    var sel = $("langSelect"); if (sel) sel.addEventListener("change", function () { applyLang(this.value); });
+    var sel = $("langSelect"); if (sel) sel.addEventListener("change", function () { applyLang(this.value, { push: true }); });
 
     var cs = $("caseSearch");
     var timer = null;
@@ -809,6 +884,45 @@
     else setTimeout(function () { if (host && host.shadowRoot) document.body.classList.add("has-aw"); }, 1500);
   }
 
+  /* 언어별 사례·로드맵을 미리 받아 두어 전환 직후 한국어가 잠깐 보이는 깜빡임을 줄인다. */
+  function prefetchLangs() {
+    var i = 0;
+    var run = function () {
+      if (i >= LANGS.length) return;
+      var lg = LANGS[i++];
+      var hasCases = Object.keys(state.casesCache).some(function (k) { return k.indexOf(lg + "|") === 0; });
+      var jobs = [];
+      if (!hasCases) jobs.push(api("/v1/job/cases?lang=" + encodeURIComponent(lg)).then(function (r) { if (r.ok && r.data && r.data.ok) state.casesCache[lg + "|||"] = r.data; }).catch(function () {}));
+      if (!state.roadmapCache[lg]) jobs.push(api("/v1/job/roadmap?lang=" + encodeURIComponent(lg)).then(function (r) { if (r.ok && r.data && r.data.ok) state.roadmapCache[lg] = r.data; }).catch(function () {}));
+      if (!jobs.length) { run(); return; }
+      Promise.all(jobs).then(function () { setTimeout(run, 80); });
+    };
+    var start = function () { setTimeout(run, 900); };
+    try { if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 2500 }); else start(); } catch (e) { start(); }
+  }
+
+  function onAccountEvent(ev) {
+    var d = (ev && ev.detail) || {};
+    if (d.status === "member") {
+      var m = memberFromSession(d.session);
+      if (m) { state.member = m; renderMember(); return; }
+    }
+    if (d.status === "guest") { state.member = null; renderMember(); return; }
+    loadSession().then(renderMember);
+  }
+  function resyncOnRestore() {
+    applyStaticLang();
+    renderPrinciples();
+    renderChannels();
+    renderPool();
+    if (state.interview) loadInterview();
+    loadUnifiedPool();
+    loadCases();
+    loadRoadmap();
+    if (state.reviewsLoaded) loadReviews();
+    loadSession().then(renderMember);
+  }
+
   async function boot() {
     bind();
     detectAccountWidget();
@@ -821,9 +935,15 @@
     loadPool();
     loadUnifiedPool();
     setInterval(loadUnifiedPool, 60000);
+    document.addEventListener("aidodo:account", onAccountEvent);
+    window.addEventListener("popstate", function () {
+      var lg = new URLSearchParams(location.search).get("lang");
+      applyLang(lg && LANGS.indexOf(lg) >= 0 ? lg : "ko", { push: false });
+    });
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted) resyncOnRestore(); });
     loadSession().then(renderMember);
     await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
-    try { if (window.aidodoAccount && window.aidodoAccount.refresh) window.aidodoAccount.refresh().then(function (s) { var m = memberFromSession(s); if (m) { state.member = m; renderMember(); } }).catch(function () {}); } catch (e) {}
+    prefetchLangs();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
