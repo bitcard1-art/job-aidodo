@@ -464,7 +464,8 @@
     if (state.lang === "ko") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "억+" : Math.floor(n / 1e4).toLocaleString("ko-KR") + "만+";
     if (state.lang === "ja") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "億+" : Math.floor(n / 1e4).toLocaleString("en-US") + "万+";
     if (state.lang === "zh") return n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "亿+" : Math.floor(n / 1e4).toLocaleString("en-US") + "万+";
-    return n >= 1e8 ? (Math.floor(n / 1e5) / 10).toFixed(1) + "M+" : Math.floor(n / 1e3) + "K+";
+    if (state.lang === "vi") return n >= 1e8 ? Math.floor(n / 1e6) + " triệu+" : Math.floor(n / 1e3) + "K+";
+    return n >= 1e8 ? Math.floor(n / 1e6) + "M+" : Math.floor(n / 1e3) + "K+";
   }
   async function loadUnifiedPool() {
     try {
@@ -478,7 +479,10 @@
       if (sp) {
         sp.textContent = liveShort(state.unifiedTotal);
         var ub = (d.unified && d.unified.breakdown) || {};
-        sp.title = "통합 DB 총합 " + fmt(state.unifiedTotal) + "건 = Overture " + fmt(ub.overture_rows) + " + 실시간 매장 " + fmt(ub.stores) + " + 발굴 리드 " + fmt(ub.leads) + " + 국내 중소기업 " + fmt(ub.kr_companies) + " + 공공기관 " + fmt(ub.public_institutions) + " + G2B " + fmt(ub.g2b_awards) + " · 60초마다 실시간 갱신";
+        sp.title = t("statPoolTitleTpl", {
+          total: fmt(state.unifiedTotal), overture: fmt(ub.overture_rows), stores: fmt(ub.stores),
+          leads: fmt(ub.leads), kr: fmt(ub.kr_companies), pub: fmt(ub.public_institutions), g2b: fmt(ub.g2b_awards)
+        });
       }
       renderPool();
     } catch (e) { /* 실패하면 기본 표기 유지 */ }
@@ -540,11 +544,11 @@
 
   /* ── 🌍 글로벌 청년 · 공식 채용 채널 큐레이션 ─────────── */
   var CHANNELS = [
-    { key: "worldjob", name: "WorldJob+ 월드잡플러스", url: "https://www.worldjob.or.kr", region: "KR", host: "worldjob.or.kr", descKey: "chWorldjob" },
+    { key: "worldjob", name: "WorldJob+ 월드잡플러스", nameKey: "chNameWorldjob", url: "https://www.worldjob.or.kr", region: "KR", host: "worldjob.or.kr", descKey: "chWorldjob" },
     { key: "kotra", name: "KOTRA", url: "https://www.kotra.or.kr", region: "KR", host: "kotra.or.kr", descKey: "chKotra" },
-    { key: "investkorea", name: "Invest KOREA 채용지원", url: "https://www.investkorea.org/ik-kr/cntnts/i-262/web.do", region: "KR", host: "investkorea.org", descKey: "chInvest" },
+    { key: "investkorea", name: "Invest KOREA 채용지원", nameKey: "chNameInvest", url: "https://www.investkorea.org/ik-kr/cntnts/i-262/web.do", region: "KR", host: "investkorea.org", descKey: "chInvest" },
     { key: "gtf", name: "Global Talent Fair", url: "https://jffis.kotra.biz", region: "KR", host: "jffis.kotra.biz", descKey: "chGtf" },
-    { key: "work24", name: "고용24", url: "https://www.work24.go.kr", region: "KR", host: "work24.go.kr", descKey: "chWork24" },
+    { key: "work24", name: "고용24", nameKey: "chNameWork24", url: "https://www.work24.go.kr", region: "KR", host: "work24.go.kr", descKey: "chWork24" },
     { key: "eures", name: "EURES", url: "https://eures.europa.eu", region: "EU", host: "eures.europa.eu", descKey: "chEures" },
     { key: "hellowork", name: "HelloWork 外国人雇用サービス", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html", region: "JP", host: "mhlw.go.jp", descKey: "chHelloWork" },
     { key: "usajobs", name: "USAJOBS", url: "https://www.usajobs.gov", region: "US", host: "usajobs.gov", descKey: "chUsajobs" },
@@ -575,7 +579,7 @@
     var list = CHANNELS.filter(function (c) { return !state.youthRegion || c.region === state.youthRegion; });
     box.innerHTML = list.map(function (c) {
       return '<a class="channel-card" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-channel="' + esc(c.key) + '" data-region="' + esc(c.region) + '">' +
-        '<div class="channel-top"><span class="pill gray">' + esc(regionLabel(c.region)) + '</span><span class="channel-name">' + esc(c.name) + '</span></div>' +
+        '<div class="channel-top"><span class="pill gray">' + esc(regionLabel(c.region)) + '</span><span class="channel-name">' + esc(c.nameKey ? t(c.nameKey) : c.name) + '</span></div>' +
         '<span class="channel-desc">' + esc(t(c.descKey)) + '</span>' +
         '<span class="channel-url">' + esc(c.host) + ' ↗</span></a>';
     }).join("");

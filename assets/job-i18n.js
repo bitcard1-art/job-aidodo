@@ -207,7 +207,7 @@ window.JOB_I18N = {
     mapKicker: "公開ロードマップ・10ステップ", mapTitle: "会員は一人、入口は二つ — 段階的に安全に開きます",
     mapLead: "会員は一つ（cloud 統合会員 · 役割切替: オーナー/労働者/顧客）、入口は二つ（KAMF=店舗・顧客、job=雇用・在留）。AI は案内・翻訳・調整・記録を担い、法的判断と現場責任は人（Pro 専門家・地域パートナー・代表 PPR）が持ちます。",
     lockTitle: "第2段階は公開予定 — 職業紹介の法的検討完了後に開始",
-    lockBody: "企業と求職者の直接連携およびオープン連携申請は、職業紹介免許の要否に関する弁護士の法的検討が終わるまで開きません。第1段階は事例DB・公式窓口案内（1345・1350・各国の入管）・体験レビュー・1.16億企業DBの単純閲覧（閲覧のみ）までです。",
+    lockBody: "企業と求職者の直接連携およびオープン連携申請は、職業紹介免許の要否に関する弁護士の法的検討が終わるまで開きません。第1段階は事例DB・公式窓口案内（1345・1350・各国の入管）・体験レビュー・1.16億+企業DBの単純閲覧（閲覧のみ）までです。",
     lockCtaCases: "事例を見る", lockCtaReviews: "レビューを書く", lockCtaCompanies: "企業DBを見る", lockCtaPro: "Pro 専門家 →",
     processTitle: "10ステップのプロセス（第2・3段階で順次開通）", mapLoading: "ロードマップを読み込み中…", mapStage1: "公開中", mapStageLocked: "公開予定 🔒",
     priKicker: "セキュリティ・法的安全 5原則", priTitle: "安心して使えるよう、五つの原則を守ります",
@@ -262,7 +262,7 @@ window.JOB_I18N = {
     mapKicker: "开放路线图 · 10步流程", mapTitle: "一个会员，两个入口 — 分阶段安全开放",
     mapLead: "会员是一个（cloud 统一会员 · 角色切换：老板/劳动者/顾客），入口是两个（KAMF=门店·顾客，job=就业·居留）。AI 负责指引·翻译·协调·记录，法律判断与现场责任在人（Pro 专家·地区伙伴·代表 PPR）。",
     lockTitle: "第2阶段即将开放 — 职业介绍法律审查完成后开始",
-    lockBody: "企业与求职者直接连接及开放连接申请在律师完成职业介绍许可审查前不会开放。第1阶段仅提供案例库、官方窗口指引（1345·1350·各国出入境）、实时经验评价和1.16亿企业数据库简单查询（仅查看）。",
+    lockBody: "企业与求职者直接连接及开放连接申请在律师完成职业介绍许可审查前不会开放。第1阶段仅提供案例库、官方窗口指引（1345·1350·各国出入境）、实时经验评价和1.16亿+企业数据库简单查询（仅查看）。",
     lockCtaCases: "查看案例", lockCtaReviews: "写经验评价", lockCtaCompanies: "查询企业", lockCtaPro: "Pro 专家 →",
     processTitle: "10步流程（第2·3阶段逐步开通）", mapLoading: "正在加载路线图…", mapStage1: "现已开放", mapStageLocked: "即将开放 🔒",
     priKicker: "安全·法律 5大原则", priTitle: "为了让你放心使用，我们坚持五条原则",
@@ -384,7 +384,8 @@ window.JOB_I18N = {
 
   var extra = {
     ko: {
-      revGateTitle: "리뷰 작성은 통합회원 로그인 후 가능합니다", authGuestTitle: "AIDODO 통합회원 — 로그인 전", pageTitle: "job.aidodo.kr — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 | AIDODO",
+      revGateTitle: "리뷰 작성은 통합회원 로그인 후 가능합니다", authGuestTitle: "AIDODO 통합회원 — 로그인 전", pageTitle: "job.aidodo.kr — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 | AIDODO", chNameWorldjob: "WorldJob+ 월드잡플러스", chNameInvest: "Invest KOREA 채용지원", chNameWork24: "고용24",
+      statPoolTitleTpl: "통합 DB 총합 {total}건 = Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + G2B {g2b} · 60초마다 실시간 갱신",
       revGateBody: "AIDODO 통합회원(Google OAuth)으로 로그인하면 리뷰를 작성할 수 있습니다. 로그인 없이도 리뷰 열람·검색은 가능합니다.",
       revGateCta: "Google로 로그인하고 리뷰 쓰기",
       revLoginRequired: "리뷰 작성은 통합회원 로그인 후 이용할 수 있습니다.",
@@ -396,7 +397,8 @@ window.JOB_I18N = {
       compPoolUnifiedTpl: "통합 DB 정본 {total}건 ({short}) · Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + 나라장터 낙찰 {g2b} · 60초마다 갱신"
     },
     en: {
-      revGateTitle: "Sign in with your AIDODO account to write a review", authGuestTitle: "AIDODO account — signed out", pageTitle: "job.aidodo.kr — Global AI Employment & Stay Cases & Live Experience Reviews | AIDODO",
+      revGateTitle: "Sign in with your AIDODO account to write a review", authGuestTitle: "AIDODO account — signed out", pageTitle: "job.aidodo.kr — Global AI Employment & Stay Cases & Live Experience Reviews | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA Hiring Support", chNameWork24: "Work24 (Employment Service)",
+      statPoolTitleTpl: "Unified DB total {total} = Overture {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B {g2b} · refreshed every 60s",
       revGateBody: "Sign in with your AIDODO account (Google OAuth) to write a review. Anyone can read and search reviews without signing in.",
       revGateCta: "Sign in with Google and write a review",
       revLoginRequired: "Please sign in with your AIDODO account to write a review.",
@@ -408,7 +410,8 @@ window.JOB_I18N = {
       compPoolUnifiedTpl: "Unified DB total {total} ({short}) · Overture {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B awards {g2b} · refreshed every 60s"
     },
     vi: {
-      revGateTitle: "Đăng nhập tài khoản AIDODO để viết đánh giá", authGuestTitle: "Tài khoản AIDODO — chưa đăng nhập", pageTitle: "job.aidodo.kr — Hồ sơ việc làm & lưu trú AI toàn cầu & đánh giá trải nghiệm trực tiếp | AIDODO",
+      revGateTitle: "Đăng nhập tài khoản AIDODO để viết đánh giá", authGuestTitle: "Tài khoản AIDODO — chưa đăng nhập", pageTitle: "job.aidodo.kr — Hồ sơ việc làm & lưu trú AI toàn cầu & đánh giá trải nghiệm trực tiếp | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA — Hỗ trợ tuyển dụng", chNameWork24: "Work24 (Dịch vụ việc làm)",
+      statPoolTitleTpl: "Tổng CSDL hợp nhất {total} = Overture {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + G2B {g2b} · cập nhật mỗi 60 giây",
       revGateBody: "Đăng nhập tài khoản AIDODO (Google OAuth) để viết đánh giá. Không cần đăng nhập vẫn có thể xem và tìm đánh giá.",
       revGateCta: "Đăng nhập bằng Google và viết đánh giá",
       revLoginRequired: "Vui lòng đăng nhập tài khoản AIDODO để viết đánh giá.",
@@ -420,7 +423,8 @@ window.JOB_I18N = {
       compPoolUnifiedTpl: "Tổng CSDL hợp nhất {total} ({short}) · Overture {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + trúng thầu G2B {g2b} · cập nhật mỗi 60 giây"
     },
     ja: {
-      revGateTitle: "レビューの投稿は統合会員ログイン後にご利用いただけます", authGuestTitle: "AIDODO 統合会員 — 未ログイン", pageTitle: "job.aidodo.kr — グローバル AI 雇用・滞在事例＆リアルタイム体験レビュー | AIDODO",
+      revGateTitle: "レビューの投稿は統合会員ログイン後にご利用いただけます", authGuestTitle: "AIDODO 統合会員 — 未ログイン", pageTitle: "job.aidodo.kr — グローバル AI 雇用・滞在事例＆リアルタイム体験レビュー | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA 採用支援", chNameWork24: "雇用24 (Work24)",
+      statPoolTitleTpl: "統合DB正本 {total}件 = Overture {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ G2B {g2b} · 60秒ごとに更新",
       revGateBody: "AIDODO 統合会員（Google OAuth）でログインするとレビューを投稿できます。ログインなしでもレビューの閲覧・検索は可能です。",
       revGateCta: "Google でログインしてレビューを書く",
       revLoginRequired: "レビューの投稿には AIDODO 統合会員のログインが必要です。",
@@ -432,7 +436,8 @@ window.JOB_I18N = {
       compPoolUnifiedTpl: "統合DB正本 {total}件（{short}）· Overture {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ ナラジャンマクター落札 {g2b} · 60秒ごとに更新"
     },
     zh: {
-      revGateTitle: "登录统一会员后即可写评价", authGuestTitle: "AIDODO 统一会员 — 未登录", pageTitle: "job.aidodo.kr — 全球 AI 就业·居留案例与实时经验评价 | AIDODO",
+      revGateTitle: "登录统一会员后即可写评价", authGuestTitle: "AIDODO 统一会员 — 未登录", pageTitle: "job.aidodo.kr — 全球 AI 就业·居留案例与实时经验评价 | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA 招聘支援", chNameWork24: "雇佣24 (Work24)",
+      statPoolTitleTpl: "统一数据库正本 {total} 条 = Overture {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + G2B {g2b} · 每 60 秒刷新",
       revGateBody: "使用 AIDODO 统一会员（Google OAuth）登录即可写评价。未登录也可浏览·搜索评价。",
       revGateCta: "用 Google 登录并写评价",
       revLoginRequired: "请先登录 AIDODO 统一会员后再写评价。",
