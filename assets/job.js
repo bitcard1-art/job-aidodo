@@ -182,7 +182,7 @@
     box.innerHTML = html;
   }
 
-  /* ── auth strip ─────────────────────────────────────── */
+  /* ── 통합회원 세션 · 헤더 로그인 링크 ─────────────────── */
   /* /v1/account/session?probe=1 실제 응답: { ok, authenticated, user:{id,email,name,...}, roles, activeRole, ... } — member 필드는 없다. */
   function memberFromSession(s) {
     if (!s || !s.authenticated) return null;
@@ -244,24 +244,11 @@
     if (rl) rl.setAttribute("href", reviewLoginHref(true));
   }
   function renderMember() {
-    var strip = $("authStrip"), av = $("authAv"), name = $("authName"), sub = $("authSub"), login = $("authLogin"), top = $("topLogin");
-    if (strip) {
-      if (state.member) {
-        var label = state.member.name || state.member.email || "AIDODO";
-        strip.setAttribute("data-state", "signed");
-        if (av) av.textContent = String(label).slice(0, 1).toUpperCase();
-        if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authSignedName", { name: label }); }
-        if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authSignedSub"); }
-        if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&lang=" + encodeURIComponent(state.lang)); login.textContent = t("navMyAccount"); }
-        if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navMyAccount"); }
-      } else {
-        strip.setAttribute("data-state", "guest");
-        if (av) av.textContent = "G";
-        if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authGuestTitle"); }
-        if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authGuestSub"); }
-        if (login) { login.setAttribute("href", reviewLoginHref(true)); login.textContent = t("authLogin"); }
-        if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(location.href.split("#")[0]) + "&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navTopLogin"); }
-      }
+    var top = $("topLogin");
+    if (state.member) {
+      if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navMyAccount"); }
+    } else {
+      if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(location.href.split("#")[0]) + "&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navTopLogin"); }
     }
     renderReviewGate();
     syncFamilyLinks();

@@ -106,16 +106,6 @@ section.block{padding:44px 0 8px}
 .hstat span{display:block;font-size:11px;color:#a9bada;margin-top:2px}
 @media(max-width:760px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero{padding:28px 0 24px}.hero h1 br{display:none}}
 
-/* ── 통합회원 OAuth 스트립 ── */
-.auth-wrap{padding:16px 0 0}
-.auth-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow2)}
-.auth-av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
-.auth-tx{display:flex;flex-direction:column;min-width:0;flex:1 1 220px;line-height:1.35}
-.auth-tx b{font-size:14.5px}
-.auth-tx span{font-size:12px;color:var(--muted)}
-.auth-chips{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0}
-.auth-chips li{font-size:11px;font-weight:700;color:#44557a;background:#eef2fa;border:1px solid #d4dcec;border-radius:999px;padding:3px 8px}
-
 /* ── cases ── */
 .case-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .case-tools input{border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;min-width:220px;background:#fff}

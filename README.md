@@ -24,6 +24,6 @@
 5. 모든 사례에 확인 기준일(2026-12-20)·공식 기관 링크 병기
 
 ## 구조
-- `index.html` — 단일 페이지 (hero·OAuth 스트립·사례 DB·글로벌 채용 큐레이션·모의면접·대기업·외국계 공식 채용관·도시별 방값·의료·정착 가이드·리뷰 보드·Pay/Pro 연결·기업 탐색·로드맵/10단계·5대 원칙·제12본부)
+- `index.html` — 단일 페이지 (hero·사례 DB·글로벌 채용 큐레이션·모의면접·대기업·외국계 공식 채용관·도시별 방값·의료·정착 가이드·리뷰 보드·Pay/Pro 연결·기업 탐색·로드맵/10단계·5대 원칙·제12본부)
 - `assets/job.css` · `assets/job.js` · `assets/job-i18n.js` · `assets/job-careers.js`(공식 채용관 54곳) · `assets/job-settle-{ko,en,vi,ja,zh}.js`(도시별 정착 가이드 9개 도시×5개국어)
 - `terms.html` · `privacy.html` · `404.html` · `robots.txt` · `sitemap.xml` · `llms.txt`
