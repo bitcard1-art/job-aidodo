@@ -452,3 +452,30 @@ window.JOB_I18N = {
   Object.keys(extra).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], extra[l]); });
 
 })();
+
+/* 2026-12-20 — 제12본부 글로벌 고용·체류(Job) 전담 본부 섹션 */
+(function(){
+  var extra = {
+    ko: { teamKicker: "전담 본부", teamTitle: "이 허브는 AIDODO 제12본부 — 글로벌 고용·체류(Job) 본부가 맡습니다",
+      teamLead: "job.aidodo.kr은 AIDODO 13대 본부 + 전문 데스크 2 · 65석 조직의 제12본부(3석)입니다. 1단계 원칙 — 직업알선 허가 변호사 확인 전 기업-구직자 직접 연결 금지, 한국 E-9 직접 지원 아님·브로커 경고, 법률 판정 회피·사례 중심 안내 — 을 지킵니다.",
+      teamK1: "본부장", teamK2: "매니저", teamR1: "AIDODO 글로벌 고용·체류(Job) 본부장 (23년 차)",
+      teamR2: "국가별 비자·체류 사례 큐레이션 매니저 (22년 차)", teamR3: "1단계 안전·컴플라이언스·리뷰 운영 매니저 (21년 차)", teamPanc: "판크 명함 ↗" },
+    en: { teamKicker: "Dedicated division", teamTitle: "This hub is run by AIDODO Division 12 — Global Employment & Stay (Job)",
+      teamLead: "job.aidodo.kr is Division 12 (3 seats) of AIDODO's 13 divisions + 2 expert desks · 65 seats. Stage 1 principles: no direct company–jobseeker connection until a licensed placement lawyer review, Korea E-9 is not an AIDODO direct application, broker warning, no legal judgment and case-based guidance only.",
+      teamK1: "Division head", teamK2: "Manager", teamR1: "Global Employment & Stay (Job) Division head (23 years)",
+      teamR2: "Country visa & stay case curation manager (22 years)", teamR3: "Stage-1 safety, compliance & review operations manager (21 years)", teamPanc: "PANC card ↗" },
+    vi: { teamKicker: "Bộ phận phụ trách", teamTitle: "Hub này do Bộ phận 12 của AIDODO — Việc làm & Lưu trú toàn cầu (Job) phụ trách",
+      teamLead: "job.aidodo.kr là Bộ phận 12 (3 ghế) trong 13 bộ phận + 2 desk chuyên môn · 65 ghế của AIDODO. Nguyên tắc giai đoạn 1: không kết nối trực tiếp doanh nghiệp–người lao động trước khi luật sư có giấy phép giới thiệu việc làm xác nhận; E-9 Hàn Quốc không phải đơn trực tiếp của AIDODO; cảnh báo môi giới; không phán quyết pháp lý, chỉ hướng dẫn theo hồ sơ.",
+      teamK1: "Trưởng bộ phận", teamK2: "Quản lý", teamR1: "Trưởng bộ phận Việc làm & Lưu trú toàn cầu (Job) (23 năm)",
+      teamR2: "Quản lý tuyển chọn hồ sơ thị thực·lưu trú theo quốc gia (22 năm)", teamR3: "Quản lý an toàn·tuân thủ·vận hành đánh giá giai đoạn 1 (21 năm)", teamPanc: "Danh thiếp PANC ↗" },
+    ja: { teamKicker: "専任本部", teamTitle: "このハブはAIDODO第12本部 — グローバル雇用・滞在（Job）本部が担当します",
+      teamLead: "job.aidodo.krはAIDODO 13本部＋専門デスク2・65席のうち第12本部（3席）です。第1段階の原則：職業紹介許可の弁護士確認前の企業・求職者直接接続禁止、韓国E-9は直接申請ではない・ブローカー警告、法的判断を避け事例中心に案内。",
+      teamK1: "本部長", teamK2: "マネージャー", teamR1: "グローバル雇用・滞在（Job）本部長（23年目）",
+      teamR2: "国別ビザ・滞在事例キュレーションマネージャー（22年目）", teamR3: "第1段階 安全・コンプライアンス・レビュー運用マネージャー（21年目）", teamPanc: "PANC名刺 ↗" },
+    zh: { teamKicker: "专责本部", teamTitle: "本枢纽由 AIDODO 第12本部 — 全球就业·居留（Job）本部负责",
+      teamLead: "job.aidodo.kr 是 AIDODO 13个本部 + 2个专业组 · 65席中的第12本部（3席）。第一阶段原则：职业介绍许可律师确认前禁止企业–求职者直接连接；韩国 E-9 不是 AIDODO 直接申请，警告中介；回避法律判定，以案例为中心指引。",
+      teamK1: "本部长", teamK2: "经理", teamR1: "全球就业·居留（Job）本部长（23年资历）",
+      teamR2: "各国签证·居留案例整理经理（22年资历）", teamR3: "第一阶段 安全·合规·评价运营经理（21年资历）", teamPanc: "PANC 名片 ↗" }
+  };
+  Object.keys(extra).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], extra[l]); });
+})();

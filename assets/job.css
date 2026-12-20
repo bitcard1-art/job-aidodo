@@ -313,3 +313,9 @@ html{scroll-padding-bottom:96px}
 html{scroll-padding-top:76px}
 #home,#cases,#youth,#interview,#reviews,#experts,#companies,#roadmap,#principles,#connect,section[id],div[id].lock-card{scroll-margin-top:76px}
 @media(max-width:560px){html{scroll-padding-top:70px}#home,#cases,#youth,#interview,#reviews,#experts,#companies,#roadmap,#principles,#connect,section[id],div[id].lock-card{scroll-margin-top:70px}}
+
+/* ── team (제12본부 Job 전담 본부) 2026-12-20 ── */
+.team-lead{margin:8px 2px 12px;font-size:13.5px;color:#33415e;line-height:1.6}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr}}
+.team-grid .info .go{font-size:12.5px;font-weight:800;color:var(--blue);text-decoration:none}
