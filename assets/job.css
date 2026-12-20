@@ -322,3 +322,7 @@ html{scroll-padding-top:76px}
 
 /* 2026-12-20 — 좁은 화면에서 긴 영문 비자 pill 줄바꿈 허용(가로 넘침 방지) */
 .case-top .pill, .review-board .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+/* 2026-12-20 — 리뷰 영역 모바일 그리드 아이템 min-width:0 + 긴 버튼 줄바꿈(영문 가로 넘침 방지) */
+.review-layout > *{min-width:0}
+@media(max-width:960px){.review-layout{grid-template-columns:minmax(0,1fr)}}
+.review-gate .btn{white-space:normal;text-align:center}
