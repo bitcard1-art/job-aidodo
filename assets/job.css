@@ -326,3 +326,4 @@ html{scroll-padding-top:76px}
 .review-layout > *{min-width:0}
 @media(max-width:960px){.review-layout{grid-template-columns:minmax(0,1fr)}}
 .review-gate .btn{white-space:normal;text-align:center}
+.team-grid .info .kicker{align-self:flex-start}
