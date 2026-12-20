@@ -138,17 +138,24 @@
   }
 
   /* ── auth strip ─────────────────────────────────────── */
+  /* /v1/account/session?probe=1 실제 응답: { ok, authenticated, user:{id,email,name,...}, roles, activeRole, ... } — member 필드는 없다. */
+  function memberFromSession(s) {
+    if (!s || !s.authenticated) return null;
+    if (s.member) return s.member;
+    if (s.user) return s.user;
+    return s;
+  }
   async function loadSession() {
     try {
       var acc = window.aidodoAccount;
       if (acc && acc.getSession) {
         var cur = acc.getSession();
-        if (cur && cur.authenticated) { state.member = cur.member || cur; return; }
+        var m0 = memberFromSession(cur);
+        if (m0) { state.member = m0; return; }
       }
     } catch (e) {}
     var r = await api("/v1/account/session?probe=1");
-    if (r.ok && r.data && r.data.authenticated && r.data.member) state.member = r.data.member;
-    else state.member = null;
+    state.member = (r.ok && r.data) ? memberFromSession(r.data) : null;
   }
   function reviewLoginHref(withProvider) {
     var base = location.href.split("#")[0];
@@ -816,7 +823,7 @@
     setInterval(loadUnifiedPool, 60000);
     loadSession().then(renderMember);
     await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
-    try { if (window.aidodoAccount && window.aidodoAccount.refresh) window.aidodoAccount.refresh().then(function (s) { if (s && s.authenticated && s.member) { state.member = s.member; renderMember(); } }).catch(function () {}); } catch (e) {}
+    try { if (window.aidodoAccount && window.aidodoAccount.refresh) window.aidodoAccount.refresh().then(function (s) { var m = memberFromSession(s); if (m) { state.member = m; renderMember(); } }).catch(function () {}); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
