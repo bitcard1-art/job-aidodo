@@ -88,6 +88,7 @@
   /* ── language ───────────────────────────────────────── */
   function applyStaticLang() {
     document.documentElement.lang = state.lang;
+    document.title = t("pageTitle");
     var sel = $("langSelect");
     if (sel) sel.value = state.lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -149,9 +150,26 @@
     if (r.ok && r.data && r.data.authenticated && r.data.member) state.member = r.data.member;
     else state.member = null;
   }
-  function reviewLoginHref() {
+  function reviewLoginHref(withProvider) {
     var base = location.href.split("#")[0];
-    return "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(base + "#reviews");
+    var href = "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(base + "#reviews") + "&lang=" + encodeURIComponent(state.lang);
+    if (withProvider) href += "&provider=google";
+    return href;
+  }
+  /** 외부 AIDODO 패밀리(Pay·Pro·KAMF·Trade·Cloud·CS 등)로 이동해도 현재 선택 언어를 승계한다. */
+  function syncFamilyLinks() {
+    var hosts = ["pay.aidodo.kr", "pro.aidodo.kr", "kamf.aidodo.kr", "trade.aidodo.kr", "cloud.aidodo.kr", "cs.aidodo.kr", "b2b.aidodo.kr", "bpo.aidodo.kr", "showcase.aidodo.kr", "geo.aidodo.kr", "axc.aidodo.kr"];
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var raw = a.getAttribute("href") || "";
+      if (!/^https:\/\//.test(raw)) return;
+      var ok = hosts.some(function (h) { return raw.indexOf("//" + h) >= 0; });
+      if (!ok) return;
+      try {
+        var u = new URL(raw);
+        u.searchParams.set("lang", state.lang);
+        a.setAttribute("href", u.toString());
+      } catch (e) {}
+    });
   }
   /** 정책: 리뷰 작성은 로그인한 통합회원만 — 비로그인은 작성 폼 대신 로그인 유도 카드를 보여 준다. */
   function renderReviewGate() {
@@ -159,7 +177,7 @@
     var signed = Boolean(state.member);
     if (form) form.hidden = !signed;
     if (gate) gate.hidden = signed;
-    if (rl) rl.setAttribute("href", reviewLoginHref());
+    if (rl) rl.setAttribute("href", reviewLoginHref(true));
   }
   function renderMember() {
     var strip = $("authStrip"), av = $("authAv"), name = $("authName"), sub = $("authSub"), login = $("authLogin"), top = $("topLogin");
@@ -170,18 +188,19 @@
         if (av) av.textContent = String(label).slice(0, 1).toUpperCase();
         if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authSignedName", { name: label }); }
         if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authSignedSub"); }
-        if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job"); login.textContent = t("navMyAccount"); }
-        if (top) { top.textContent = t("navMyAccount"); }
+        if (login) { login.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&lang=" + encodeURIComponent(state.lang)); login.textContent = t("navMyAccount"); }
+        if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navMyAccount"); }
       } else {
         strip.setAttribute("data-state", "guest");
         if (av) av.textContent = "G";
         if (name) { name.removeAttribute("data-i18n"); name.textContent = t("authGuestTitle"); }
         if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = t("authGuestSub"); }
-        if (login) { login.setAttribute("href", reviewLoginHref()); login.textContent = t("authLogin"); }
-        if (top) top.textContent = t("navTopLogin");
+        if (login) { login.setAttribute("href", reviewLoginHref(true)); login.textContent = t("authLogin"); }
+        if (top) { top.setAttribute("href", "https://cloud.aidodo.kr/account/?site=job&next=" + encodeURIComponent(location.href.split("#")[0]) + "&lang=" + encodeURIComponent(state.lang)); top.textContent = t("navTopLogin"); }
       }
     }
     renderReviewGate();
+    syncFamilyLinks();
   }
 
   /* ── cases ──────────────────────────────────────────── */
@@ -531,11 +550,10 @@
     { key: "usajobs", name: "USAJOBS", url: "https://www.usajobs.gov", region: "US", host: "usajobs.gov", descKey: "chUsajobs" },
     { key: "careeronestop", name: "CareerOneStop", url: "https://www.careeronestop.org", region: "US", host: "careeronestop.org", descKey: "chCareerOneStop" },
     { key: "workforceau", name: "Workforce Australia", url: "https://www.workforceaustralia.gov.au", region: "AU", host: "workforceaustralia.gov.au", descKey: "chWorkforceAu" },
-    { key: "makeitde", name: "Make it in Germany", url: "https://www.make-it-in-germany.com/en/jobs", region: "DE", host: "make-it-in-germany.com", descKey: "chMakeItDe" },
-    { key: "linkedin", name: "LinkedIn Jobs", url: "https://www.linkedin.com/jobs/", region: "GLOBAL", host: "linkedin.com/jobs", descKey: "chLinkedIn" },
-    { key: "indeed", name: "Indeed", url: "https://www.indeed.com", region: "GLOBAL", host: "indeed.com", descKey: "chIndeed" }
+    { key: "makeitde", name: "Make it in Germany", url: "https://www.make-it-in-germany.com/en/jobs", region: "DE", host: "make-it-in-germany.com", descKey: "chMakeItDe" }
   ];
-  var YOUTH_REGIONS = ["KR", "EU", "JP", "US", "AU", "DE", "GLOBAL"];
+  // 공식 정부·공공 채널만 노출한다(민간 잡보드 LinkedIn·Indeed 는 제외).
+  var YOUTH_REGIONS = ["KR", "EU", "JP", "US", "AU", "DE"];
   function regionLabel(code) {
     var m = { KR: "regionKR", EU: "regionEU", JP: "regionJP", US: "regionUS", AU: "regionAU", DE: "regionDE", GLOBAL: "regionGLOBAL" };
     return t(m[code] || code);
@@ -785,6 +803,8 @@
     detectAccountWidget();
     state.lang = initialLang();
     applyStaticLang();
+    renderReviewGate();
+    syncFamilyLinks();
     renderPrinciples();
     renderChannels();
     loadPool();

@@ -308,3 +308,8 @@ html{scroll-padding-bottom:96px}
   .ai-chat-inline{display:inline-flex}
   .site-footer{padding-bottom:40px}
 }
+
+/* ── 2026-12-20 P1: sticky 헤더(58px) 아래로 앵커 섹션이 가리지 않게 scroll-margin ── */
+html{scroll-padding-top:76px}
+#home,#cases,#youth,#interview,#reviews,#experts,#companies,#roadmap,#principles,#connect,section[id],div[id].lock-card{scroll-margin-top:76px}
+@media(max-width:560px){html{scroll-padding-top:70px}#home,#cases,#youth,#interview,#reviews,#experts,#companies,#roadmap,#principles,#connect,section[id],div[id].lock-card{scroll-margin-top:70px}}
