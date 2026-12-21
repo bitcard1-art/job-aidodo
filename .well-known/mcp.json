@@ -268,7 +268,7 @@
     "llms_txt": "https://panc.krsys.net/llms.txt",
     "ai_catalog": "https://panc.krsys.net/ai-catalog.json",
     "well_known_mcp": "https://panc.krsys.net/.well-known/mcp.json",
-    "description_ko": "판크(PANC) AI 명함 61명 조직(공개). PANC 도구 3종(공개·무토큰): panc_card_lookup · panc_consult · panc_meeting_request — 모두 이 엔드포인트 https://api.aidodo.kr/mcp 에서 제공합니다.",
-    "description_en": "PANC AI persona name cards (61 public AIDODO organization cards). Three public, token-free PANC tools — panc_card_lookup, panc_consult, panc_meeting_request — are served by this endpoint https://api.aidodo.kr/mcp."
+    "description_ko": "판크(PANC) AI 명함 100명 조직(의장 포함 · AI 직원 99명 · 전문 영업 39명, 공개). PANC 도구 3종(공개·무토큰): panc_card_lookup · panc_consult · panc_meeting_request — 모두 이 엔드포인트 https://api.aidodo.kr/mcp 에서 제공합니다.",
+    "description_en": "PANC AI persona name cards (100 public AIDODO cards: chair + 99 AI staff incl. 39 specialist sales). Three public, token-free PANC tools — panc_card_lookup, panc_consult, panc_meeting_request — are served by this endpoint https://api.aidodo.kr/mcp."
   }
 }
