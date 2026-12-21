@@ -36,14 +36,14 @@
 
 ## AI · MCP 발견 파일
 
-- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - MCP 발견 파일: https://job.aidodo.kr/.well-known/mcp.json
 - AI 카탈로그: https://job.aidodo.kr/ai-catalog.json · 공용 허브 카탈로그: https://aidodo.kr/ai-catalog.json
 - llms.txt: https://job.aidodo.kr/llms.txt · llms-full.txt: https://job.aidodo.kr/llms-full.txt
 - robots.txt: https://job.aidodo.kr/robots.txt · sitemap.xml: https://job.aidodo.kr/sitemap.xml
 - 개인정보처리방침: https://job.aidodo.kr/privacy.html · 이용약관: https://job.aidodo.kr/terms.html
 
-English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://job.aidodo.kr/.well-known/mcp.json; site AI catalog https://job.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://job.aidodo.kr/privacy.html; terms https://job.aidodo.kr/terms.html.
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.9.0, 44 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://job.aidodo.kr/.well-known/mcp.json; site AI catalog https://job.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://job.aidodo.kr/privacy.html; terms https://job.aidodo.kr/terms.html.
 
 
 ## AI assistants

@@ -3,10 +3,12 @@
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO Global Job & Stay Hub — 글로벌 고용·체류 (공용 서버 도도 · Dodo)",
   "description": "AIDODO Global Job & Stay Hub (job.aidodo.kr) is Stage 1 of AIDODO's global employment and stay guide: country and visa cases, official help channels, career portals, city settlement guides, AI mock interviews and experience reviews in five languages. Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status and company_cs_inquire. Stage 1 only — no direct employer–job-seeker connection until legal review; Korea E-9 placement is excluded.",
-  "description_ko": "job.aidodo.kr은 AIDODO 글로벌 고용·체류 허브(1단계)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status·company_cs_inquire를 제공합니다. 1단계만 운영하며 기업-구직자 직접 연결은 법률 검토 전까지 잠금(JOB_STAGE2_ENABLED=false), 한국 E-9 직업 알선은 다루지 않습니다. 전체 34개 도구.",
-  "version": "1.8.0",
-  "protocolVersion": "2025-06-18",
+  "description_ko": "job.aidodo.kr은 AIDODO 글로벌 고용·체류 허브(1단계)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status·company_cs_inquire를 제공합니다. 1단계만 운영하며 기업-구직자 직접 연결은 법률 검토 전까지 잠금(JOB_STAGE2_ENABLED=false), 한국 E-9 직업 알선은 다루지 않습니다. 전체 44개 도구.",
+  "version": "1.9.0",
+  "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
     "2025-06-18",
     "2025-03-26",
     "2024-11-05"
@@ -43,16 +45,19 @@
     "role_en": "Global employment and stay hub (Stage 1) — country cases, official channels, career portals, settlement guides, AI mock interviews and experience reviews."
   },
   "tools": {
-    "count": 34,
-    "countVerifiedAt": "2026-12-18",
+    "count": 44,
+    "countVerifiedAt": "2026-12-21",
     "site_relevant": [
       "aidodo_list_services",
       "aidodo_get_requirements",
       "aidodo_submit_request",
       "aidodo_check_status",
-      "company_cs_inquire"
+      "company_cs_inquire",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews"
     ],
-    "details": "https://showcase.aidodo.kr/ai-catalog.json",
+    "details": "https://job.aidodo.kr/ai-catalog.json",
     "list": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -87,10 +92,39 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
-    "readOnly": 19,
-    "write": 15
+    "readOnly": 29,
+    "write": 15,
+    "categories": {
+      "platform_catalog": 2,
+      "intake_status": 2,
+      "geo": 2,
+      "kamf": 3,
+      "b2b": 4,
+      "bpo": 2,
+      "showcase": 2,
+      "pro": 3,
+      "sales_admin": 4,
+      "company_cs": 1,
+      "trade_procurement_db": 5,
+      "panc": 5,
+      "job": 3,
+      "pay": 3,
+      "axc": 1,
+      "cloud": 1,
+      "cs": 1
+    }
   },
   "authentication": {
     "required": false,
@@ -117,7 +151,17 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
     "guest_tools": [
       "b2b_request_quote",
@@ -161,9 +205,12 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "note": "Official MCP Registry latest is None (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
+    "note": "Official MCP Registry latest is 1.9.0 (published 2026-12-21); the live server is 1.9.0 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "status": "active",
+    "latestPublishedVersion": "1.9.0",
+    "latestPublishedAt": "2026-12-21"
   },
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://job.aidodo.kr/.well-known/ard.json",
   "panc": {
