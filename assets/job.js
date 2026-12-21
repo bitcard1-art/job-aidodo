@@ -358,6 +358,9 @@
         if (c.official_links && c.official_links.length) {
           html += '<div><p class="case-h">' + esc(t("lblLinks")) + '</p><div class="case-links">' + c.official_links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join("") + '</div></div>';
         }
+        if (c.sources && c.sources.length) {
+          html += '<div><p class="case-h">' + esc(t("lblSources")) + '</p><div class="case-links">' + c.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc((s.id ? "[" + s.id + "] " : "") + (s.label || "")) + ' ↗</a>'; }).join("") + '</div></div>';
+        }
         html += '</div>';
       }
       html += '<div class="case-foot"><span class="case-checked">' + esc(t("lblChecked")) + ' ' + esc(c.checked_at || "") + '</span><div class="case-actions">';

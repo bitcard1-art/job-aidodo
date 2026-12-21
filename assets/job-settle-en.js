@@ -264,12 +264,14 @@ window.JOB_SETTLE.en = {
           "Company housing (社宅) or dorm is best if available. Otherwise ask a real-estate agency for foreigner-friendly listings.",
           "Before signing, receive the Important Matters Explanation (重要事項説明) and a written breakdown of initial costs.",
           "A guarantor company (保証会社) is standard — check the joining and guarantee fees.",
-          "Within 14 days of arrival, register your address at the ward office (住民登録) — your address goes on the back of your residence card."
+          "Within 14 days of arrival, register your address at the ward office (住民登録) — your address goes on the back of your residence card.",
+          "A 2024 Tokyo working-holiday review: a room at ¥70,000/month cost ¥288,400 in the first month, and ¥566,400 including a 3.5-month cancellation penalty (about 5× the rent). Check the total on the written estimate first."
         ],
         scams: [
           "Refuse requests to wire shikikin or rent before viewing the room.",
           "Check the agency's registration number for listings far below market or abnormally high agency fees.",
-          "Refuse payment pressure without a contract or Important Matters Explanation, and check the restoration-cost terms."
+          "Refuse payment pressure without a contract or Important Matters Explanation, and check the restoration-cost terms.",
+          "Some workers were refused for being foreign, for having no Japanese address or phone number, or for having no Japanese guarantor. Ask first about foreigner-friendly listings, guarantor companies and required documents."
         ]
       },
       medical: {
@@ -278,7 +280,8 @@ window.JOB_SETTLE.en = {
         language: "Ward offices and hospitals sometimes offer interpreting services or translation devices. The MHLW foreign employment service can also advise.",
         tips: [
           "Memorise '救急車をお願いします' (please call an ambulance) and write your address down in advance.",
-          "Carry your insurance card, residence card and passport together."
+          "Carry your insurance card, residence card and passport together.",
+          "A 2018 review: a 10-minute shingles consultation cost about KRW 150,000 plus medicine without insurance; a cold costs ¥2,500–3,000 (about double without insurance). NHI still leaves a 30% copay — compare private insurance before departure."
         ]
       },
       checklist: [

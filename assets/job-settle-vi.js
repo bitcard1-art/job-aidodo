@@ -264,12 +264,14 @@ window.JOB_SETTLE.vi = {
           "Nếu công ty có nhà ở (社宅) hoặc ký túc xá thì tốt nhất. Nếu không, hãy hỏi công ty bất động sản về nhà chấp nhận người nước ngoài.",
           "Trước khi ký, nhận Giải thích các điểm quan trọng (重要事項説明) và bảng chi tiết chi phí ban đầu bằng văn bản.",
           "Thường phải dùng công ty bảo lãnh (保証会社) — kiểm tra phí gia nhập và phí bảo lãnh.",
-          "Trong vòng 14 ngày sau nhập cảnh, đăng ký địa chỉ tại văn phòng quận (住民登録) — địa chỉ được ghi mặt sau thẻ lưu trú."
+          "Trong vòng 14 ngày sau nhập cảnh, đăng ký địa chỉ tại văn phòng quận (住民登録) — địa chỉ được ghi mặt sau thẻ lưu trú.",
+          "Một bài đăng working holiday Tokyo (2024): phòng thuê 70.000 yên/tháng tốn 288.400 yên tháng đầu, tính cả phí phạt hợp đồng 3,5 tháng là 566.400 yên (khoảng 5 lần tiền thuê). Hãy xem tổng trên báo giá trước."
         ],
         scams: [
           "Từ chối yêu cầu chuyển shikikin hoặc tiền thuê trước khi xem phòng.",
           "Với tin đăng rẻ bất thường hoặc phí môi giới cao bất thường, hãy kiểm tra số đăng ký của công ty bất động sản.",
-          "Từ chối bị giục trả tiền khi chưa có hợp đồng hoặc Giải thích các điểm quan trọng, và kiểm tra điều khoản khôi phục hiện trạng."
+          "Từ chối bị giục trả tiền khi chưa có hợp đồng hoặc Giải thích các điểm quan trọng, và kiểm tra điều khoản khôi phục hiện trạng.",
+          "Có người bị từ chối vì là người nước ngoài, vì không có địa chỉ·số điện thoại tại Nhật, hoặc không có người bảo lãnh Nhật. Hãy hỏi trước về nhà nhận người nước ngoài, công ty bảo lãnh và giấy tờ cần thiết."
         ]
       },
       medical: {
@@ -278,7 +280,8 @@ window.JOB_SETTLE.vi = {
         language: "Văn phòng quận, bệnh viện đôi khi có dịch vụ phiên dịch hoặc máy dịch. Bộ Y tế Lao động có dịch vụ tư vấn việc làm cho người nước ngoài.",
         tips: [
           "Khi cấp cứu, hãy ghi sẵn câu '救急車をお願いします' (gọi xe cứu thương) và địa chỉ nhà.",
-          "Mang theo thẻ bảo hiểm, thẻ lưu trú và hộ chiếu."
+          "Mang theo thẻ bảo hiểm, thẻ lưu trú và hộ chiếu.",
+          "Một bài đăng năm 2018: khám zona 10 phút tốn khoảng 150.000 won tiền khám cộng tiền thuốc khi không có bảo hiểm; khám cảm cúm 2.500–3.000 yên (gấp đôi nếu không có bảo hiểm). NHI vẫn tự trả 30% — hãy so sánh bảo hiểm tư nhân trước khi xuất cảnh."
         ]
       },
       checklist: [

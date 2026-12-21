@@ -16,9 +16,9 @@ window.JOB_I18N = {
     authChip1: "AIDODO 통합회원 (이메일 · Google)", authChip2: "리뷰 작성 · 도움됐어요 · 내 기록", authChip3: "로그인 없이도 열람·검색 가능",
     authSignedName: "{name} 님으로 로그인됨", authSignedSub: "통합회원 (이메일 · Google) — 리뷰에 회원이 연결됩니다.",
     casesKicker: "국가별 · 비자별 사례 DB", casesTitle: "출입국·비자·현지 근무, 경험으로 먼저 확인하세요",
-    casesLead: "모든 사례에 확인 기준일(2026-12-20)과 공식 기관 링크를 병기합니다. 규정은 바뀔 수 있으니 신청·방문 전에 공식 기관에서 최신 내용을 확인하세요.",
+    casesLead: "모든 사례에 확인 기준일(2026-12-21)과 공식 기관 링크를 병기합니다. 규정은 바뀔 수 있으니 신청·방문 전에 공식 기관에서 최신 내용을 확인하세요.",
     caseSearchPh: "사례 검색 (예: 안산, E-9, 하이코리아, ESTA)", casesEmpty: "조건에 맞는 사례가 없습니다.", casesLoading: "사례를 불러오는 중…", caseError: "사례를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.", retry: "다시 불러오기",
-    btnDetail: "자세히 보기", btnClose: "접기", lblSteps: "진행 순서", lblDocs: "준비 서류", lblCautions: "주의 사항", lblLinks: "공식 기관 링크", lblChecked: "확인 기준일", btnWriteReview: "이 경험으로 리뷰 쓰기",
+    btnDetail: "자세히 보기", btnClose: "접기", lblSteps: "진행 순서", lblDocs: "준비 서류", lblCautions: "주의 사항", lblLinks: "공식 기관 링크", lblSources: "근거·출처 (조사미 고충 자산)", lblChecked: "확인 기준일", btnWriteReview: "이 경험으로 리뷰 쓰기",
     revKicker: "실시간 회원 경험 리뷰", revTitle: "실제로 다녀와 본 사람들의 경험을 나누세요",
     revLead: "여권번호·전화번호·계좌번호 같은 개인정보, 유료 알선·비자 대행 광고, 욕설·비방은 자동으로 차단됩니다. 법률 자문이 아닌 경험 공유입니다.",
     revFormTitle: "경험 리뷰 작성", revLoginNote: "통합회원으로 로그인됨 — 리뷰가 회원 계정에 연결됩니다.",
@@ -50,7 +50,7 @@ window.JOB_I18N = {
     pri2t: "불법 브로커·비방 자동 필터", pri2d: "사설 유료 알선·비자 대행 홍보, 광고성 연락처, 욕설·명예훼손 표현은 자동으로 차단합니다.",
     pri3t: "법률 자문·유료 직업알선 회피", pri3d: "AIDODO는 판정·중개 수수료를 받지 않습니다. 기존 사례·공식 기관 링크와 Pro 전문가(공인노무사·변호사·행정사·세무사) 연결만 제공합니다.",
     pri4t: "통합회원 기반 쓰기 · Rate Limit · XSS·인젝션 방어 · TRACE", pri4d: "쓰기는 통합회원(AIDODO SSO)에 연결되고 IP별 시간당 상한·입력 정규화·파라미터 바인딩으로 막으며, 접수는 TRACE에 남습니다.",
-    pri5t: "확인 기준일 · 공식 기관 링크 병기", pri5d: "모든 사례는 규정이 바뀔 수 있어 확인 기준일(2026-12-20)과 공식 기관 링크를 함께 표시합니다.",
+    pri5t: "확인 기준일 · 공식 기관 링크 병기", pri5d: "모든 사례는 규정이 바뀔 수 있어 확인 기준일(2026-12-21)과 공식 기관 링크를 함께 표시합니다.",
     footNote: "AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않습니다. 모든 사례와 리뷰는 참고용이며 공식 기관의 최신 안내가 우선합니다.",
     footFamilyH: "AIDODO 패밀리", footPrivacy: "개인정보 처리방침", footTerms: "이용약관", footCs: "통합 고객센터"
   },
@@ -71,9 +71,9 @@ window.JOB_I18N = {
     authChip1: "AIDODO account (email · Google)", authChip2: "Write reviews · helpful votes · my records", authChip3: "Browsing works without sign-in",
     authSignedName: "Signed in as {name}", authSignedSub: "AIDODO account (email · Google) — reviews are linked to your member.",
     casesKicker: "Country & visa case DB", casesTitle: "Check immigration, visa and local work through real cases first",
-    casesLead: "Every case lists its checked date (2026-12-20) and official links. Rules change — verify with the official authority before applying or visiting.",
+    casesLead: "Every case lists its checked date (2026-12-21) and official links. Rules change — verify with the official authority before applying or visiting.",
     caseSearchPh: "Search cases (e.g. Ansan, E-9, HiKorea, ESTA)", casesEmpty: "No cases match your filter.", casesLoading: "Loading cases…", caseError: "Could not load cases. Please try again shortly.", retry: "Retry",
-    btnDetail: "Show details", btnClose: "Collapse", lblSteps: "Steps", lblDocs: "Documents", lblCautions: "Cautions", lblLinks: "Official links", lblChecked: "Checked", btnWriteReview: "Write a review about this",
+    btnDetail: "Show details", btnClose: "Collapse", lblSteps: "Steps", lblDocs: "Documents", lblCautions: "Cautions", lblLinks: "Official links", lblSources: "Sources (Chami research)", lblChecked: "Checked", btnWriteReview: "Write a review about this",
     revKicker: "Live member experience reviews", revTitle: "Share what you actually experienced",
     revLead: "Personal data (passport, phone, bank account), paid placement or visa-agency ads, profanity and defamation are blocked automatically. This is shared experience, not legal advice.",
     revFormTitle: "Write an experience review", revLoginNote: "Signed in with your AIDODO account — your review will be linked to it.",
@@ -105,7 +105,7 @@ window.JOB_I18N = {
     pri2t: "Illegal broker ads & defamation filter", pri2d: "Paid private placement, visa-agency ads, promotional contacts, profanity and defamation are blocked automatically.",
     pri3t: "No legal advice, no paid placement", pri3d: "AIDODO takes no fee for judgments or placement. It only offers recorded cases, official links and a route to Pro experts (licensed labour consultant, lawyer, administrative agent, tax accountant).",
     pri4t: "Member-based writes · rate limit · XSS/injection defense · TRACE", pri4d: "Writes link to the AIDODO account, are capped per IP per hour, normalized and parameterized, and recorded in TRACE.",
-    pri5t: "Checked date & official links on every case", pri5d: "Rules change, so every case shows its checked date (2026-12-20) and official authority links.",
+    pri5t: "Checked date & official links on every case", pri5d: "Rules change, so every case shows its checked date (2026-12-21) and official authority links.",
     footNote: "AIDODO does not provide legal advice, paid placement or visa services. All cases and reviews are for reference; official authority guidance prevails.",
     footFamilyH: "AIDODO family", footPrivacy: "Privacy policy", footTerms: "Terms of use", footCs: "Help center"
   },
@@ -126,9 +126,9 @@ window.JOB_I18N = {
     authChip1: "Tài khoản AIDODO (email · Google)", authChip2: "Viết đánh giá · bình chọn hữu ích · hồ sơ của tôi", authChip3: "Xem và tìm kiếm không cần đăng nhập",
     authSignedName: "Đã đăng nhập: {name}", authSignedSub: "Tài khoản AIDODO (email · Google) — đánh giá sẽ gắn với hội viên.",
     casesKicker: "CSDL hồ sơ theo quốc gia & visa", casesTitle: "Xuất nhập cảnh·visa·làm việc tại chỗ, xem hồ sơ thực tế trước",
-    casesLead: "Mỗi hồ sơ đều ghi ngày kiểm tra (2026-12-20) và link cơ quan chính thức. Quy định có thể thay đổi — hãy xác nhận lại trước khi nộp hồ sơ hoặc đến nơi.",
+    casesLead: "Mỗi hồ sơ đều ghi ngày kiểm tra (2026-12-21) và link cơ quan chính thức. Quy định có thể thay đổi — hãy xác nhận lại trước khi nộp hồ sơ hoặc đến nơi.",
     caseSearchPh: "Tìm hồ sơ (vd: Ansan, E-9, HiKorea, ESTA)", casesEmpty: "Không có hồ sơ phù hợp.", casesLoading: "Đang tải hồ sơ…", caseError: "Không tải được hồ sơ. Vui lòng thử lại sau.", retry: "Tải lại",
-    btnDetail: "Xem chi tiết", btnClose: "Thu gọn", lblSteps: "Các bước", lblDocs: "Giấy tờ cần chuẩn bị", lblCautions: "Lưu ý", lblLinks: "Link cơ quan chính thức", lblChecked: "Ngày kiểm tra", btnWriteReview: "Viết đánh giá cho hồ sơ này",
+    btnDetail: "Xem chi tiết", btnClose: "Thu gọn", lblSteps: "Các bước", lblDocs: "Giấy tờ cần chuẩn bị", lblCautions: "Lưu ý", lblLinks: "Link cơ quan chính thức", lblSources: "Nguồn tham khảo (Chami)", lblChecked: "Ngày kiểm tra", btnWriteReview: "Viết đánh giá cho hồ sơ này",
     revKicker: "Đánh giá trải nghiệm hội viên trực tiếp", revTitle: "Chia sẻ điều bạn đã tự trải qua",
     revLead: "Thông tin cá nhân (hộ chiếu, điện thoại, tài khoản ngân hàng), quảng cáo môi giới·dịch vụ visa thu phí, lời lăng mạ·vu khống sẽ bị chặn tự động. Đây là chia sẻ trải nghiệm, không phải tư vấn pháp lý.",
     revFormTitle: "Viết đánh giá trải nghiệm", revLoginNote: "Đã đăng nhập bằng tài khoản AIDODO — đánh giá sẽ được gắn với tài khoản của bạn.",
@@ -160,7 +160,7 @@ window.JOB_I18N = {
     pri2t: "Lọc quảng cáo môi giới bất hợp pháp & lăng mạ", pri2d: "Quảng cáo môi giới·dịch vụ visa thu phí, liên hệ quảng cáo, lời lăng mạ·vu khống bị chặn tự động.",
     pri3t: "Không tư vấn pháp lý, không môi giới thu phí", pri3d: "AIDODO không thu phí phán quyết hay môi giới. Chỉ cung cấp hồ sơ, link cơ quan chính thức và kết nối chuyên gia Pro (tư vấn lao động·luật sư·đại lý hành chính·kế toán thuế).",
     pri4t: "Ghi theo hội viên · giới hạn tốc độ · chống XSS·injection · TRACE", pri4d: "Ghi gắn tài khoản AIDODO, giới hạn theo IP mỗi giờ, chuẩn hóa đầu vào và ghi vào TRACE.",
-    pri5t: "Ngày kiểm tra · link cơ quan chính thức", pri5d: "Mỗi hồ sơ ghi ngày kiểm tra (2026-12-20) và link cơ quan chính thức.",
+    pri5t: "Ngày kiểm tra · link cơ quan chính thức", pri5d: "Mỗi hồ sơ ghi ngày kiểm tra (2026-12-21) và link cơ quan chính thức.",
     footNote: "AIDODO không tư vấn pháp lý, không môi giới việc làm thu phí, không làm dịch vụ visa. Mọi hồ sơ và đánh giá chỉ để tham khảo; hướng dẫn chính thức của cơ quan có hiệu lực cao nhất.",
     footFamilyH: "Gia đình AIDODO", footPrivacy: "Chính sách quyền riêng tư", footTerms: "Điều khoản sử dụng", footCs: "Trung tâm hỗ trợ"
   },
@@ -181,9 +181,9 @@ window.JOB_I18N = {
     authChip1: "AIDODO 統合会員（メール · Google）", authChip2: "レビュー投稿 · 役立った · 自分の記録", authChip3: "ログインなしでも閲覧・検索可能",
     authSignedName: "{name} さんでログイン中", authSignedSub: "統合会員（メール · Google） — レビューが会員に紐づきます。",
     casesKicker: "国別・ビザ別の事例DB", casesTitle: "入管・ビザ・現地勤務は、事例で先に確認",
-    casesLead: "すべての事例に確認基準日（2026-12-20）と公式機関リンクを併記しています。制度は変わることがあるので、申請・訪問前に公式機関で最新の情報を確認してください。",
+    casesLead: "すべての事例に確認基準日（2026-12-21）と公式機関リンクを併記しています。制度は変わることがあるので、申請・訪問前に公式機関で最新の情報を確認してください。",
     caseSearchPh: "事例検索（例: 安山、E-9、HiKorea、ESTA）", casesEmpty: "条件に合う事例がありません。", casesLoading: "事例を読み込み中…", caseError: "事例を読み込めませんでした。しばらくして再度お試しください。", retry: "再読み込み",
-    btnDetail: "詳細を見る", btnClose: "閉じる", lblSteps: "手順", lblDocs: "準備書類", lblCautions: "注意点", lblLinks: "公式機関リンク", lblChecked: "確認基準日", btnWriteReview: "この経験でレビューを書く",
+    btnDetail: "詳細を見る", btnClose: "閉じる", lblSteps: "手順", lblDocs: "準備書類", lblCautions: "注意点", lblLinks: "公式機関リンク", lblSources: "根拠・出典（チャミ調査）", lblChecked: "確認基準日", btnWriteReview: "この経験でレビューを書く",
     revKicker: "リアルタイム会員体験レビュー", revTitle: "実際に行ってみた人の経験を共有してください",
     revLead: "旅券番号・電話番号・口座番号などの個人情報、有料紹介・ビザ代行の広告、暴言・誹謗は自動で遮断されます。法律相談ではなく体験共有です。",
     revFormTitle: "体験レビューを書く", revLoginNote: "統合会員としてログイン中 — レビューは会員アカウントに紐づきます。",
@@ -215,7 +215,7 @@ window.JOB_I18N = {
     pri2t: "違法ブローカー・誹謗の自動フィルター", pri2d: "個人的な有料紹介・ビザ代行の宣伝、広告的連絡先、暴言・名誉毀損は自動で遮断します。",
     pri3t: "法律相談・有料職業紹介の回避", pri3d: "AIDODO は判断・仲介手数料を取りません。事例・公式機関リンクと Pro 専門家（労務・弁護士・行政書士・税理士）連携のみ提供します。",
     pri4t: "統合会員ベースの書き込み · レート制限 · XSS・インジェクション対策 · TRACE", pri4d: "書き込みは AIDODO アカウントに紐づき、IPごとの時間制限・入力正規化・パラメータ化で守り、TRACE に記録します。",
-    pri5t: "確認基準日・公式機関リンク併記", pri5d: "すべての事例に確認基準日（2026-12-20）と公式機関リンクを表示します。",
+    pri5t: "確認基準日・公式機関リンク併記", pri5d: "すべての事例に確認基準日（2026-12-21）と公式機関リンクを表示します。",
     footNote: "AIDODO は法律相談・有料職業紹介・ビザ代行を行いません。すべての事例とレビューは参考用で、公式機関の最新案内が優先します。",
     footFamilyH: "AIDODO ファミリー", footPrivacy: "個人情報処理方針", footTerms: "利用規約", footCs: "統合カスタマーセンター"
   },
@@ -236,9 +236,9 @@ window.JOB_I18N = {
     authChip1: "AIDODO 统一会员（邮箱 · Google）", authChip2: "写评价·有帮助·我的记录", authChip3: "未登录也可浏览·搜索",
     authSignedName: "已登录：{name}", authSignedSub: "统一会员（邮箱 · Google）— 评价将关联到会员。",
     casesKicker: "按国家·签证案例库", casesTitle: "出入境·签证·当地工作，先用真实案例确认",
-    casesLead: "所有案例均标注确认基准日（2026-12-20）和官方机构链接。规定可能变化，请在申请·访问前向官方机构确认最新内容。",
+    casesLead: "所有案例均标注确认基准日（2026-12-21）和官方机构链接。规定可能变化，请在申请·访问前向官方机构确认最新内容。",
     caseSearchPh: "搜索案例（例：安山、E-9、HiKorea、ESTA）", casesEmpty: "没有符合条件的案例。", casesLoading: "正在加载案例…", caseError: "案例加载失败，请稍后重试。", retry: "重新加载",
-    btnDetail: "查看详情", btnClose: "收起", lblSteps: "办理步骤", lblDocs: "准备材料", lblCautions: "注意事项", lblLinks: "官方机构链接", lblChecked: "确认基准日", btnWriteReview: "用此经验写评价",
+    btnDetail: "查看详情", btnClose: "收起", lblSteps: "办理步骤", lblDocs: "准备材料", lblCautions: "注意事项", lblLinks: "官方机构链接", lblSources: "依据·来源（调研资产）", lblChecked: "确认基准日", btnWriteReview: "用此经验写评价",
     revKicker: "实时会员经验评价", revTitle: "分享你亲身经历的经验",
     revLead: "护照号·电话·银行账号等个人信息，收费中介·签证代办广告，辱骂·诽谤会被自动拦截。这不是法律咨询，而是经验分享。",
     revFormTitle: "写经验评价", revLoginNote: "已使用统一会员登录 — 评价将关联到您的会员账号。",
@@ -270,7 +270,7 @@ window.JOB_I18N = {
     pri2t: "非法中介·诽谤自动过滤", pri2d: "私人收费中介·签证代办广告、广告性联系方式、辱骂·名誉毁损会自动拦截。",
     pri3t: "避免法律咨询·收费职业介绍", pri3d: "AIDODO 不收取判断或中介费。只提供案例、官方机构链接与 Pro 专家（劳务师·律师·行政士·税务师）连接。",
     pri4t: "统一会员写入 · 频率限制 · XSS·注入防护 · TRACE", pri4d: "写入关联 AIDODO 账户，按 IP 每小时限流、输入规范化与参数化，并记录到 TRACE。",
-    pri5t: "确认基准日·官方机构链接", pri5d: "所有案例都标注确认基准日（2026-12-20）和官方机构链接。",
+    pri5t: "确认基准日·官方机构链接", pri5d: "所有案例都标注确认基准日（2026-12-21）和官方机构链接。",
     footNote: "AIDODO 不提供法律咨询、收费职业介绍或签证代办。所有案例与评价仅供参考，官方机构最新指引优先。",
     footFamilyH: "AIDODO 家族", footPrivacy: "隐私政策", footTerms: "使用条款", footCs: "统一客服中心"
   }
@@ -453,7 +453,7 @@ window.JOB_I18N = {
 
 })();
 
-/* 2026-12-20 — 제12본부 글로벌 고용·체류(Job) 전담 본부 섹션 */
+/* 2026-12-21 — 제12본부 글로벌 고용·체류(Job) 전담 본부 섹션 */
 (function(){
   var extra = {
     ko: { teamKicker: "전담 본부", teamTitle: "이 허브는 AIDODO 제12본부 — 글로벌 고용·체류(Job) 본부가 맡습니다",
@@ -489,7 +489,7 @@ window.JOB_I18N = {
   Object.keys(r2add).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], r2add[l]); });
 })();
 
-/* 2026-12-20 — 대기업·외국계 공식 채용관 · 도시별 방값·의료·초기 정착 가이드 (5개국어) */
+/* 2026-12-21 — 대기업·외국계 공식 채용관 · 도시별 방값·의료·초기 정착 가이드 (5개국어) */
 (function(){
   var g = {
     ko: {
@@ -509,7 +509,7 @@ window.JOB_I18N = {
       setKicker: "🏙️ 도시별 방값 · 의료 · 초기 정착 가이드", setTitle: "낯선 도시의 첫 달, 무섭지 않게 — 방값·의료·정착을 한 화면에",
       setLead: "생활·정착 참고 정보입니다(직업알선 아님). 도시를 고르면 방값 시세, 집 구하는 안전한 루트와 사기 예방, 병원·응급실·보험 이용법, 입국 첫 주 체크리스트를 한 번에 보여 드립니다.",
       setPickH: "1) 도시를 고르세요", setHousingH: "방값 · 주거", setMedicalH: "의료 · 보험", setChecklistH: "입국 첫 주 체크리스트",
-      setDisc: "※ 참고 시세·절차이며 법률·의료·투자 자문이 아닙니다. 금액·제도는 바뀔 수 있으니 계약·방문 전 현지 공식 기관과 공인 전문가에게 확인하세요. (확인 기준일 2026-12-20)",
+      setDisc: "※ 참고 시세·절차이며 법률·의료·투자 자문이 아닙니다. 금액·제도는 바뀔 수 있으니 계약·방문 전 현지 공식 기관과 공인 전문가에게 확인하세요. (확인 기준일 2026-12-21)",
       setEmergencyLabel: "응급 번호", setRentLabel: "월세 · 보증금 참고 시세 (2026)", setRoutesH: "안전한 집 구하기 공식 루트", setScamsH: "이것만은 조심 — 부동산 사기 예방",
       setInsLabel: "건강보험", setHospLabel: "병원 · 응급실", setLangLabel: "모국어 · 통역", setMedTipsH: "현지에서 아플 때 이렇게", setLinksH: "공식 확인 링크",
       setCheckNote: "체크한 항목은 이 브라우저에만 저장됩니다.", setProgressTpl: "{n} / {m} 완료", setReset: "체크 초기화",
@@ -532,7 +532,7 @@ window.JOB_I18N = {
       setKicker: "🏙️ City guide — rent, healthcare & first-week settlement", setTitle: "Your first month in a new city, without the fear — rent, healthcare and settlement on one screen",
       setLead: "Everyday settlement reference only (not job placement). Pick a city to see rent ranges, safe routes to find housing and avoid scams, how to use hospitals, ERs and insurance, and a first-week checklist.",
       setPickH: "1) Choose a city", setHousingH: "Rent · Housing", setMedicalH: "Healthcare · Insurance", setChecklistH: "First-week checklist",
-      setDisc: "※ Reference prices and procedures only; not legal, medical or investment advice. Amounts and rules change — confirm with local official bodies and licensed professionals before signing or visiting. (Checked 2026-12-20)",
+      setDisc: "※ Reference prices and procedures only; not legal, medical or investment advice. Amounts and rules change — confirm with local official bodies and licensed professionals before signing or visiting. (Checked 2026-12-21)",
       setEmergencyLabel: "Emergency", setRentLabel: "Rent & deposit reference (2026)", setRoutesH: "Safe route to finding a home", setScamsH: "Watch out — avoid housing scams",
       setInsLabel: "Health insurance", setHospLabel: "Hospital · ER", setLangLabel: "Language · Interpreting", setMedTipsH: "When you get sick locally", setLinksH: "Official links",
       setCheckNote: "Checked items are saved in this browser only.", setProgressTpl: "{n} / {m} done", setReset: "Reset checks",
@@ -555,7 +555,7 @@ window.JOB_I18N = {
       setKicker: "🏙️ Hướng dẫn theo thành phố — giá thuê nhà, y tế & ổn định những ngày đầu", setTitle: "Tháng đầu ở thành phố lạ, bớt lo sợ — giá thuê nhà, y tế và ổn định trên một màn hình",
       setLead: "Thông tin tham khảo về sinh hoạt·ổn định (không phải môi giới việc làm). Chọn thành phố để xem giá thuê nhà, cách tìm nhà an toàn và tránh lừa đảo, cách dùng bệnh viện·cấp cứu·bảo hiểm và checklist tuần đầu nhập cảnh.",
       setPickH: "1) Chọn thành phố", setHousingH: "Giá thuê · Nhà ở", setMedicalH: "Y tế · Bảo hiểm", setChecklistH: "Checklist tuần đầu nhập cảnh",
-      setDisc: "※ Giá và thủ tục tham khảo, không phải tư vấn pháp lý·y tế·đầu tư. Số liệu·quy định có thể thay đổi — hãy xác nhận với cơ quan chính thức và chuyên gia có giấy phép trước khi ký hoặc đến. (Kiểm tra 2026-12-20)",
+      setDisc: "※ Giá và thủ tục tham khảo, không phải tư vấn pháp lý·y tế·đầu tư. Số liệu·quy định có thể thay đổi — hãy xác nhận với cơ quan chính thức và chuyên gia có giấy phép trước khi ký hoặc đến. (Kiểm tra 2026-12-21)",
       setEmergencyLabel: "Số khẩn cấp", setRentLabel: "Giá thuê & tiền cọc tham khảo (2026)", setRoutesH: "Quy trình tìm nhà an toàn", setScamsH: "Cần cảnh giác — phòng tránh lừa đảo nhà ở",
       setInsLabel: "Bảo hiểm y tế", setHospLabel: "Bệnh viện · Cấp cứu", setLangLabel: "Ngôn ngữ · Phiên dịch", setMedTipsH: "Khi ốm ở nơi ở mới", setLinksH: "Liên kết chính thức",
       setCheckNote: "Mục đã tích chỉ lưu trên trình duyệt này.", setProgressTpl: "Đã xong {n} / {m}", setReset: "Đặt lại",
@@ -578,7 +578,7 @@ window.JOB_I18N = {
       setKicker: "🏙️ 都市別 家賃・医療・初期定着ガイド", setTitle: "初めての街での最初の1か月を怖がらずに — 家賃・医療・定着を1画面に",
       setLead: "生活・定着の参考情報です（職業紹介ではありません）。都市を選ぶと家賃相場、安全な住まい探しのルートと詐欺防止、病院・救急・保険の使い方、入国初週のチェックリストを一度に表示します。",
       setPickH: "1) 都市を選ぶ", setHousingH: "家賃・住まい", setMedicalH: "医療・保険", setChecklistH: "入国初週チェックリスト",
-      setDisc: "※ 参考相場・手続きであり、法的・医療的・投資的助言ではありません。金額・制度は変わるため、契約・受診前に現地の公式機関と公認専門家にご確認ください。（確認基準日 2026-12-20）",
+      setDisc: "※ 参考相場・手続きであり、法的・医療的・投資的助言ではありません。金額・制度は変わるため、契約・受診前に現地の公式機関と公認専門家にご確認ください。（確認基準日 2026-12-21）",
       setEmergencyLabel: "緊急番号", setRentLabel: "家賃・保証金の参考相場 (2026)", setRoutesH: "安全な住まい探しのルート", setScamsH: "これだけは注意 — 住まいの詐欺防止",
       setInsLabel: "健康保険", setHospLabel: "病院・救急", setLangLabel: "母語・通訳", setMedTipsH: "現地で体調を崩したとき", setLinksH: "公式確認リンク",
       setCheckNote: "チェックした項目はこのブラウザにのみ保存されます。", setProgressTpl: "{n} / {m} 完了", setReset: "チェックをリセット",
@@ -601,7 +601,7 @@ window.JOB_I18N = {
       setKicker: "🏙️ 城市房租·医疗·初期安顿指南", setTitle: "陌生城市的第一个月，不用害怕 — 房租·医疗·安顿一屏看全",
       setLead: "这是生活·安顿参考信息（非职业介绍）。选择城市即可一次查看房租行情、安全找房路径与防骗、医院·急诊·保险使用方法、入境首周清单。",
       setPickH: "1) 选择城市", setHousingH: "房租·住房", setMedicalH: "医疗·保险", setChecklistH: "入境首周清单",
-      setDisc: "※ 为参考行情与程序，不构成法律·医疗·投资建议。金额与制度可能变化，签约或就医前请向当地官方机构及持证专业人士确认。（确认基准日 2026-12-20）",
+      setDisc: "※ 为参考行情与程序，不构成法律·医疗·投资建议。金额与制度可能变化，签约或就医前请向当地官方机构及持证专业人士确认。（确认基准日 2026-12-21）",
       setEmergencyLabel: "紧急电话", setRentLabel: "月租·押金参考行情 (2026)", setRoutesH: "安全找房路径", setScamsH: "务必注意 — 防止租房诈骗",
       setInsLabel: "健康保险", setHospLabel: "医院·急诊", setLangLabel: "母语·翻译", setMedTipsH: "在当地生病时这样做", setLinksH: "官方确认链接",
       setCheckNote: "已勾选项目仅保存在本浏览器。", setProgressTpl: "已完成 {n} / {m}", setReset: "重置勾选",
