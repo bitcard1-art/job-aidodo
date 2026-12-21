@@ -35,35 +35,35 @@ window.JOB_HELP = window.JOB_HELP || { checked: "2026-12-21", countries: {} };
         },
         hrd: {
           name: P("외국인력상담센터 (HRD Korea)", "Foreign Workforce Counseling Center (HRD Korea)", "Trung tâm tư vấn lao động nước ngoài (HRD Korea)", "外国人雇用相談センター（HRD Korea）", "外国人力咨询中心 (HRD Korea)"),
-          phones: [{ num: "1577-0071", tag: "17개 언어" }],
+          phones: [{ num: "1577-0071", tag: P("17개 언어", "17 languages", "17 ngôn ngữ", "17言語", "17种语言") }],
           hours: P("운영시간은 공식 안내 확인", "Check official hours", "Xem giờ hoạt động chính thức", "運営時間は公式案内で確認", "运营时间请以官方为准"),
           langs: P("17개 언어", "17 languages", "17 ngôn ngữ", "17言語", "17种语言"),
           url: "https://eps.hrdkorea.or.kr", site: "eps.hrdkorea.or.kr"
         },
         i1345: {
           name: P("외국인종합안내센터 (1345)", "Foreigner Information Center (1345)", "Tổng đài thông tin cho người nước ngoài (1345)", "外国人総合案内センター（1345）", "外国人综合咨询中心 (1345)"),
-          phones: [{ num: "1345", tag: "24시간" }],
+          phones: [{ num: "1345", tag: P("24시간", "24 hours", "24 giờ", "24時間", "24小时") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("20개 언어 (야간·휴일은 한국어·영어·중국어)", "20 languages (nights/holidays: KO·EN·ZH)", "20 ngôn ngữ (ban đêm·ngày lễ: Hàn·Anh·Trung)", "20言語（夜間・休日は韓国語・英語・中国語）", "20种语言（夜间·节假日为韩·英·中）"),
           url: "https://www.hikorea.go.kr", site: "hikorea.go.kr"
         },
         comwel: {
           name: P("근로복지공단 (산재보험)", "Korea Workers' Compensation & Welfare Service", "Tổng công ty Phúc lợi lao động Hàn Quốc (bảo hiểm tai nạn)", "勤労福祉公団（労災保険）", "勤劳福祉公团 (工伤保险)"),
-          phones: [{ num: "1588-0075", tag: "산재" }],
+          phones: [{ num: "1588-0075", tag: P("산재", "Work injury", "Tai nạn lao động", "労災", "工伤") }],
           hours: P("운영시간은 공식 안내 확인", "Check official hours", "Xem giờ hoạt động chính thức", "運営時間は公式案内で確認", "运营时间请以官方为准"),
           langs: P("한국어 (통역 1345)", "Korean (interpreting 1345)", "Tiếng Hàn (phiên dịch 1345)", "韓国語（通訳1345）", "韩语（翻译1345）"),
           url: "https://total.comwel.or.kr", site: "total.comwel.or.kr"
         },
         klac: {
           name: P("대한법률구조공단", "Korea Legal Aid Corporation", "Tổ chức Trợ giúp pháp lý Hàn Quốc", "大韓法律救助公団", "大韩法律救助公团"),
-          phones: [{ num: "132", tag: "무료 법률" }],
+          phones: [{ num: "132", tag: P("무료 법률", "Free legal aid", "Pháp lý miễn phí", "無料法律相談", "免费法律") }],
           hours: P("운영시간은 공식 안내 확인", "Check official hours", "Xem giờ hoạt động chính thức", "運営時間は公式案内で確認", "运营时间请以官方为准"),
           langs: P("한국어 (외국인 노동자 지원센터 병행)", "Korean (with local migrant worker centers)", "Tiếng Hàn (kết hợp trung tâm hỗ trợ lao động nước ngoài)", "韓国語（外国人労働者支援センター併行）", "韩语（并行外国人劳动者支援中心）"),
           url: "https://www.klac.or.kr", site: "klac.or.kr"
         },
         p112: {
           name: P("경찰 112 · 소방·구급 119", "Police 112 · Fire/Ambulance 119", "Cảnh sát 112 · Cứu hỏa/Cấp cứu 119", "警察 112・消防・救急 119", "警察 112 · 消防急救 119"),
-          phones: [{ num: "112", tag: "경찰" }, { num: "119", tag: "구급" }],
+          phones: [{ num: "112", tag: P("경찰", "Police", "Cảnh sát", "警察", "警察") }, { num: "119", tag: P("구급", "Ambulance", "Cấp cứu", "救急", "急救") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("한국어 (1345 통역 연계)", "Korean (1345 interpreting)", "Tiếng Hàn (phiên dịch 1345)", "韓国語（1345通訳連携）", "韩语（1345翻译对接）"),
           url: "", site: ""
@@ -180,7 +180,7 @@ window.JOB_HELP = window.JOB_HELP || { checked: "2026-12-21", countries: {} };
         },
         emg: {
           name: P("경찰 110 · 소방·구급 119", "Police 110 · Fire/Ambulance 119", "Cảnh sát 110 · Cứu hỏa/Cấp cứu 119", "警察 110・消防・救急 119", "警察 110 · 消防急救 119"),
-          phones: [{ num: "110", tag: "警察" }, { num: "119", tag: "救急" }],
+          phones: [{ num: "110", tag: P("경찰", "Police", "Cảnh sát", "警察", "警察") }, { num: "119", tag: P("구급", "Ambulance", "Cấp cứu", "救急", "急救") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("일본어", "Japanese", "Tiếng Nhật", "日本語", "日语"),
           url: "", site: ""
@@ -264,7 +264,7 @@ window.JOB_HELP = window.JOB_HELP || { checked: "2026-12-21", countries: {} };
         },
         police: {
           name: P("Công an địa phương (지방 경찰)", "Local police (Công an)", "Công an địa phương", "地方公安（Công an）", "地方公安 (Công an)"),
-          phones: [{ num: "113", tag: "Công an" }],
+          phones: [{ num: "113", tag: P("경찰", "Police", "Công an", "警察", "警察") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("베트남어", "Vietnamese", "Tiếng Việt", "ベトナム語", "越南语"),
           url: "https://bocongan.gov.vn", site: "bocongan.gov.vn"
@@ -278,7 +278,7 @@ window.JOB_HELP = window.JOB_HELP || { checked: "2026-12-21", countries: {} };
         },
         emg: {
           name: P("Công an 113 · Cứu hỏa 114 · Cấp cứu 115", "Police 113 · Fire 114 · Ambulance 115", "Công an 113 · Cứu hỏa 114 · Cấp cứu 115", "警察113・消防114・救急115", "公安113·消防114·急救115"),
-          phones: [{ num: "113", tag: "Công an" }, { num: "114", tag: "Cứu hỏa" }, { num: "115", tag: "Cấp cứu" }],
+          phones: [{ num: "113", tag: P("경찰", "Police", "Công an", "警察", "警察") }, { num: "114", tag: P("소방", "Fire brigade", "Cứu hỏa", "消防", "消防") }, { num: "115", tag: P("구급", "Ambulance", "Cấp cứu", "救急", "急救") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("베트남어", "Vietnamese", "Tiếng Việt", "ベトナム語", "越南语"),
           url: "", site: ""
@@ -390,7 +390,7 @@ window.JOB_HELP = window.JOB_HELP || { checked: "2026-12-21", countries: {} };
         },
         emg: {
           name: P("911", "911", "911", "911", "911"),
-          phones: [{ num: "911", tag: "긴급" }],
+          phones: [{ num: "911", tag: P("긴급", "Emergency", "Khẩn cấp", "緊急", "紧急") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("영어 (통역 연결 가능)", "English (interpreting available)", "Tiếng Anh (có phiên dịch)", "英語（通訳接続可）", "英语(可接翻译)"),
           url: "", site: ""

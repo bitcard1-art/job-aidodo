@@ -873,7 +873,7 @@
       var phones = ag.phones || [];
       var phoneHtml = phones.length
         ? '<div class="help-phones">' + phones.map(function (p) {
-            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(p.tag) + '</small>' : '') + '</a>';
+            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(locText(p.tag)) + '</small>' : '') + '</a>';
           }).join("") + '</div>'
         : '<p class="help-nophone">' + esc(t("helpNoPhone")) + '</p>';
       var say = card.say || "";
@@ -887,7 +887,7 @@
           '<div><dt>' + esc(t("helpLangs")) + '</dt><dd>' + esc(locText(ag.langs)) + '</dd></div>' +
           '<div><dt>' + esc(t("helpDocs")) + '</dt><dd>' + esc(locText(card.docs)) + '</dd></div>' +
         '</dl>' +
-        (say ? '<div class="help-say"><span class="case-h">' + esc(t("helpSay")) + '</span><p>“' + esc(say) + '”</p></div>' : '') +
+        (say ? '<div class="help-say" data-i18n-ignore="1"><span class="case-h">' + esc(t("helpSay")) + '</span><p>“' + esc(say) + '”</p></div>' : '') +
         (note ? '<p class="help-note">' + esc(t("helpNote")) + ' · ' + esc(note) + '</p>' : '') +
         (url ? '<div class="help-foot"><a class="btn sm" href="' + esc(url) + '" target="_blank" rel="noopener">↗ ' + esc(t("helpOfficial")) + '<span class="help-host">' + esc(ag.site || "") + '</span></a></div>' : '') +
       '</article>';
@@ -995,7 +995,7 @@
       var phones = ag.phones || [];
       var ph = phones.length
         ? '<div class="help-phones">' + phones.map(function (p) {
-            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(p.tag) + '</small>' : '') + '</a>';
+            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(locText(p.tag)) + '</small>' : '') + '</a>';
           }).join("") + '</div>'
         : '<p class="help-nophone">' + esc(t("helpNoPhone")) + '</p>';
       return '<div class="scam-hl-card"><span class="pill gold">' + esc(sit.icon) + ' ' + esc(locText(sit.label)) + '</span>' +

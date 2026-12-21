@@ -14,7 +14,7 @@
       agencies: {
         zoll: {
           name: P("Zoll — Finanzkontrolle Schwarzarbeit (재무통제국)", "Zoll — Finanzkontrolle Schwarzarbeit (customs: undeclared work)", "Zoll — Finanzkontrolle Schwarzarbeit (hải quan: lao động chưa khai báo)", "Zoll 財務監督局（不法就労取締り）", "Zoll 财务监督局 (未申报就业)"),
-          phones: [{ num: "+49 30 60280028", tag: "Mindestlohn" }],
+          phones: [{ num: "+49 30 60280028", tag: P("최저임금 상담", "Minimum wage hotline", "Đường dây lương tối thiểu", "最低賃金相談", "最低工资热线") }],
           hours: P("관할 Hauptzollamt 온라인 익명 신고 · 핫라인 운영시간은 공식 안내 확인", "Online anonymous report to local Hauptzollamt · check hotline hours", "Báo cáo ẩn danh trực tuyến tới Hauptzollamt địa phương · xem giờ hotline", "管轄Hauptzollamtへオンライン匿名通報・ホットライン時間は公式案内で確認", "向管辖Hauptzollamt在线匿名举报·热线时间请以官方为准"),
           langs: P("독일어 (통역 상담은 Faire Integration)", "German (interpreting via Faire Integration)", "Tiếng Đức (phiên dịch qua Faire Integration)", "ドイツ語（通訳相談はFaire Integration）", "德语(翻译咨询请找Faire Integration)"),
           url: "https://www.zoll.de/DE/Privatpersonen/Arbeit/Fragen-Antworten/_akkordeon/frage_4.html", site: "zoll.de"
@@ -35,7 +35,7 @@
         },
         emg: {
           name: P("112 (구급·소방) · 110 (경찰)", "112 (ambulance/fire) · 110 (police)", "112 (cấp cứu·cứu hỏa) · 110 (cảnh sát)", "112（救急・消防）・110（警察）", "112 (急救·消防)·110 (警察)"),
-          phones: [{ num: "112", tag: "Notruf" }, { num: "110", tag: "Polizei" }],
+          phones: [{ num: "112", tag: P("긴급 신고", "Emergency", "Cấp cứu", "緊急通報", "紧急报警") }, { num: "110", tag: P("경찰", "Police", "Cảnh sát", "警察", "警察") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("독일어 (통역 연결 가능)", "German (interpreting available)", "Tiếng Đức (có phiên dịch)", "ドイツ語（通訳接続可）", "德语(可接翻译)"),
           url: "", site: ""
@@ -112,7 +112,7 @@
       agencies: {
         fwo: {
           name: P("Fair Work Ombudsman", "Fair Work Ombudsman", "Tổng thanh tra Fair Work (FWO)", "Fair Work Ombudsman（公正労働監察官）", "Fair Work Ombudsman (公平工作监察署)"),
-          phones: [{ num: "13 13 94", tag: "FWO" }, { num: "131 450", tag: "TIS 통역" }],
+          phones: [{ num: "13 13 94", tag: "FWO" }, { num: "131 450", tag: P("TIS 통역", "TIS interpreting", "Phiên dịch TIS", "TIS通訳", "TIS翻译") }],
           hours: P("월~금 08:00~17:30", "Mon–Fri 08:00–17:30", "Thứ 2–6 08:00–17:30", "月~金 08:00~17:30", "周一至周五 08:00–17:30"),
           langs: P("30개 언어 (TIS 통역 131 450)", "30 languages (TIS interpreting 131 450)", "30 ngôn ngữ (phiên dịch TIS 131 450)", "30言語（TIS通訳131 450）", "30种语言(TIS翻译131 450)"),
           url: "https://www.fairwork.gov.au/find-help-for/visa-holders-migrants", site: "fairwork.gov.au"
@@ -133,7 +133,7 @@
         },
         rta: {
           name: P("주 Fair Trading · RTA · 경찰", "State Fair Trading · RTA · police", "Sở Fair Trading bang · RTA · cảnh sát", "州Fair Trading・RTA・警察", "州Fair Trading·RTA·警察"),
-          phones: [{ num: "000", tag: "긴급" }],
+          phones: [{ num: "000", tag: P("긴급", "Emergency", "Khẩn cấp", "緊急", "紧急") }],
           hours: P("긴급 000 · 온라인 신고 상시", "Emergency 000 · online reporting anytime", "Khẩn cấp 000 · báo cáo trực tuyến mọi lúc", "緊急000・オンライン通報随時", "紧急000·在线举报随时"),
           langs: P("영어 · TIS 131 450", "English · TIS 131 450", "Tiếng Anh · TIS 131 450", "英語・TIS 131 450", "英语·TIS 131 450"),
           url: "https://www.wa.gov.au/government/announcements/scammers-impersonating-consumer-protection-rental-rip-offs", site: "wa.gov.au"
@@ -147,7 +147,7 @@
         },
         emg: {
           name: P("긴급 000", "Emergency 000", "Khẩn cấp 000", "緊急 000", "紧急 000"),
-          phones: [{ num: "000", tag: "긴급" }],
+          phones: [{ num: "000", tag: P("긴급", "Emergency", "Khẩn cấp", "緊急", "紧急") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("영어 · TIS 131 450 통역", "English · TIS 131 450 interpreting", "Tiếng Anh · phiên dịch TIS 131 450", "英語・TIS 131 450通訳", "英语·TIS 131 450翻译"),
           url: "", site: ""
@@ -246,14 +246,14 @@
         },
         home: {
           name: P("HOME (Humanitarian Organisation for Migration Economics)", "HOME (Humanitarian Organisation for Migration Economics)", "HOME (Tổ chức nhân đạo vì kinh tế di cư)", "HOME（移住労働者支援団体）", "HOME (移民经济人道组织)"),
-          phones: [{ num: "+65 6341 5535", tag: "비가사" }, { num: "+65 9787 3122", tag: "가사" }],
+          phones: [{ num: "+65 6341 5535", tag: P("비가사", "Non-domestic", "Phi hộ gia đình", "家事以外", "非家政") }, { num: "+65 9787 3122", tag: P("가사", "Domestic", "Giúp việc nhà", "家事", "家政") }],
           hours: P("운영시간은 공식 안내 확인 (비가사 +65 6341 5535 · 가사 +65 9787 3122)", "Check official hours (non-domestic +65 6341 5535 · domestic +65 9787 3122)", "Xem giờ chính thức (phi hộ gia đình +65 6341 5535 · giúp việc +65 9787 3122)", "運営時間は公式案内で確認（非家事 +65 6341 5535・家事 +65 9787 3122）", "运营时间请以官方为准(非家政 +65 6341 5535·家政 +65 9787 3122)"),
           langs: P("다국어 (무료)", "Multiple languages (free)", "Đa ngôn ngữ (miễn phí)", "多言語（無料）", "多语言(免费)"),
           url: "https://www.home.org.sg/contact", site: "home.org.sg"
         },
         police: {
           name: P("Singapore Police 999", "Singapore Police 999", "Cảnh sát Singapore 999", "シンガポール警察 999", "新加坡警察 999"),
-          phones: [{ num: "999", tag: "경찰" }],
+          phones: [{ num: "999", tag: P("경찰", "Police", "Cảnh sát", "警察", "警察") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("영어", "English", "Tiếng Anh", "英語", "英语"),
           url: "", site: ""
@@ -330,21 +330,21 @@
       agencies: {
         mohre: {
           name: P("MOHRE (인력·에미리트화부)", "MOHRE (Ministry of Human Resources and Emiratisation)", "MOHRE (Bộ Nguồn nhân lực và Emiratisation)", "MOHRE（人材・自国民雇用省）", "MOHRE (人力资源和本地化部)"),
-          phones: [{ num: "600 590 000", tag: "24시간" }],
+          phones: [{ num: "600 590 000", tag: P("24시간", "24 hours", "24 giờ", "24時間", "24小时") }],
           hours: P("24시간 다국어 · MOHRE 앱 ‘My Salary’", "24h multilingual · MOHRE app ‘My Salary’", "24 giờ đa ngôn ngữ · ứng dụng MOHRE ‘My Salary’", "24時間多言語・MOHREアプリ「My Salary」", "24小时多语言·MOHRE应用‘My Salary’"),
           langs: P("다국어 24시간", "Multilingual 24h", "Đa ngôn ngữ 24 giờ", "多言語24時間", "多语言24小时"),
           url: "https://www.mohre.gov.ae", site: "mohre.gov.ae"
         },
         mohre_offer: {
           name: P("MOHRE 오퍼레터 바코드 검증 · GDRFA(두바이) · ICP(기타 에미리트)", "MOHRE offer-letter barcode check · GDRFA (Dubai) · ICP (other emirates)", "Kiểm tra mã vạch offer letter MOHRE · GDRFA (Dubai) · ICP (các tiểu vương quốc khác)", "MOHREオファーレターバーコード照会・GDRFA（ドバイ）・ICP（他首長国）", "MOHRE 录用通知条形码验证·GDRFA(迪拜)·ICP(其他酋长国)"),
-          phones: [{ num: "901", tag: "두바이 경찰" }],
+          phones: [{ num: "901", tag: P("두바이 경찰", "Dubai Police", "Cảnh sát Dubai", "ドバイ警察", "迪拜警察") }],
           hours: P("MOHRE 포털·앱에서 바코드 조회 · 두바이 경찰 901", "Barcode check on MOHRE portal/app · Dubai Police 901", "Tra mã vạch trên cổng/ứng dụng MOHRE · Cảnh sát Dubai 901", "MOHREポータル・アプリでバーコード照会・ドバイ警察901", "在MOHRE门户/应用查询条形码·迪拜警察901"),
           langs: P("다국어", "Multilingual", "Đa ngôn ngữ", "多言語", "多语言"),
           url: "https://www.mohre.gov.ae", site: "mohre.gov.ae"
         },
         police: {
           name: P("두바이 경찰 901 · 긴급 999", "Dubai Police 901 · Emergency 999", "Cảnh sát Dubai 901 · Khẩn cấp 999", "ドバイ警察 901・緊急 999", "迪拜警察 901·紧急 999"),
-          phones: [{ num: "901", tag: "두바이 경찰" }, { num: "999", tag: "긴급" }],
+          phones: [{ num: "901", tag: P("두바이 경찰", "Dubai Police", "Cảnh sát Dubai", "ドバイ警察", "迪拜警察") }, { num: "999", tag: P("긴급", "Emergency", "Khẩn cấp", "緊急", "紧急") }],
           hours: P("24시간", "24 hours", "24 giờ", "24時間", "24小时"),
           langs: P("다국어", "Multilingual", "Đa ngôn ngữ", "多言語", "多语言"),
           url: "https://www.dubaipolice.gov.ae", site: "dubaipolice.gov.ae"
