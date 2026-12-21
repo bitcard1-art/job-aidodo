@@ -919,7 +919,7 @@
     var head = $("ddayHead");
     if (head) {
       head.innerHTML = '<span class="settle-flag" aria-hidden="true">' + esc(c.flag) + '</span>' +
-        '<div class="dday-head-name"><h4>' + esc(locText(c.name)) + '</h4><span class="pill gray">' + esc(t("ddayPick")) + '</span></div>' +
+        '<div class="dday-head-name"><h4>' + esc(locText(c.name)) + '</h4><span class="pill gray">' + esc(D.checked || "2026-12-21") + '</span></div>' +
         '<div class="dday-progress"><span class="count-pill" id="ddayProgress">' + esc(t("ddayProgressTpl", { n: done.length, m: items.length })) + '</span>' +
         '<button type="button" class="btn sm" id="ddayReset">' + esc(t("ddayReset")) + '</button></div>';
     }
