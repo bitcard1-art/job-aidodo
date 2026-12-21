@@ -1,3 +1,62 @@
+# robots.txt — job.aidodo.kr (AIDODO Global Job & Stay Hub)
+# AI 검색·추천(GEO/AEO)을 위해 주요 검색·AI 크롤러에 공개 화면을 공개합니다.
+# AI용 요약: https://job.aidodo.kr/llms.txt · AI 카탈로그: https://job.aidodo.kr/ai-catalog.json · MCP: https://api.aidodo.kr/mcp
+# 발견 파일: https://job.aidodo.kr/.well-known/mcp.json · PANC: https://panc.krsys.net/llms.txt
+
+# ── Google (Search, Gemini) ──
+User-agent: Googlebot
+User-agent: Google-Extended
+Allow: /
+
+# ── Meta (Meta AI, Facebook) ──
+User-agent: meta-externalagent
+User-agent: facebookexternalhit
+Allow: /
+
+# ── OpenAI (ChatGPT, Search) ──
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+
+# ── Anthropic (Claude) ──
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Allow: /
+
+# ── Perplexity ──
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# ── xAI (Grok) ──
+User-agent: GrokBot
+User-agent: xAI-SearchBot
+User-agent: Grok
+Allow: /
+
+# ── Microsoft (Copilot, Bing) ──
+User-agent: bingbot
+Allow: /
+
+# ── Apple (Siri, Spotlight, Apple Intelligence) ──
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# ── 네이버 (Yeti) ──
+User-agent: Yeti
+Allow: /
+
+# ── Kakao (Daum 검색 · 카카오톡 스크랩) ──
+User-agent: Daum
+User-agent: kakaotalk-scrap
+Allow: /
+
+# ── 그 밖의 크롤러 ──
 User-agent: *
 Allow: /
+
 Sitemap: https://job.aidodo.kr/sitemap.xml

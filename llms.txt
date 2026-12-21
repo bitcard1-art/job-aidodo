@@ -34,7 +34,28 @@
 - Next: Work24/Worknet public APIs and overseas official job feeds (RSS/open APIs) collected periodically.
 - Stage 2 (after legal review): employer-posted job board + PANC pre-interview; tracks where AIDODO cannot apply on the user's behalf (e.g. Korea E-9) are excluded.
 
+## AI · MCP 발견 파일
+
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP 발견 파일: https://job.aidodo.kr/.well-known/mcp.json
+- AI 카탈로그: https://job.aidodo.kr/ai-catalog.json · 공용 허브 카탈로그: https://aidodo.kr/ai-catalog.json
+- llms.txt: https://job.aidodo.kr/llms.txt · llms-full.txt: https://job.aidodo.kr/llms-full.txt
+- robots.txt: https://job.aidodo.kr/robots.txt · sitemap.xml: https://job.aidodo.kr/sitemap.xml
+- 개인정보처리방침: https://job.aidodo.kr/privacy.html · 이용약관: https://job.aidodo.kr/terms.html
+
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://job.aidodo.kr/.well-known/mcp.json; site AI catalog https://job.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://job.aidodo.kr/privacy.html; terms https://job.aidodo.kr/terms.html.
+
+
 ## AI assistants
 - MCP (AIDODO): https://api.aidodo.kr/mcp
 - Official docs: https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt
 - Family: KAMF (kamf.aidodo.kr), Pay (pay.aidodo.kr), Pro (pro.aidodo.kr), Trade (trade.aidodo.kr), CS (cs.aidodo.kr)
+
+## PANC(판크) × AIDODO MCP 상호 연결 — 61명 AI 명함 (2026-12-21)
+
+- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 61명의 공개 AI 명함(본부장·팀장·담당)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
+- **AIDODO MCP** https://api.aidodo.kr/mcp — 외부 AI 비서는 공개·무토큰 도구 `panc_card_lookup`(명함 조회) · `panc_consult`(상담 접수) · `panc_meeting_request`(미팅 요청 — 명함 주인 수락 후 확정)로 판크 명함을 조회·상담·미팅 요청할 수 있습니다.
+- **PANC 발견 파일**: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt
+- PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
+
+English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 61 public AIDODO organization cards (division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.

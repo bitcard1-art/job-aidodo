@@ -1,0 +1,177 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AIDODO Global Job & Stay Hub — 글로벌 고용·체류 (공용 서버 도도 · Dodo)",
+  "description": "AIDODO Global Job & Stay Hub (job.aidodo.kr) is Stage 1 of AIDODO's global employment and stay guide: country and visa cases, official help channels, career portals, city settlement guides, AI mock interviews and experience reviews in five languages. Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status and company_cs_inquire. Stage 1 only — no direct employer–job-seeker connection until legal review; Korea E-9 placement is excluded.",
+  "description_ko": "job.aidodo.kr은 AIDODO 글로벌 고용·체류 허브(1단계)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status·company_cs_inquire를 제공합니다. 1단계만 운영하며 기업-구직자 직접 연결은 법률 검토 전까지 잠금(JOB_STAGE2_ENABLED=false), 한국 E-9 직업 알선은 다루지 않습니다. 전체 34개 도구.",
+  "version": "1.8.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://job.aidodo.kr/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://job.aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://job.aidodo.kr/.well-known/ai-catalog.json",
+  "llmsTxt": "https://job.aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://job.aidodo.kr/llms-full.txt",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "site": {
+    "host": "job.aidodo.kr",
+    "url": "https://job.aidodo.kr/",
+    "role_ko": "글로벌 고용·체류 허브(1단계) — 국가별 사례·공식 채널·채용관·정착 가이드·AI 모의면접·경험 리뷰.",
+    "role_en": "Global employment and stay hub (Stage 1) — country cases, official channels, career portals, settlement guides, AI mock interviews and experience reviews."
+  },
+  "tools": {
+    "count": 34,
+    "countVerifiedAt": "2026-12-18",
+    "site_relevant": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "company_cs_inquire"
+    ],
+    "details": "https://showcase.aidodo.kr/ai-catalog.json",
+    "list": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "kamf_book",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "pro_match_experts",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "admin_overview",
+      "company_cs_inquire",
+      "company_sales_talk",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview",
+      "b2b_upload_document",
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
+    ],
+    "readOnly": 19,
+    "write": 15
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "pro_match_experts",
+      "company_cs_inquire",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
+    ],
+    "guest_tools": [
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
+    ],
+    "case_key_tools": [
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "delegation_token_tools": [
+      "kamf_book",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "company_sales_talk"
+    ],
+    "admin_token_tools": [
+      "admin_overview"
+    ],
+    "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
+    "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
+    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls)."
+  },
+  "policies": {
+    "privacy": "https://job.aidodo.kr/privacy.html",
+    "terms": "https://job.aidodo.kr/terms.html",
+    "mainPrivacy": "https://aidodo.kr/privacy.html",
+    "mainTerms": "https://aidodo.kr/terms.html"
+  },
+  "positioning": {
+    "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+  },
+  "instructions": "Read-only tools need no token unless noted. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes.",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "note": "Official MCP Registry latest is None (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
+  },
+  "updatedAt": "2026-12-18",
+  "hubCatalog": "https://aidodo.kr/ai-catalog.json",
+  "ard": "https://job.aidodo.kr/.well-known/ard.json",
+  "panc": {
+    "homepage": "https://panc.krsys.net",
+    "llms_txt": "https://panc.krsys.net/llms.txt",
+    "ai_catalog": "https://panc.krsys.net/ai-catalog.json",
+    "well_known_mcp": "https://panc.krsys.net/.well-known/mcp.json",
+    "description_ko": "판크(PANC) AI 명함 61명 조직(공개). PANC 도구 3종(공개·무토큰): panc_card_lookup · panc_consult · panc_meeting_request — 모두 이 엔드포인트 https://api.aidodo.kr/mcp 에서 제공합니다.",
+    "description_en": "PANC AI persona name cards (61 public AIDODO organization cards). Three public, token-free PANC tools — panc_card_lookup, panc_consult, panc_meeting_request — are served by this endpoint https://api.aidodo.kr/mcp."
+  }
+}
