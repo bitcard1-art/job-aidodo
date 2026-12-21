@@ -30,6 +30,10 @@
     careerRegion: "",
     careerTheme: "",
     settleCity: "kr-seoul",
+    helpCountry: "",
+    helpSit: "",
+    ddayCountry: "KR",
+    scamCountry: "KR",
     interview: null,
     interviewSel: { country: "JP", track: "it" },
     reviewCountryFilter: "",
@@ -148,6 +152,9 @@
     renderChannels();
     renderCareers();
     renderSettle();
+    renderHelp();
+    renderDday();
+    renderScam();
     renderPool();
     if (state.interview) loadInterview();
     if (prev !== state.lang) {
@@ -810,6 +817,208 @@
     }
   }
 
+  /* ── ☎️ 8개국 공식 호소처 80카드 ───────────────────────── */
+  function locText(v) {
+    if (v === null || v === undefined) return "";
+    if (typeof v === "string") return v;
+    return v[state.lang] || v.en || v.ko || "";
+  }
+  function telHref(num) { return "tel:" + String(num || "").replace(/[^\d+]/g, ""); }
+  var HELP_ORDER = ["KR", "JP", "VN", "US", "DE", "AU", "SG", "AE"];
+  function renderHelp() {
+    var H = window.JOB_HELP, box = $("helpList");
+    if (!H || !H.countries || !box) return;
+    var sits = H.situations || [];
+    var cOrder = HELP_ORDER.filter(function (k) { return H.countries[k]; });
+    var total = 0;
+    cOrder.forEach(function (k) { total += Object.keys(H.countries[k].cards || {}).length; });
+    var cBox = $("helpCountryChips");
+    if (cBox) {
+      var ch = '<button type="button" class="fchip" data-help-country="" aria-pressed="' + (state.helpCountry === "" ? "true" : "false") + '">' + esc(t("helpAll")) + '<small>' + total + '</small></button>';
+      cOrder.forEach(function (k) {
+        var c = H.countries[k], n = Object.keys(c.cards || {}).length;
+        ch += '<button type="button" class="fchip" data-help-country="' + esc(k) + '" aria-pressed="' + (state.helpCountry === k ? "true" : "false") + '">' + esc(c.flag) + ' ' + esc(locText(c.name)) + '<small>' + n + '</small></button>';
+      });
+      cBox.innerHTML = ch;
+      cBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.helpCountry = this.getAttribute("data-help-country") || ""; renderHelp(); });
+      });
+    }
+    var sBox = $("helpSitChips");
+    if (sBox) {
+      var sh = '<button type="button" class="fchip" data-help-sit="" aria-pressed="' + (state.helpSit === "" ? "true" : "false") + '">' + esc(t("helpAll")) + '<small>' + total + '</small></button>';
+      sits.forEach(function (s) {
+        sh += '<button type="button" class="fchip" data-help-sit="' + esc(s.id) + '" aria-pressed="' + (state.helpSit === s.id ? "true" : "false") + '">' + esc(s.icon) + ' ' + esc(locText(s.label)) + '<small>' + cOrder.length + '</small></button>';
+      });
+      sBox.innerHTML = sh;
+      sBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.helpSit = this.getAttribute("data-help-sit") || ""; renderHelp(); });
+      });
+    }
+    var cards = [];
+    cOrder.forEach(function (k) {
+      if (state.helpCountry && state.helpCountry !== k) return;
+      var c = H.countries[k];
+      sits.forEach(function (s) {
+        if (state.helpSit && state.helpSit !== s.id) return;
+        if (c.cards && c.cards[s.id]) cards.push({ key: k, country: c, sit: s, card: c.cards[s.id] });
+      });
+    });
+    var cnt = $("helpCount"); if (cnt) cnt.textContent = t("helpCountTpl", { n: cards.length });
+    var empty = $("helpEmpty");
+    if (!cards.length) { box.innerHTML = ""; if (empty) empty.classList.remove("hidden"); return; }
+    if (empty) empty.classList.add("hidden");
+    box.innerHTML = cards.map(function (item) {
+      var c = item.country, card = item.card, ag = (c.agencies || {})[card.a] || {};
+      var phones = ag.phones || [];
+      var phoneHtml = phones.length
+        ? '<div class="help-phones">' + phones.map(function (p) {
+            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(p.tag) + '</small>' : '') + '</a>';
+          }).join("") + '</div>'
+        : '<p class="help-nophone">' + esc(t("helpNoPhone")) + '</p>';
+      var say = card.say || "";
+      var note = locText(card.note);
+      var url = ag.url || "";
+      return '<article class="help-card card" data-help-country="' + esc(item.key) + '" data-help-sit="' + esc(item.sit.id) + '">' +
+        '<div class="help-top"><span class="pill gray">' + esc(c.flag) + ' ' + esc(locText(c.name)) + '</span><span class="pill gold">' + esc(item.sit.icon) + ' ' + esc(locText(item.sit.label)) + '</span></div>' +
+        '<h3 class="help-inst">' + esc(locText(ag.name)) + '</h3>' + phoneHtml +
+        '<dl class="help-meta">' +
+          '<div><dt>' + esc(t("helpHours")) + '</dt><dd>' + esc(locText(ag.hours)) + '</dd></div>' +
+          '<div><dt>' + esc(t("helpLangs")) + '</dt><dd>' + esc(locText(ag.langs)) + '</dd></div>' +
+          '<div><dt>' + esc(t("helpDocs")) + '</dt><dd>' + esc(locText(card.docs)) + '</dd></div>' +
+        '</dl>' +
+        (say ? '<div class="help-say"><span class="case-h">' + esc(t("helpSay")) + '</span><p>“' + esc(say) + '”</p></div>' : '') +
+        (note ? '<p class="help-note">' + esc(t("helpNote")) + ' · ' + esc(note) + '</p>' : '') +
+        (url ? '<div class="help-foot"><a class="btn sm" href="' + esc(url) + '" target="_blank" rel="noopener">↗ ' + esc(t("helpOfficial")) + '<span class="help-host">' + esc(ag.site || "") + '</span></a></div>' : '') +
+      '</article>';
+    }).join("");
+  }
+
+  /* ── 🗓️ 비자·정착 D-day 체크리스트 ─────────────────────── */
+  function ddayStore() { try { return JSON.parse(localStorage.getItem("job_dday_v1") || "{}") || {}; } catch (e) { return {}; } }
+  function saveDdayStore(o) { try { localStorage.setItem("job_dday_v1", JSON.stringify(o)); } catch (e) {} }
+  function renderDday() {
+    var D = window.JOB_DDAY;
+    if (!D || !D.countries) return;
+    var order = (D.order || Object.keys(D.countries)).filter(function (k) { return D.countries[k]; });
+    if (!order.length) return;
+    if (order.indexOf(state.ddayCountry) < 0) state.ddayCountry = order[0];
+    var cBox = $("ddayCountries");
+    if (cBox) {
+      cBox.innerHTML = order.map(function (k) {
+        var c = D.countries[k];
+        return '<button type="button" class="fchip" data-dday-country="' + esc(k) + '" aria-pressed="' + (state.ddayCountry === k ? "true" : "false") + '">' + esc(c.flag) + ' ' + esc(locText(c.name)) + '</button>';
+      }).join("");
+      cBox.querySelectorAll(".fchip").forEach(function (b) {
+        b.addEventListener("click", function () { state.ddayCountry = this.getAttribute("data-dday-country") || state.ddayCountry; renderDday(); });
+      });
+    }
+    var c = D.countries[state.ddayCountry];
+    if (!c) return;
+    var store = ddayStore(), done = store[state.ddayCountry] || [], items = c.items || [];
+    var head = $("ddayHead");
+    if (head) {
+      head.innerHTML = '<span class="settle-flag" aria-hidden="true">' + esc(c.flag) + '</span>' +
+        '<div class="dday-head-name"><h4>' + esc(locText(c.name)) + '</h4><span class="pill gray">' + esc(t("ddayPick")) + '</span></div>' +
+        '<div class="dday-progress"><span class="count-pill" id="ddayProgress">' + esc(t("ddayProgressTpl", { n: done.length, m: items.length })) + '</span>' +
+        '<button type="button" class="btn sm" id="ddayReset">' + esc(t("ddayReset")) + '</button></div>';
+    }
+    var list = $("ddayList");
+    if (list) {
+      list.innerHTML = items.map(function (it, i) {
+        var id = "dd_" + state.ddayCountry + "_" + i, ck = done.indexOf(i) >= 0;
+        var dayTxt = it.day === "pre" ? t("ddayPre") : (it.day === "any" ? t("ddayAny") : it.day);
+        return '<label class="dday-item" for="' + id + '" data-day="' + esc(it.day) + '"><input type="checkbox" id="' + id + '" data-dday-item="' + i + '"' + (ck ? " checked" : "") + '>' +
+          '<span class="dday-day">' + esc(dayTxt) + '</span><span class="dday-ck"><b>' + esc(locText(it.title)) + '</b><em>' + esc(locText(it.desc)) + '</em></span></label>';
+      }).join("");
+      list.querySelectorAll("[data-dday-item]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          var i = Number(this.getAttribute("data-dday-item"));
+          var st = ddayStore(), arr = st[state.ddayCountry] || [];
+          if (this.checked) { if (arr.indexOf(i) < 0) arr.push(i); } else arr = arr.filter(function (x) { return x !== i; });
+          st[state.ddayCountry] = arr; saveDdayStore(st);
+          var p = $("ddayProgress"); if (p) p.textContent = t("ddayProgressTpl", { n: arr.length, m: items.length });
+        });
+      });
+    }
+    var rb = $("ddayReset");
+    if (rb) rb.addEventListener("click", function () { var st = ddayStore(); delete st[state.ddayCountry]; saveDdayStore(st); renderDday(); });
+  }
+
+  /* ── 🛡️ 사기·블랙기업 10신호 자가진단 ───────────────────── */
+  function scamStore() { try { return JSON.parse(localStorage.getItem("job_scam_v1") || "[]") || []; } catch (e) { return []; } }
+  function saveScamStore(a) { try { localStorage.setItem("job_scam_v1", JSON.stringify(a)); } catch (e) {} }
+  function scamLevel(n) { if (n === 0) return 0; if (n <= 2) return 1; if (n <= 5) return 2; return 3; }
+  function renderScam() {
+    var S = window.JOB_SCAM, list = $("scamList");
+    if (!S || !list) return;
+    var checked = scamStore();
+    list.innerHTML = (S.items || []).map(function (it) {
+      var ck = checked.indexOf(it.id) >= 0, id = "sc_" + it.id;
+      return '<label class="scam-item" for="' + id + '"><input type="checkbox" id="' + id + '" data-scam-id="' + it.id + '"' + (ck ? " checked" : "") + '>' +
+        '<span class="scam-ico" aria-hidden="true">' + esc(it.icon) + '</span><span class="scam-ck"><b>' + esc(locText(it.title)) + '</b><em>' + esc(locText(it.desc)) + '</em></span></label>';
+    }).join("");
+    list.querySelectorAll("[data-scam-id]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var id = Number(this.getAttribute("data-scam-id"));
+        var arr = scamStore();
+        if (this.checked) { if (arr.indexOf(id) < 0) arr.push(id); } else arr = arr.filter(function (x) { return x !== id; });
+        saveScamStore(arr); renderScamResult();
+      });
+    });
+    var rb = $("scamReset");
+    if (rb && !rb.getAttribute("data-scam-bound")) {
+      rb.setAttribute("data-scam-bound", "1");
+      rb.addEventListener("click", function () { saveScamStore([]); renderScam(); });
+    }
+    renderScamResult();
+  }
+  function renderScamResult() {
+    var box = $("scamResult");
+    if (!box) return;
+    var S = window.JOB_SCAM || { items: [] }, H = window.JOB_HELP || { countries: {}, situations: [] };
+    var checked = scamStore(), n = checked.length, lvl = scamLevel(n);
+    var score = $("scamScore"); if (score) score.textContent = t("scamScoreTpl", { n: n });
+    var order = HELP_ORDER.filter(function (k) { return (H.countries || {})[k]; });
+    if (!order.length) { box.innerHTML = ""; return; }
+    if (order.indexOf(state.scamCountry) < 0) state.scamCountry = order[0];
+    var c = H.countries[state.scamCountry];
+    var sitSet = [];
+    (S.items || []).forEach(function (it) { if (checked.indexOf(it.id) >= 0 && sitSet.indexOf(it.sit) < 0) sitSet.push(it.sit); });
+    var picks = [];
+    sitSet.forEach(function (s) { if (c.cards && c.cards[s] && picks.indexOf(s) < 0) picks.push(s); });
+    ["wage", "broker", "passport", "visa", "emergency"].forEach(function (s) { if (picks.length < 3 && c.cards && c.cards[s] && picks.indexOf(s) < 0) picks.push(s); });
+    picks = picks.slice(0, 3);
+    var hot = picks.map(function (s) {
+      var card = c.cards[s], ag = (c.agencies || {})[card.a] || {};
+      var sit = (H.situations || []).filter(function (x) { return x.id === s; })[0] || { icon: "", label: s };
+      var phones = ag.phones || [];
+      var ph = phones.length
+        ? '<div class="help-phones">' + phones.map(function (p) {
+            return '<a class="help-tel" href="' + esc(telHref(p.num)) + '"><span aria-hidden="true">☎</span> ' + esc(p.num) + (p.tag ? ' <small>' + esc(p.tag) + '</small>' : '') + '</a>';
+          }).join("") + '</div>'
+        : '<p class="help-nophone">' + esc(t("helpNoPhone")) + '</p>';
+      return '<div class="scam-hl-card"><span class="pill gold">' + esc(sit.icon) + ' ' + esc(locText(sit.label)) + '</span>' +
+        '<b>' + esc(locText(ag.name)) + '</b>' + ph + '<small>' + esc(locText(ag.hours)) + '</small></div>';
+    }).join("");
+    var sel = order.map(function (k) {
+      var cc = H.countries[k];
+      return '<option value="' + esc(k) + '"' + (k === state.scamCountry ? " selected" : "") + '>' + esc(cc.flag) + ' ' + esc(locText(cc.name)) + '</option>';
+    }).join("");
+    box.innerHTML = '<h3>' + esc(t("scamResultH")) + '</h3>' +
+      '<div class="scam-level lv' + lvl + '"><b>' + esc(t("scamLevel" + lvl + "T")) + '</b><p>' + esc(t("scamLevel" + lvl + "D")) + '</p></div>' +
+      '<label class="scam-country"><span>' + esc(t("scamCountryLabel")) + '</span><select id="scamCountry">' + sel + '</select></label>' +
+      '<p class="case-h">' + esc(t("scamHotlinesH")) + '</p><div class="scam-hl">' + hot + '</div>' +
+      '<p class="scam-pro">' + esc(t("scamProText")) + '</p>' +
+      '<div class="scam-links"><a class="btn sm dark" href="#help" id="scamMoreHelp">' + esc(t("helpMore")) + '</a>' +
+      '<a class="btn sm" href="https://pro.aidodo.kr/" target="_blank" rel="noopener">' + esc(t("scamProCta")) + '</a></div>' +
+      '<p class="scam-disc">' + esc(t("scamDisc")) + '</p>';
+    var sc = $("scamCountry");
+    if (sc) sc.addEventListener("change", function () { state.scamCountry = this.value; renderScamResult(); });
+    var more = $("scamMoreHelp");
+    if (more) more.addEventListener("click", function () { state.helpCountry = state.scamCountry; state.helpSit = ""; renderHelp(); });
+  }
+
   /* ── 🎤 AI 모의 사전면접 ─────────────────────────────── */
   var IV_TYPES = { self_intro: "ivTypeSelf", job: "ivTypeJob", language: "ivTypeLang", visa: "ivTypeVisa", closing: "ivTypeClose" };
   function ivStoreKey() { return "job_iv_v1_" + state.interviewSel.country + "_" + state.interviewSel.track; }
@@ -1055,6 +1264,9 @@
     renderChannels();
     renderCareers();
     renderSettle();
+    renderHelp();
+    renderDday();
+    renderScam();
     renderPool();
     if (state.interview) loadInterview();
     loadUnifiedPool();
@@ -1077,6 +1289,9 @@
     renderChannels();
     renderCareers();
     renderSettle();
+    renderHelp();
+    renderDday();
+    renderScam();
     renderPool();
     loadPool();
     loadUnifiedPool();
