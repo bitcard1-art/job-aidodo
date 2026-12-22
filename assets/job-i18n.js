@@ -384,7 +384,7 @@ window.JOB_I18N = {
 
   var extra = {
     ko: {
-      revGateTitle: "리뷰 작성은 통합회원 로그인 후 가능합니다", authGuestTitle: "AIDODO 통합회원 — 로그인 전", pageTitle: "job.aidodo.kr — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 | AIDODO", chNameWorldjob: "WorldJob+ 월드잡플러스", chNameInvest: "Invest KOREA 채용지원", chNameWork24: "고용24",
+      revGateTitle: "리뷰 작성은 통합회원 로그인 후 가능합니다", authGuestTitle: "AIDODO 통합회원 — 로그인 전", pageTitle: "외국인 고용 · 체류 사례 — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 | job.aidodo.kr", chNameWorldjob: "WorldJob+ 월드잡플러스", chNameInvest: "Invest KOREA 채용지원", chNameWork24: "고용24",
       statPoolTitleTpl: "통합 DB 총합 {total}건 = Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + G2B {g2b} · 60초마다 실시간 갱신",
       revGateBody: "AIDODO 통합회원(이메일 또는 Google)으로 로그인하면 리뷰를 작성할 수 있습니다. 로그인 없이도 리뷰 열람·검색은 가능합니다.",
       revGateCta: "통합회원으로 로그인하고 리뷰 쓰기",
