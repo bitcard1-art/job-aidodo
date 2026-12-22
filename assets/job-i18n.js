@@ -12,13 +12,13 @@ window.JOB_I18N = {
     searchPlaceholder: "전 세계 1.16억+ 기업·매장 검색 — 회사명·업종 (예: cosmetics, 제조)", searchCountryAll: "모든 나라", searchBtn: "기업 검색",
     quickLabel: "빠른 사례:", chipKrE9: "한국 E-9", chipAnsan: "안산 출입국", chipUsEsta: "미국 ESTA", chipJpSsw: "일본 특정기능", chipDeCard: "독일 기회카드", chipAu482: "호주 482", chipVnWp: "베트남 워크퍼밋",
     stat1t: "국가별·비자별 사례", stat2t: "한국·미국·일본·독일·호주·베트남", stat3t: "기업 DB 단순 탐색(조회만)", stat4t: "수수료·중개료 없음",
-    authLoadingTitle: "AIDODO 통합회원 확인 중…", authLoadingSub: "통합회원 세션을 확인하고 있습니다.", authLogin: "통합회원으로 로그인",
+    authLoadingTitle: "AIDODO 통합회원 확인 중…", authLoadingSub: "통합회원 로그인 상태를 확인하고 있습니다.", authLogin: "통합회원으로 로그인",
     authChip1: "AIDODO 통합회원 (이메일 · Google)", authChip2: "리뷰 작성 · 도움됐어요 · 내 기록", authChip3: "로그인 없이도 열람·검색 가능",
     authSignedName: "{name} 님으로 로그인됨", authSignedSub: "통합회원 (이메일 · Google) — 리뷰에 회원이 연결됩니다.",
     casesKicker: "국가별 · 비자별 사례 DB", casesTitle: "출입국·비자·현지 근무, 경험으로 먼저 확인하세요",
     casesLead: "모든 사례에 확인 기준일(2026-12-21)과 공식 기관 링크를 병기합니다. 규정은 바뀔 수 있으니 신청·방문 전에 공식 기관에서 최신 내용을 확인하세요.",
     caseSearchPh: "사례 검색 (예: 안산, E-9, 하이코리아, ESTA)", casesEmpty: "조건에 맞는 사례가 없습니다.", casesLoading: "사례를 불러오는 중…", caseError: "사례를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.", retry: "다시 불러오기",
-    btnDetail: "자세히 보기", btnClose: "접기", lblSteps: "진행 순서", lblDocs: "준비 서류", lblCautions: "주의 사항", lblLinks: "공식 기관 링크", lblSources: "근거·출처 (조사미 고충 자산)", lblChecked: "확인 기준일", btnWriteReview: "이 경험으로 리뷰 쓰기",
+    btnDetail: "자세히 보기", btnClose: "접기", lblSteps: "진행 순서", lblDocs: "준비 서류", lblCautions: "주의 사항", lblLinks: "공식 기관 링크", lblSources: "근거·출처", lblChecked: "확인 기준일", btnWriteReview: "이 경험으로 리뷰 쓰기",
     revKicker: "실시간 회원 경험 리뷰", revTitle: "실제로 다녀와 본 사람들의 경험을 나누세요",
     revLead: "여권번호·전화번호·계좌번호 같은 개인정보, 유료 알선·비자 대행 광고, 욕설·비방은 자동으로 차단됩니다. 법률 자문이 아닌 경험 공유입니다.",
     revFormTitle: "경험 리뷰 작성", revLoginNote: "통합회원으로 로그인됨 — 리뷰가 회원 계정에 연결됩니다.",
@@ -37,7 +37,7 @@ window.JOB_I18N = {
     proT: "Pro 전문가 4종", proD: "공인노무사·변호사·행정사·세무사 — AI 분신 상담과 Pro 전문가 연결.", proCta: "Pro 보기 →",
     pro1: "공인노무사", pro1d: "임금·근로계약·해고·산재 상담", pro2: "변호사", pro2d: "출입국·노동 분쟁 법률 상담", pro3: "행정사", pro3d: "체류·비자·외국인등록 행정", pro4: "세무사", pro4d: "세금·연말정산·세무신고",
     compKicker: "전 세계 1.16억+ 기업 탐색", compTitle: "어느 나라든, 기업·매장을 조회해 보세요 (조회만 · 연결은 2단계)",
-    compLead: "Overture 글로벌 소상공인·기업 DB와 국내 기업 DB를 합친 공개 풀입니다. 1단계에서는 조회만 가능하며, 연락처 표시·직접 연결은 없습니다.",
+    compLead: "전 세계 소상공인·기업 정보와 국내 기업 정보를 합친 공개 목록입니다. 1단계에서는 조회만 가능하며, 연락처 표시·직접 연결은 없습니다.",
     compPh: "회사명·업종 검색 (2자 이상)", compBtn: "검색", compEmpty: "검색 결과가 없습니다.", compNeedQuery: "검색어를 2자 이상 입력하세요.", compLoading: "검색 중…", compPoolTpl: "분류 인덱스 {c} · 원천 {r}",
     mapKicker: "오픈 로드맵 · 10단계 프로세스", mapTitle: "한 명의 회원, 두 개의 입구 — 단계별로 안전하게 엽니다",
     mapLead: "회원은 하나(cloud 통합회원 · 역할 전환: 사장님/근로자/고객), 입구는 둘(캄프=매장·고객, job=고용·체류). AI는 안내·번역·조율·기록, 법률 판단·현장 책임은 사람(Pro 전문가·지역 파트너·대표 PPR).",
@@ -49,7 +49,7 @@ window.JOB_I18N = {
     pri1t: "개인정보 자동 차단 (PII Zero)", pri1d: "여권번호·외국인등록번호·주민번호·계좌번호·전화번호·이메일 패턴이 보이면 저장을 거부합니다. 기록에는 마스킹한 값만 남습니다.",
     pri2t: "불법 브로커·비방 자동 필터", pri2d: "사설 유료 알선·비자 대행 홍보, 광고성 연락처, 욕설·명예훼손 표현은 자동으로 차단합니다.",
     pri3t: "법률 자문·유료 직업알선 회피", pri3d: "AIDODO는 판정·중개 수수료를 받지 않습니다. 기존 사례·공식 기관 링크와 Pro 전문가(공인노무사·변호사·행정사·세무사) 연결만 제공합니다.",
-    pri4t: "통합회원 기반 쓰기 · Rate Limit · XSS·인젝션 방어 · TRACE", pri4d: "쓰기는 통합회원(AIDODO SSO)에 연결되고 IP별 시간당 상한·입력 정규화·파라미터 바인딩으로 막으며, 접수는 TRACE에 남습니다.",
+    pri4t: "통합회원 기반 작성 · 시간당 요청 제한 · 입력값 안전 처리 · TRACE", pri4d: "리뷰 작성은 통합회원(AIDODO SSO)에 연결되고, 접속 환경별 시간당 작성 상한과 입력값 점검으로 보호하며, 접수 내용은 TRACE에 남습니다.",
     pri5t: "확인 기준일 · 공식 기관 링크 병기", pri5d: "모든 사례는 규정이 바뀔 수 있어 확인 기준일(2026-12-21)과 공식 기관 링크를 함께 표시합니다.",
     footNote: "AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않습니다. 모든 사례와 리뷰는 참고용이며 공식 기관의 최신 안내가 우선합니다.",
     footFamilyH: "AIDODO 패밀리", footPrivacy: "개인정보 처리방침", footTerms: "이용약관", footCs: "통합 고객센터"
@@ -67,13 +67,13 @@ window.JOB_I18N = {
     searchPlaceholder: "Search 116M+ companies & stores — name or industry (e.g. cosmetics, manufacturing)", searchCountryAll: "All countries", searchBtn: "Search companies",
     quickLabel: "Quick cases:", chipKrE9: "Korea E-9", chipAnsan: "Ansan immigration", chipUsEsta: "US ESTA", chipJpSsw: "Japan SSW", chipDeCard: "Germany Opportunity Card", chipAu482: "Australia 482", chipVnWp: "Vietnam work permit",
     stat1t: "Country & visa cases", stat2t: "KR · US · JP · DE · AU · VN", stat3t: "Company DB — browse only", stat4t: "No fees, no placement cut",
-    authLoadingTitle: "Checking your AIDODO account…", authLoadingSub: "Checking the AIDODO account session.", authLogin: "Sign in with AIDODO account",
+    authLoadingTitle: "Checking your AIDODO account…", authLoadingSub: "Checking your AIDODO account sign-in status.", authLogin: "Sign in with AIDODO account",
     authChip1: "AIDODO account (email · Google)", authChip2: "Write reviews · helpful votes · my records", authChip3: "Browsing works without sign-in",
     authSignedName: "Signed in as {name}", authSignedSub: "AIDODO account (email · Google) — reviews are linked to your member.",
     casesKicker: "Country & visa case DB", casesTitle: "Check immigration, visa and local work through real cases first",
     casesLead: "Every case lists its checked date (2026-12-21) and official links. Rules change — verify with the official authority before applying or visiting.",
     caseSearchPh: "Search cases (e.g. Ansan, E-9, HiKorea, ESTA)", casesEmpty: "No cases match your filter.", casesLoading: "Loading cases…", caseError: "Could not load cases. Please try again shortly.", retry: "Retry",
-    btnDetail: "Show details", btnClose: "Collapse", lblSteps: "Steps", lblDocs: "Documents", lblCautions: "Cautions", lblLinks: "Official links", lblSources: "Sources (Chami research)", lblChecked: "Checked", btnWriteReview: "Write a review about this",
+    btnDetail: "Show details", btnClose: "Collapse", lblSteps: "Steps", lblDocs: "Documents", lblCautions: "Cautions", lblLinks: "Official links", lblSources: "Sources", lblChecked: "Checked", btnWriteReview: "Write a review about this",
     revKicker: "Live member experience reviews", revTitle: "Share what you actually experienced",
     revLead: "Personal data (passport, phone, bank account), paid placement or visa-agency ads, profanity and defamation are blocked automatically. This is shared experience, not legal advice.",
     revFormTitle: "Write an experience review", revLoginNote: "Signed in with your AIDODO account — your review will be linked to it.",
@@ -92,7 +92,7 @@ window.JOB_I18N = {
     proT: "Pro experts (4 types)", proD: "Licensed labour consultant, lawyer, administrative agent, tax accountant — AI twin consultation and Pro connection.", proCta: "Open Pro →",
     pro1: "Licensed labour consultant", pro1d: "Wages, contracts, dismissal, industrial injury", pro2: "Lawyer", pro2d: "Immigration and labour disputes", pro3: "Administrative agent", pro3d: "Stay, visa and alien registration", pro4: "Tax accountant", pro4d: "Tax, year-end settlement, filings",
     compKicker: "Search the world's 116M+ companies", compTitle: "Look up companies and stores anywhere (read-only · connection is Stage 2)",
-    compLead: "A public pool combining Overture's global small-business/company data and Korea's company DB. Stage 1 is browsing only — no contact details, no direct connection.",
+    compLead: "A public listing combining small-business and company information worldwide with Korean company information. Stage 1 is browsing only — no contact details, no direct connection.",
     compPh: "Company name or industry (2+ chars)", compBtn: "Search", compEmpty: "No results.", compNeedQuery: "Enter at least 2 characters.", compLoading: "Searching…", compPoolTpl: "Classified index {c} · raw {r}",
     mapKicker: "Open roadmap · 10-step process", mapTitle: "One member, two doors — opened safely in stages",
     mapLead: "One member (cloud account · role switch: owner / worker / customer), two doors (KAMF = stores & customers, job = employment & stay). AI informs, translates, coordinates and records; legal judgment and field responsibility stay with people (Pro experts, local partners, representative PPR).",
@@ -104,7 +104,7 @@ window.JOB_I18N = {
     pri1t: "Automatic personal-data block (PII Zero)", pri1d: "Passport, alien-registration, national-ID, bank-account, phone and e-mail patterns are rejected before saving. Only masked values reach logs.",
     pri2t: "Illegal broker ads & defamation filter", pri2d: "Paid private placement, visa-agency ads, promotional contacts, profanity and defamation are blocked automatically.",
     pri3t: "No legal advice, no paid placement", pri3d: "AIDODO takes no fee for judgments or placement. It only offers recorded cases, official links and a route to Pro experts (licensed labour consultant, lawyer, administrative agent, tax accountant).",
-    pri4t: "Member-based writes · rate limit · XSS/injection defense · TRACE", pri4d: "Writes link to the AIDODO account, are capped per IP per hour, normalized and parameterized, and recorded in TRACE.",
+    pri4t: "Member-based posting · hourly request limit · safe input handling · TRACE", pri4d: "Posting is linked to the AIDODO account, protected by a per-connection hourly cap and input checks, and recorded in TRACE.",
     pri5t: "Checked date & official links on every case", pri5d: "Rules change, so every case shows its checked date (2026-12-21) and official authority links.",
     footNote: "AIDODO does not provide legal advice, paid placement or visa services. All cases and reviews are for reference; official authority guidance prevails.",
     footFamilyH: "AIDODO family", footPrivacy: "Privacy policy", footTerms: "Terms of use", footCs: "Help center"
@@ -122,13 +122,13 @@ window.JOB_I18N = {
     searchPlaceholder: "Tìm 116 triệu+ doanh nghiệp & cửa hàng — tên hoặc ngành (vd: cosmetics, sản xuất)", searchCountryAll: "Tất cả quốc gia", searchBtn: "Tìm doanh nghiệp",
     quickLabel: "Hồ sơ nhanh:", chipKrE9: "Hàn Quốc E-9", chipAnsan: "Xuất nhập cảnh Ansan", chipUsEsta: "Mỹ ESTA", chipJpSsw: "Nhật đặc định kỹ năng", chipDeCard: "Đức thẻ cơ hội", chipAu482: "Úc 482", chipVnWp: "Giấy phép lao động VN",
     stat1t: "Hồ sơ theo quốc gia·visa", stat2t: "Hàn·Mỹ·Nhật·Đức·Úc·Việt", stat3t: "CSDL doanh nghiệp — chỉ xem", stat4t: "Không phí, không hoa hồng môi giới",
-    authLoadingTitle: "Đang kiểm tra tài khoản AIDODO…", authLoadingSub: "Đang kiểm tra phiên tài khoản AIDODO.", authLogin: "Đăng nhập bằng tài khoản AIDODO",
+    authLoadingTitle: "Đang kiểm tra tài khoản AIDODO…", authLoadingSub: "Đang kiểm tra trạng thái đăng nhập tài khoản AIDODO.", authLogin: "Đăng nhập bằng tài khoản AIDODO",
     authChip1: "Tài khoản AIDODO (email · Google)", authChip2: "Viết đánh giá · bình chọn hữu ích · hồ sơ của tôi", authChip3: "Xem và tìm kiếm không cần đăng nhập",
     authSignedName: "Đã đăng nhập: {name}", authSignedSub: "Tài khoản AIDODO (email · Google) — đánh giá sẽ gắn với hội viên.",
     casesKicker: "CSDL hồ sơ theo quốc gia & visa", casesTitle: "Xuất nhập cảnh·visa·làm việc tại chỗ, xem hồ sơ thực tế trước",
     casesLead: "Mỗi hồ sơ đều ghi ngày kiểm tra (2026-12-21) và link cơ quan chính thức. Quy định có thể thay đổi — hãy xác nhận lại trước khi nộp hồ sơ hoặc đến nơi.",
     caseSearchPh: "Tìm hồ sơ (vd: Ansan, E-9, HiKorea, ESTA)", casesEmpty: "Không có hồ sơ phù hợp.", casesLoading: "Đang tải hồ sơ…", caseError: "Không tải được hồ sơ. Vui lòng thử lại sau.", retry: "Tải lại",
-    btnDetail: "Xem chi tiết", btnClose: "Thu gọn", lblSteps: "Các bước", lblDocs: "Giấy tờ cần chuẩn bị", lblCautions: "Lưu ý", lblLinks: "Link cơ quan chính thức", lblSources: "Nguồn tham khảo (Chami)", lblChecked: "Ngày kiểm tra", btnWriteReview: "Viết đánh giá cho hồ sơ này",
+    btnDetail: "Xem chi tiết", btnClose: "Thu gọn", lblSteps: "Các bước", lblDocs: "Giấy tờ cần chuẩn bị", lblCautions: "Lưu ý", lblLinks: "Link cơ quan chính thức", lblSources: "Nguồn tham khảo", lblChecked: "Ngày kiểm tra", btnWriteReview: "Viết đánh giá cho hồ sơ này",
     revKicker: "Đánh giá trải nghiệm hội viên trực tiếp", revTitle: "Chia sẻ điều bạn đã tự trải qua",
     revLead: "Thông tin cá nhân (hộ chiếu, điện thoại, tài khoản ngân hàng), quảng cáo môi giới·dịch vụ visa thu phí, lời lăng mạ·vu khống sẽ bị chặn tự động. Đây là chia sẻ trải nghiệm, không phải tư vấn pháp lý.",
     revFormTitle: "Viết đánh giá trải nghiệm", revLoginNote: "Đã đăng nhập bằng tài khoản AIDODO — đánh giá sẽ được gắn với tài khoản của bạn.",
@@ -147,7 +147,7 @@ window.JOB_I18N = {
     proT: "4 loại chuyên gia Pro", proD: "Tư vấn lao động được cấp phép·luật sư·đại lý hành chính·kế toán thuế — tư vấn AI và kết nối chuyên gia.", proCta: "Xem Pro →",
     pro1: "Tư vấn lao động (cấp phép)", pro1d: "Tiền lương·hợp đồng·sa thải·tai nạn", pro2: "Luật sư", pro2d: "Tranh chấp xuất nhập cảnh·lao động", pro3: "Đại lý hành chính", pro3d: "Cư trú·visa·đăng ký người nước ngoài", pro4: "Kế toán thuế", pro4d: "Thuế·quyết toán·khai thuế",
     compKicker: "Tra cứu 116 triệu+ doanh nghiệp toàn cầu", compTitle: "Tra cứu doanh nghiệp·cửa hàng ở bất kỳ đâu (chỉ xem · kết nối là Giai đoạn 2)",
-    compLead: "Kho công khai kết hợp dữ liệu hộ kinh doanh·doanh nghiệp toàn cầu của Overture và CSDL doanh nghiệp Hàn Quốc. Giai đoạn 1 chỉ tra cứu — không hiện liên hệ, không kết nối trực tiếp.",
+    compLead: "Danh mục công khai kết hợp thông tin hộ kinh doanh·doanh nghiệp toàn cầu và thông tin doanh nghiệp Hàn Quốc. Giai đoạn 1 chỉ tra cứu — không hiện liên hệ, không kết nối trực tiếp.",
     compPh: "Tên công ty·ngành (2 ký tự+)", compBtn: "Tìm", compEmpty: "Không có kết quả.", compNeedQuery: "Nhập ít nhất 2 ký tự.", compLoading: "Đang tìm…", compPoolTpl: "Chỉ mục phân loại {c} · nguồn thô {r}",
     mapKicker: "Lộ trình mở · quy trình 10 bước", mapTitle: "Một hội viên, hai lối vào — mở an toàn theo từng giai đoạn",
     mapLead: "Một hội viên (tài khoản cloud · chuyển vai: chủ/lao động/khách), hai lối vào (KAMF = cửa hàng·khách, job = việc làm·cư trú). AI hướng dẫn·dịch·điều phối·ghi lại; phán quyết pháp lý và trách nhiệm thực địa thuộc về con người (chuyên gia Pro·đối tác địa phương·đại diện PPR).",
@@ -159,7 +159,7 @@ window.JOB_I18N = {
     pri1t: "Tự động chặn dữ liệu cá nhân (PII Zero)", pri1d: "Hộ chiếu·đăng ký người nước ngoài·số ID·tài khoản ngân hàng·điện thoại·email sẽ bị từ chối lưu. Log chỉ giữ giá trị đã che.",
     pri2t: "Lọc quảng cáo môi giới bất hợp pháp & lăng mạ", pri2d: "Quảng cáo môi giới·dịch vụ visa thu phí, liên hệ quảng cáo, lời lăng mạ·vu khống bị chặn tự động.",
     pri3t: "Không tư vấn pháp lý, không môi giới thu phí", pri3d: "AIDODO không thu phí phán quyết hay môi giới. Chỉ cung cấp hồ sơ, link cơ quan chính thức và kết nối chuyên gia Pro (tư vấn lao động·luật sư·đại lý hành chính·kế toán thuế).",
-    pri4t: "Ghi theo hội viên · giới hạn tốc độ · chống XSS·injection · TRACE", pri4d: "Ghi gắn tài khoản AIDODO, giới hạn theo IP mỗi giờ, chuẩn hóa đầu vào và ghi vào TRACE.",
+    pri4t: "Ghi theo hội viên · giới hạn yêu cầu mỗi giờ · xử lý đầu vào an toàn · TRACE", pri4d: "Ghi gắn tài khoản AIDODO, giới hạn mỗi giờ theo kết nối và kiểm tra đầu vào, ghi vào TRACE.",
     pri5t: "Ngày kiểm tra · link cơ quan chính thức", pri5d: "Mỗi hồ sơ ghi ngày kiểm tra (2026-12-21) và link cơ quan chính thức.",
     footNote: "AIDODO không tư vấn pháp lý, không môi giới việc làm thu phí, không làm dịch vụ visa. Mọi hồ sơ và đánh giá chỉ để tham khảo; hướng dẫn chính thức của cơ quan có hiệu lực cao nhất.",
     footFamilyH: "Gia đình AIDODO", footPrivacy: "Chính sách quyền riêng tư", footTerms: "Điều khoản sử dụng", footCs: "Trung tâm hỗ trợ"
@@ -177,13 +177,13 @@ window.JOB_I18N = {
     searchPlaceholder: "世界1.16億+社の企業・店舗を検索 — 社名・業種（例: cosmetics、製造）", searchCountryAll: "すべての国", searchBtn: "企業検索",
     quickLabel: "クイック事例:", chipKrE9: "韓国 E-9", chipAnsan: "安山出入国", chipUsEsta: "米国 ESTA", chipJpSsw: "日本 特定技能", chipDeCard: "独 チャンスカード", chipAu482: "豪 482", chipVnWp: "ベトナム 就労許可",
     stat1t: "国別・ビザ別の事例", stat2t: "韓国・米国・日本・独・豪・ベトナム", stat3t: "企業DB閲覧（閲覧のみ）", stat4t: "手数料・紹介料なし",
-    authLoadingTitle: "AIDODO 統合会員を確認中…", authLoadingSub: "統合会員セッションを確認しています。", authLogin: "統合会員でログイン",
+    authLoadingTitle: "AIDODO 統合会員を確認中…", authLoadingSub: "統合会員のログイン状態を確認しています。", authLogin: "統合会員でログイン",
     authChip1: "AIDODO 統合会員（メール · Google）", authChip2: "レビュー投稿 · 役立った · 自分の記録", authChip3: "ログインなしでも閲覧・検索可能",
     authSignedName: "{name} さんでログイン中", authSignedSub: "統合会員（メール · Google） — レビューが会員に紐づきます。",
     casesKicker: "国別・ビザ別の事例DB", casesTitle: "入管・ビザ・現地勤務は、事例で先に確認",
     casesLead: "すべての事例に確認基準日（2026-12-21）と公式機関リンクを併記しています。制度は変わることがあるので、申請・訪問前に公式機関で最新の情報を確認してください。",
     caseSearchPh: "事例検索（例: 安山、E-9、HiKorea、ESTA）", casesEmpty: "条件に合う事例がありません。", casesLoading: "事例を読み込み中…", caseError: "事例を読み込めませんでした。しばらくして再度お試しください。", retry: "再読み込み",
-    btnDetail: "詳細を見る", btnClose: "閉じる", lblSteps: "手順", lblDocs: "準備書類", lblCautions: "注意点", lblLinks: "公式機関リンク", lblSources: "根拠・出典（チャミ調査）", lblChecked: "確認基準日", btnWriteReview: "この経験でレビューを書く",
+    btnDetail: "詳細を見る", btnClose: "閉じる", lblSteps: "手順", lblDocs: "準備書類", lblCautions: "注意点", lblLinks: "公式機関リンク", lblSources: "根拠・出典", lblChecked: "確認基準日", btnWriteReview: "この経験でレビューを書く",
     revKicker: "リアルタイム会員体験レビュー", revTitle: "実際に行ってみた人の経験を共有してください",
     revLead: "旅券番号・電話番号・口座番号などの個人情報、有料紹介・ビザ代行の広告、暴言・誹謗は自動で遮断されます。法律相談ではなく体験共有です。",
     revFormTitle: "体験レビューを書く", revLoginNote: "統合会員としてログイン中 — レビューは会員アカウントに紐づきます。",
@@ -202,7 +202,7 @@ window.JOB_I18N = {
     proT: "Pro 専門家4種", proD: "社会保険労務士・弁護士・行政書士・税理士 — AI 分身相談と Pro 専門家連携。", proCta: "Pro を見る →",
     pro1: "労務専門家", pro1d: "賃金・労働契約・解雇・労災相談", pro2: "弁護士", pro2d: "入管・労働紛争の法律相談", pro3: "行政書士", pro3d: "在留・ビザ・外国人登録手続", pro4: "税理士", pro4d: "税金・年末調整・申告",
     compKicker: "世界1.16億+社の企業を探索", compTitle: "どこの国でも企業・店舗を調べてみましょう（閲覧のみ・連携は第2段階）",
-    compLead: "Overture のグローバル小規模事業者・企業DBと韓国の企業DBを合わせた公開プールです。第1段階は閲覧のみで、連絡先表示・直接連携はありません。",
+    compLead: "世界の小規模事業者・企業情報と韓国の企業情報を合わせた公開リストです。第1段階は閲覧のみで、連絡先表示・直接連携はありません。",
     compPh: "社名・業種（2文字以上）", compBtn: "検索", compEmpty: "検索結果がありません。", compNeedQuery: "検索語を2文字以上入力してください。", compLoading: "検索中…", compPoolTpl: "分類インデックス {c} · 元データ {r}",
     mapKicker: "公開ロードマップ・10ステップ", mapTitle: "会員は一人、入口は二つ — 段階的に安全に開きます",
     mapLead: "会員は一つ（cloud 統合会員 · 役割切替: オーナー/労働者/顧客）、入口は二つ（KAMF=店舗・顧客、job=雇用・在留）。AI は案内・翻訳・調整・記録を担い、法的判断と現場責任は人（Pro 専門家・地域パートナー・代表 PPR）が持ちます。",
@@ -214,7 +214,7 @@ window.JOB_I18N = {
     pri1t: "個人情報の自動遮断 (PII Zero)", pri1d: "旅券番号・外国人登録番号・住民番号・口座番号・電話番号・メールのパターンが見つかれば保存を拒否します。記録にはマスク値のみ残ります。",
     pri2t: "違法ブローカー・誹謗の自動フィルター", pri2d: "個人的な有料紹介・ビザ代行の宣伝、広告的連絡先、暴言・名誉毀損は自動で遮断します。",
     pri3t: "法律相談・有料職業紹介の回避", pri3d: "AIDODO は判断・仲介手数料を取りません。事例・公式機関リンクと Pro 専門家（労務・弁護士・行政書士・税理士）連携のみ提供します。",
-    pri4t: "統合会員ベースの書き込み · レート制限 · XSS・インジェクション対策 · TRACE", pri4d: "書き込みは AIDODO アカウントに紐づき、IPごとの時間制限・入力正規化・パラメータ化で守り、TRACE に記録します。",
+    pri4t: "統合会員ベースの書き込み · 時間あたりの回数制限 · 入力内容の安全な処理 · TRACE", pri4d: "書き込みは AIDODO アカウントに紐づき、接続ごとの時間制限と入力チェックで守り、TRACE に記録します。",
     pri5t: "確認基準日・公式機関リンク併記", pri5d: "すべての事例に確認基準日（2026-12-21）と公式機関リンクを表示します。",
     footNote: "AIDODO は法律相談・有料職業紹介・ビザ代行を行いません。すべての事例とレビューは参考用で、公式機関の最新案内が優先します。",
     footFamilyH: "AIDODO ファミリー", footPrivacy: "個人情報処理方針", footTerms: "利用規約", footCs: "統合カスタマーセンター"
@@ -232,13 +232,13 @@ window.JOB_I18N = {
     searchPlaceholder: "搜索全球1.16亿+企业·门店 — 公司名·行业（例：cosmetics、制造）", searchCountryAll: "所有国家", searchBtn: "搜索企业",
     quickLabel: "快捷案例:", chipKrE9: "韩国 E-9", chipAnsan: "安山出入境", chipUsEsta: "美国 ESTA", chipJpSsw: "日本特定技能", chipDeCard: "德国机会卡", chipAu482: "澳大利亚 482", chipVnWp: "越南工作许可",
     stat1t: "按国家·签证的案例", stat2t: "韩·美·日·德·澳·越", stat3t: "企业数据库查询（仅查看）", stat4t: "无费用·无中介费",
-    authLoadingTitle: "正在确认 AIDODO 统一会员…", authLoadingSub: "正在检查统一会员会话。", authLogin: "用统一会员登录",
+    authLoadingTitle: "正在确认 AIDODO 统一会员…", authLoadingSub: "正在检查统一会员登录状态。", authLogin: "用统一会员登录",
     authChip1: "AIDODO 统一会员（邮箱 · Google）", authChip2: "写评价·有帮助·我的记录", authChip3: "未登录也可浏览·搜索",
     authSignedName: "已登录：{name}", authSignedSub: "统一会员（邮箱 · Google）— 评价将关联到会员。",
     casesKicker: "按国家·签证案例库", casesTitle: "出入境·签证·当地工作，先用真实案例确认",
     casesLead: "所有案例均标注确认基准日（2026-12-21）和官方机构链接。规定可能变化，请在申请·访问前向官方机构确认最新内容。",
     caseSearchPh: "搜索案例（例：安山、E-9、HiKorea、ESTA）", casesEmpty: "没有符合条件的案例。", casesLoading: "正在加载案例…", caseError: "案例加载失败，请稍后重试。", retry: "重新加载",
-    btnDetail: "查看详情", btnClose: "收起", lblSteps: "办理步骤", lblDocs: "准备材料", lblCautions: "注意事项", lblLinks: "官方机构链接", lblSources: "依据·来源（调研资产）", lblChecked: "确认基准日", btnWriteReview: "用此经验写评价",
+    btnDetail: "查看详情", btnClose: "收起", lblSteps: "办理步骤", lblDocs: "准备材料", lblCautions: "注意事项", lblLinks: "官方机构链接", lblSources: "依据·来源", lblChecked: "确认基准日", btnWriteReview: "用此经验写评价",
     revKicker: "实时会员经验评价", revTitle: "分享你亲身经历的经验",
     revLead: "护照号·电话·银行账号等个人信息，收费中介·签证代办广告，辱骂·诽谤会被自动拦截。这不是法律咨询，而是经验分享。",
     revFormTitle: "写经验评价", revLoginNote: "已使用统一会员登录 — 评价将关联到您的会员账号。",
@@ -257,7 +257,7 @@ window.JOB_I18N = {
     proT: "Pro 专家4类", proD: "劳务师·律师·行政士·税务师 — AI 分身咨询与 Pro 专家连接。", proCta: "查看 Pro →",
     pro1: "劳务师", pro1d: "工资·劳动合同·解雇·工伤咨询", pro2: "律师", pro2d: "出入境·劳动纠纷法律咨询", pro3: "行政士", pro3d: "居留·签证·外国人登记手续", pro4: "税务师", pro4d: "税金·年末结算·税务申报",
     compKicker: "搜索全球1.16亿+企业", compTitle: "在任何国家查询企业·门店（仅查看 · 连接在第2阶段）",
-    compLead: "融合 Overture 全球小微企业·企业数据与韩国企业数据库的公开池。第1阶段仅可查询，不显示联系方式，也不提供直接连接。",
+    compLead: "融合全球小微企业·企业信息与韩国企业信息的公开列表。第1阶段仅可查询，不显示联系方式，也不提供直接连接。",
     compPh: "公司名·行业（2字以上）", compBtn: "搜索", compEmpty: "没有搜索结果。", compNeedQuery: "请输入至少2个字符。", compLoading: "搜索中…", compPoolTpl: "分类索引 {c} · 原始 {r}",
     mapKicker: "开放路线图 · 10步流程", mapTitle: "一个会员，两个入口 — 分阶段安全开放",
     mapLead: "会员是一个（cloud 统一会员 · 角色切换：老板/劳动者/顾客），入口是两个（KAMF=门店·顾客，job=就业·居留）。AI 负责指引·翻译·协调·记录，法律判断与现场责任在人（Pro 专家·地区伙伴·代表 PPR）。",
@@ -269,7 +269,7 @@ window.JOB_I18N = {
     pri1t: "自动拦截个人信息 (PII Zero)", pri1d: "出现护照号·外国人登记号·居民号·银行账号·电话·邮箱模式即拒绝保存。日志只留下脱敏值。",
     pri2t: "非法中介·诽谤自动过滤", pri2d: "私人收费中介·签证代办广告、广告性联系方式、辱骂·名誉毁损会自动拦截。",
     pri3t: "避免法律咨询·收费职业介绍", pri3d: "AIDODO 不收取判断或中介费。只提供案例、官方机构链接与 Pro 专家（劳务师·律师·行政士·税务师）连接。",
-    pri4t: "统一会员写入 · 频率限制 · XSS·注入防护 · TRACE", pri4d: "写入关联 AIDODO 账户，按 IP 每小时限流、输入规范化与参数化，并记录到 TRACE。",
+    pri4t: "统一会员写入 · 每小时请求限制 · 输入内容安全处理 · TRACE", pri4d: "写入关联 AIDODO 账户，按连接每小时限流并检查输入内容，记录到 TRACE。",
     pri5t: "确认基准日·官方机构链接", pri5d: "所有案例都标注确认基准日（2026-12-21）和官方机构链接。",
     footNote: "AIDODO 不提供法律咨询、收费职业介绍或签证代办。所有案例与评价仅供参考，官方机构最新指引优先。",
     footFamilyH: "AIDODO 家族", footPrivacy: "隐私政策", footTerms: "使用条款", footCs: "统一客服中心"
@@ -385,7 +385,7 @@ window.JOB_I18N = {
   var extra = {
     ko: {
       revGateTitle: "리뷰 작성은 통합회원 로그인 후 가능합니다", authGuestTitle: "AIDODO 통합회원 — 로그인 전", pageTitle: "외국인 고용 · 체류 사례 — 글로벌 AI 고용·체류 사례 & 실시간 경험 리뷰 허브 | job.aidodo.kr", chNameWorldjob: "WorldJob+ 월드잡플러스", chNameInvest: "Invest KOREA 채용지원", chNameWork24: "고용24",
-      statPoolTitleTpl: "통합 DB 총합 {total}건 = Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + G2B {g2b} · 60초마다 실시간 갱신",
+      statPoolTitleTpl: "통합 기업 정보 {total}건 = 공개 지도 {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + G2B {g2b} · 60초마다 실시간 갱신",
       revGateBody: "AIDODO 통합회원(이메일 또는 Google)으로 로그인하면 리뷰를 작성할 수 있습니다. 로그인 없이도 리뷰 열람·검색은 가능합니다.",
       revGateCta: "통합회원으로 로그인하고 리뷰 쓰기",
       revLoginRequired: "리뷰 작성은 통합회원 로그인 후 이용할 수 있습니다.",
@@ -394,11 +394,11 @@ window.JOB_I18N = {
       countryKR: "🇰🇷 한국", countryUS: "🇺🇸 미국", countryJP: "🇯🇵 일본", countryDE: "🇩🇪 독일", countryAU: "🇦🇺 호주", countryVN: "🇻🇳 베트남",
       railAccountLink: "통합회원 (cloud)",
       footCopyright: "© 주식회사 케이알시스 (KRSYS Inc.) · AIDODO · job.aidodo.kr",
-      compPoolUnifiedTpl: "통합 DB 정본 {total}건 ({short}) · Overture {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + 나라장터 낙찰 {g2b} · 60초마다 갱신"
+      compPoolUnifiedTpl: "통합 기업 정보 {total}건 ({short}) · 공개 지도 {overture} + 실시간 매장 {stores} + 발굴 리드 {leads} + 국내 중소기업 {kr} + 공공기관 {pub} + 나라장터 낙찰 {g2b} · 60초마다 갱신"
     },
     en: {
       revGateTitle: "Sign in with your AIDODO account to write a review", authGuestTitle: "AIDODO account — signed out", pageTitle: "job.aidodo.kr — Global AI Employment & Stay Cases & Live Experience Reviews | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA Hiring Support", chNameWork24: "Work24 (Employment Service)",
-      statPoolTitleTpl: "Unified DB total {total} = Overture {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B {g2b} · refreshed every 60s",
+      statPoolTitleTpl: "Combined company info {total} = public maps {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B {g2b} · refreshed every 60s",
       revGateBody: "Sign in with your AIDODO account (email or Google) to write a review. Anyone can read and search reviews without signing in.",
       revGateCta: "Sign in with your AIDODO account and write a review",
       revLoginRequired: "Please sign in with your AIDODO account to write a review.",
@@ -407,11 +407,11 @@ window.JOB_I18N = {
       countryKR: "🇰🇷 South Korea", countryUS: "🇺🇸 United States", countryJP: "🇯🇵 Japan", countryDE: "🇩🇪 Germany", countryAU: "🇦🇺 Australia", countryVN: "🇻🇳 Vietnam",
       railAccountLink: "AIDODO account (cloud)",
       footCopyright: "© KRSYS Inc. · AIDODO · job.aidodo.kr",
-      compPoolUnifiedTpl: "Unified DB total {total} ({short}) · Overture {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B awards {g2b} · refreshed every 60s"
+      compPoolUnifiedTpl: "Combined company info {total} ({short}) · public maps {overture} + live stores {stores} + mined leads {leads} + Korean SMEs {kr} + public institutions {pub} + G2B awards {g2b} · refreshed every 60s"
     },
     vi: {
       revGateTitle: "Đăng nhập tài khoản AIDODO để viết đánh giá", authGuestTitle: "Tài khoản AIDODO — chưa đăng nhập", pageTitle: "job.aidodo.kr — Hồ sơ việc làm & lưu trú AI toàn cầu & đánh giá trải nghiệm trực tiếp | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA — Hỗ trợ tuyển dụng", chNameWork24: "Work24 (Dịch vụ việc làm)",
-      statPoolTitleTpl: "Tổng CSDL hợp nhất {total} = Overture {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + G2B {g2b} · cập nhật mỗi 60 giây",
+      statPoolTitleTpl: "Thông tin doanh nghiệp hợp nhất {total} = bản đồ công khai {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + G2B {g2b} · cập nhật mỗi 60 giây",
       revGateBody: "Đăng nhập tài khoản AIDODO (email hoặc Google) để viết đánh giá. Không cần đăng nhập vẫn có thể xem và tìm đánh giá.",
       revGateCta: "Đăng nhập tài khoản AIDODO và viết đánh giá",
       revLoginRequired: "Vui lòng đăng nhập tài khoản AIDODO để viết đánh giá.",
@@ -420,11 +420,11 @@ window.JOB_I18N = {
       countryKR: "🇰🇷 Hàn Quốc", countryUS: "🇺🇸 Hoa Kỳ", countryJP: "🇯🇵 Nhật Bản", countryDE: "🇩🇪 Đức", countryAU: "🇦🇺 Úc", countryVN: "🇻🇳 Việt Nam",
       railAccountLink: "Tài khoản AIDODO (cloud)",
       footCopyright: "© Công ty KRSYS (KRSYS Inc.) · AIDODO · job.aidodo.kr",
-      compPoolUnifiedTpl: "Tổng CSDL hợp nhất {total} ({short}) · Overture {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + trúng thầu G2B {g2b} · cập nhật mỗi 60 giây"
+      compPoolUnifiedTpl: "Thông tin doanh nghiệp hợp nhất {total} ({short}) · bản đồ công khai {overture} + cửa hàng trực tiếp {stores} + lead khai thác {leads} + doanh nghiệp nhỏ Hàn Quốc {kr} + cơ quan công {pub} + trúng thầu G2B {g2b} · cập nhật mỗi 60 giây"
     },
     ja: {
       revGateTitle: "レビューの投稿は統合会員ログイン後にご利用いただけます", authGuestTitle: "AIDODO 統合会員 — 未ログイン", pageTitle: "job.aidodo.kr — グローバル AI 雇用・滞在事例＆リアルタイム体験レビュー | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA 採用支援", chNameWork24: "雇用24 (Work24)",
-      statPoolTitleTpl: "統合DB正本 {total}件 = Overture {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ G2B {g2b} · 60秒ごとに更新",
+      statPoolTitleTpl: "統合企業情報 {total}件 = 公開地図 {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ G2B {g2b} · 60秒ごとに更新",
       revGateBody: "AIDODO 統合会員（メールまたは Google）でログインするとレビューを投稿できます。ログインなしでもレビューの閲覧・検索は可能です。",
       revGateCta: "統合会員でログインしてレビューを書く",
       revLoginRequired: "レビューの投稿には AIDODO 統合会員のログインが必要です。",
@@ -433,11 +433,11 @@ window.JOB_I18N = {
       countryKR: "🇰🇷 韓国", countryUS: "🇺🇸 アメリカ", countryJP: "🇯🇵 日本", countryDE: "🇩🇪 ドイツ", countryAU: "🇦🇺 オーストラリア", countryVN: "🇻🇳 ベトナム",
       railAccountLink: "統合会員 (cloud)",
       footCopyright: "© 株式会社ケイアルシス (KRSYS Inc.) · AIDODO · job.aidodo.kr",
-      compPoolUnifiedTpl: "統合DB正本 {total}件（{short}）· Overture {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ ナラジャンマクター落札 {g2b} · 60秒ごとに更新"
+      compPoolUnifiedTpl: "統合企業情報 {total}件（{short}）· 公開地図 {overture} ＋ リアルタイム店舗 {stores} ＋ 開拓リード {leads} ＋ 韓国中小企業 {kr} ＋ 公共機関 {pub} ＋ ナラジャンマクター落札 {g2b} · 60秒ごとに更新"
     },
     zh: {
       revGateTitle: "登录统一会员后即可写评价", authGuestTitle: "AIDODO 统一会员 — 未登录", pageTitle: "job.aidodo.kr — 全球 AI 就业·居留案例与实时经验评价 | AIDODO", chNameWorldjob: "WorldJob+", chNameInvest: "Invest KOREA 招聘支援", chNameWork24: "雇佣24 (Work24)",
-      statPoolTitleTpl: "统一数据库正本 {total} 条 = Overture {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + G2B {g2b} · 每 60 秒刷新",
+      statPoolTitleTpl: "整合企业信息 {total} 条 = 公开地图 {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + G2B {g2b} · 每 60 秒刷新",
       revGateBody: "使用 AIDODO 统一会员（邮箱或 Google）登录即可写评价。未登录也可浏览·搜索评价。",
       revGateCta: "用统一会员登录并写评价",
       revLoginRequired: "请先登录 AIDODO 统一会员后再写评价。",
@@ -446,34 +446,34 @@ window.JOB_I18N = {
       countryKR: "🇰🇷 韩国", countryUS: "🇺🇸 美国", countryJP: "🇯🇵 日本", countryDE: "🇩🇪 德国", countryAU: "🇦🇺 澳大利亚", countryVN: "🇻🇳 越南",
       railAccountLink: "统一会员 (cloud)",
       footCopyright: "© KRSYS Inc. · AIDODO · job.aidodo.kr",
-      compPoolUnifiedTpl: "统一数据库正本 {total} 条（{short}）· Overture {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + 韩国采购厅中标 {g2b} · 每 60 秒刷新"
+      compPoolUnifiedTpl: "整合企业信息 {total} 条（{short}）· 公开地图 {overture} + 实时门店 {stores} + 挖掘线索 {leads} + 韩国中小企业 {kr} + 公共机构 {pub} + 韩国采购厅中标 {g2b} · 每 60 秒刷新"
     }
   };
   Object.keys(extra).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], extra[l]); });
 
 })();
 
-/* 2026-12-21 — 제12본부 글로벌 고용·체류(Job) 전담 본부 섹션 */
+/* 2026-12-21 — 글로벌 고용·체류(Job) 전담 본부 섹션 */
 (function(){
   var extra = {
-    ko: { teamKicker: "전담 본부", teamTitle: "이 허브는 AIDODO 제12본부 — 글로벌 고용·체류(Job) 본부가 맡습니다",
-      teamLead: "job.aidodo.kr은 AIDODO 13대 본부 + 전문 데스크 2 · 276명 체제(의장 1 + AI 직원 275명 · 50개국) 조직의 제12본부(3석)입니다. 1단계 원칙 — 직업알선 허가 변호사 확인 전 기업-구직자 직접 연결 금지, 한국 E-9 직접 지원 아님·브로커 경고, 법률 판정 회피·사례 중심 안내 — 을 지킵니다.",
+    ko: { teamKicker: "전담 본부", teamTitle: "이 허브는 AIDODO 글로벌 고용·체류(Job) 담당 본부가 운영합니다",
+      teamLead: "job.aidodo.kr은 AIDODO의 글로벌 고용·체류 담당 본부가 운영합니다. 1단계 원칙 — 직업알선 허가 변호사 확인 전 기업-구직자 직접 연결 금지, 한국 E-9 직접 지원 아님·브로커 경고, 법률 판정 회피·사례 중심 안내 — 을 지킵니다.",
       teamK1: "본부장", teamK2: "매니저", teamR1: "AIDODO 글로벌 고용·체류(Job) 본부장 (23년 차)",
       teamR2: "국가별 비자·체류 사례 큐레이션 매니저 (22년 차)", teamR3: "1단계 안전·컴플라이언스·리뷰 운영 매니저 (21년 차)", teamPanc: "판크 명함 ↗" },
-    en: { teamKicker: "Dedicated division", teamTitle: "This hub is run by AIDODO Division 12 — Global Employment & Stay (Job)",
-      teamLead: "job.aidodo.kr is Division 12 (3 seats) of AIDODO's 13 divisions + 2 expert desks · 276-person organisation (chair 1 + 275 AI staff · 50 countries). Stage 1 principles: no direct company–jobseeker connection until a licensed placement lawyer review, Korea E-9 is not an AIDODO direct application, broker warning, no legal judgment and case-based guidance only.",
+    en: { teamKicker: "Dedicated division", teamTitle: "This hub is run by AIDODO's Global Employment & Stay (Job) division",
+      teamLead: "job.aidodo.kr is run by AIDODO's Global Employment & Stay division. Stage 1 principles: no direct company–jobseeker connection until a licensed placement lawyer review, Korea E-9 is not an AIDODO direct application, broker warning, no legal judgment and case-based guidance only.",
       teamK1: "Division head", teamK2: "Manager", teamR1: "Global Employment & Stay (Job) Division head (23 years)",
       teamR2: "Country visa & stay case curation manager (22 years)", teamR3: "Stage-1 safety, compliance & review operations manager (21 years)", teamPanc: "PANC card ↗" },
-    vi: { teamKicker: "Bộ phận phụ trách", teamTitle: "Hub này do Bộ phận 12 của AIDODO — Việc làm & Lưu trú toàn cầu (Job) phụ trách",
-      teamLead: "job.aidodo.kr là Bộ phận 12 (3 ghế) trong 13 bộ phận + 2 desk chuyên môn · tổ chức 276 người (chủ tịch 1 + 275 nhân viên AI · 50 quốc gia) của AIDODO. Nguyên tắc giai đoạn 1: không kết nối trực tiếp doanh nghiệp–người lao động trước khi luật sư có giấy phép giới thiệu việc làm xác nhận; E-9 Hàn Quốc không phải đơn trực tiếp của AIDODO; cảnh báo môi giới; không phán quyết pháp lý, chỉ hướng dẫn theo hồ sơ.",
+    vi: { teamKicker: "Bộ phận phụ trách", teamTitle: "Hub này do Bộ phận Việc làm & Lưu trú toàn cầu (Job) của AIDODO vận hành",
+      teamLead: "job.aidodo.kr do Bộ phận Việc làm & Lưu trú toàn cầu của AIDODO vận hành. Nguyên tắc giai đoạn 1: không kết nối trực tiếp doanh nghiệp–người lao động trước khi luật sư có giấy phép giới thiệu việc làm xác nhận; E-9 Hàn Quốc không phải đơn trực tiếp của AIDODO; cảnh báo môi giới; không phán quyết pháp lý, chỉ hướng dẫn theo hồ sơ.",
       teamK1: "Trưởng bộ phận", teamK2: "Quản lý", teamR1: "Trưởng bộ phận Việc làm & Lưu trú toàn cầu (Job) (23 năm)",
       teamR2: "Quản lý tuyển chọn hồ sơ thị thực·lưu trú theo quốc gia (22 năm)", teamR3: "Quản lý an toàn·tuân thủ·vận hành đánh giá giai đoạn 1 (21 năm)", teamPanc: "Danh thiếp PANC ↗" },
-    ja: { teamKicker: "専任本部", teamTitle: "このハブはAIDODO第12本部 — グローバル雇用・滞在（Job）本部が担当します",
-      teamLead: "job.aidodo.krはAIDODO 13本部＋専門デスク2・276人体制（議長1＋AI職員275名・50カ国）のうち第12本部（3席）です。第1段階の原則：職業紹介許可の弁護士確認前の企業・求職者直接接続禁止、韓国E-9は直接申請ではない・ブローカー警告、法的判断を避け事例中心に案内。",
+    ja: { teamKicker: "専任本部", teamTitle: "このハブは AIDODO グローバル雇用・滞在（Job）担当本部が運営します",
+      teamLead: "job.aidodo.kr は AIDODO のグローバル雇用・滞在（Job）担当本部が運営しています。第1段階の原則：職業紹介許可の弁護士確認前の企業・求職者直接接続禁止、韓国E-9は直接申請ではない・ブローカー警告、法的判断を避け事例中心に案内。",
       teamK1: "本部長", teamK2: "マネージャー", teamR1: "グローバル雇用・滞在（Job）本部長（23年目）",
       teamR2: "国別ビザ・滞在事例キュレーションマネージャー（22年目）", teamR3: "第1段階 安全・コンプライアンス・レビュー運用マネージャー（21年目）", teamPanc: "PANC名刺 ↗" },
-    zh: { teamKicker: "专责本部", teamTitle: "本枢纽由 AIDODO 第12本部 — 全球就业·居留（Job）本部负责",
-      teamLead: "job.aidodo.kr 是 AIDODO 13个本部 + 2个专业组 · 276人体制（议长1 + AI职员275名 · 50国）中的第12本部（3席）。第一阶段原则：职业介绍许可律师确认前禁止企业–求职者直接连接；韩国 E-9 不是 AIDODO 直接申请，警告中介；回避法律判定，以案例为中心指引。",
+    zh: { teamKicker: "专责本部", teamTitle: "本枢纽由 AIDODO 全球就业·居留（Job）专责本部运营",
+      teamLead: "job.aidodo.kr 由 AIDODO 全球就业·居留（Job）专责本部运营。第一阶段原则：职业介绍许可律师确认前禁止企业–求职者直接连接；韩国 E-9 不是 AIDODO 直接申请，警告中介；回避法律判定，以案例为中心指引。",
       teamK1: "本部长", teamK2: "经理", teamR1: "全球就业·居留（Job）本部长（23年资历）",
       teamR2: "各国签证·居留案例整理经理（22年资历）", teamR3: "第一阶段 安全·合规·评价运营经理（21年资历）", teamPanc: "PANC 名片 ↗" }
   };
@@ -618,10 +618,10 @@ window.JOB_I18N = {
       navHelp: "공식 호소처 80카드", navDday: "정착 D-day 체크리스트", navScam: "사기·블랙기업 10신호",
       helpKicker: "☎️ 8개국 공식 호소처 1클릭 가이드",
       helpTitle: "억울한 일이 생겼을 때, 지금 어디에 전화할지 3분 안에",
-      helpLead: "한국·일본·베트남·미국·독일·호주·싱가포르·UAE × 10가지 상황 = 80카드. 기관명·전화(tel:)·운영시간·지원 언어·준비서류·현지어로 그대로 읽는 문장·공식 URL을 조사미 리포트에서 검증된 값만으로 정리했습니다. 알선·대행이 아니며 법률 자문이 아닙니다.",
+      helpLead: "한국·일본·베트남·미국·독일·호주·싱가포르·UAE × 10가지 상황 = 80카드. 기관명·전화(tel:)·운영시간·지원 언어·준비서류·현지어로 그대로 읽는 문장·공식 URL을 공개된 공식 자료에서 확인된 값만으로 정리했습니다. 알선·대행이 아니며 법률 자문이 아닙니다.",
       helpCountTpl: "{n}개 카드", helpEmpty: "조건에 맞는 호소처 카드가 없습니다.", helpAll: "전체",
       helpHours: "운영시간", helpLangs: "지원 언어", helpDocs: "준비서류", helpSay: "현지어로 그대로 읽기", helpOfficial: "공식 사이트 열기", helpCall: "전화 걸기", helpNoPhone: "전화번호는 공식 사이트에서 확인", helpNote: "참고",
-      helpDisc: "※ 확인 기준일 2026-12-21 · 조사미 리서치(2026-12-21-job-life-info-scope)에서 검증된 기관·번호만 수록했습니다. 운영시간·번호·제도는 바뀔 수 있으니 전화·방문 전 공식 사이트에서 확인하세요. AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않습니다.",
+      helpDisc: "※ 확인 기준일 2026-12-21 · 공개된 공식 자료에서 확인된 기관·번호만 수록했습니다. 운영시간·번호·제도는 바뀔 수 있으니 전화·방문 전 공식 사이트에서 확인하세요. AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않습니다.",
       helpFilterCountry: "국가 필터", helpFilterSit: "상황 필터", helpMore: "80카드에서 이 나라 더 보기 →",
       ddayKicker: "🗓️ 비자·정착 D-day 체크리스트", ddayTitle: "14일·15일·90일 — 놓치면 신분이 흔들리는 기한을 한눈에",
       ddayLead: "8개국(한국·일본·베트남·미국·독일·호주·싱가포르·UAE)의 입국 전 → 입국 직후 → D+14~15 → D+30 → D+90 → 수시 항목을 모았습니다. 체크한 항목은 이 브라우저에만 저장됩니다.",
@@ -641,10 +641,10 @@ window.JOB_I18N = {
       navHelp: "80 official help-line cards", navDday: "Settlement D-day checklist", navScam: "10 signs of scam / bad employer",
       helpKicker: "☎️ 8-country official help-line one-click guide",
       helpTitle: "When something is unfair — who to call in 3 minutes",
-      helpLead: "Korea · Japan · Vietnam · USA · Germany · Australia · Singapore · UAE × 10 situations = 80 cards. Institution, phone (tel:), hours, languages, documents, a local-language sentence to read aloud and official URL — verified values from the Chami research report only. Not placement, not an agency, not legal advice.",
+      helpLead: "Korea · Japan · Vietnam · USA · Germany · Australia · Singapore · UAE × 10 situations = 80 cards. Institution, phone (tel:), hours, languages, documents, a local-language sentence to read aloud and official URL — verified against official sources only. Not placement, not an agency, not legal advice.",
       helpCountTpl: "{n} cards", helpEmpty: "No help-line cards match your filter.", helpAll: "All",
       helpHours: "Hours", helpLangs: "Languages", helpDocs: "Documents", helpSay: "Read aloud in the local language", helpOfficial: "Open official site", helpCall: "Call", helpNoPhone: "Check the phone number on the official site", helpNote: "Note",
-      helpDisc: "※ Checked 2026-12-21 · only institutions and numbers verified in the Chami research report (2026-12-21-job-life-info-scope). Hours, numbers and rules change — verify on the official site before calling or visiting. AIDODO gives no legal advice, paid placement or visa services.",
+      helpDisc: "※ Checked 2026-12-21 · only institutions and numbers verified against official sources. Hours, numbers and rules change — verify on the official site before calling or visiting. AIDODO gives no legal advice, paid placement or visa services.",
       helpFilterCountry: "Country filter", helpFilterSit: "Situation filter", helpMore: "See this country in the 80 cards →",
       ddayKicker: "🗓️ Visa & settlement D-day checklist", ddayTitle: "14 days · 15 days · 90 days — deadlines that decide your status at a glance",
       ddayLead: "For 8 countries (Korea · Japan · Vietnam · USA · Germany · Australia · Singapore · UAE): before entry → right after entry → D+14–15 → D+30 → D+90 → anytime. Checked items are saved in this browser only.",
@@ -664,10 +664,10 @@ window.JOB_I18N = {
       navHelp: "80 thẻ đường dây chính thức", navDday: "Checklist D-day ổn định", navScam: "10 dấu hiệu lừa đảo·chủ xấu",
       helpKicker: "☎️ Hướng dẫn 1 chạm đường dây chính thức 8 quốc gia",
       helpTitle: "Khi gặp bất công — gọi đâu trong 3 phút",
-      helpLead: "Hàn Quốc · Nhật · Việt Nam · Mỹ · Đức · Úc · Singapore · UAE × 10 tình huống = 80 thẻ. Tên cơ quan·điện thoại (tel:)·giờ làm·ngôn ngữ·giấy tờ·câu nói tiếng địa phương·URL chính thức — chỉ dùng giá trị đã kiểm chứng trong báo cáo Chami. Không môi giới, không đại diện, không tư vấn pháp lý.",
+      helpLead: "Hàn Quốc · Nhật · Việt Nam · Mỹ · Đức · Úc · Singapore · UAE × 10 tình huống = 80 thẻ. Tên cơ quan·điện thoại (tel:)·giờ làm·ngôn ngữ·giấy tờ·câu nói tiếng địa phương·URL chính thức — chỉ dùng giá trị đã kiểm chứng từ nguồn chính thức. Không môi giới, không đại diện, không tư vấn pháp lý.",
       helpCountTpl: "{n} thẻ", helpEmpty: "Không có thẻ phù hợp.", helpAll: "Tất cả",
       helpHours: "Giờ làm việc", helpLangs: "Ngôn ngữ", helpDocs: "Giấy tờ cần chuẩn bị", helpSay: "Đọc nguyên văn bằng tiếng địa phương", helpOfficial: "Mở trang chính thức", helpCall: "Gọi điện", helpNoPhone: "Xem số điện thoại trên trang chính thức", helpNote: "Lưu ý",
-      helpDisc: "※ Kiểm tra 2026-12-21 · chỉ ghi cơ quan·số đã kiểm chứng trong báo cáo Chami (2026-12-21-job-life-info-scope). Giờ·số·quy định có thể thay đổi — xác nhận trên trang chính thức trước khi gọi·đến. AIDODO không tư vấn pháp lý, không môi giới thu phí, không làm dịch vụ visa.",
+      helpDisc: "※ Kiểm tra 2026-12-21 · chỉ ghi cơ quan·số đã kiểm chứng từ nguồn chính thức. Giờ·số·quy định có thể thay đổi — xác nhận trên trang chính thức trước khi gọi·đến. AIDODO không tư vấn pháp lý, không môi giới thu phí, không làm dịch vụ visa.",
       helpFilterCountry: "Lọc quốc gia", helpFilterSit: "Lọc tình huống", helpMore: "Xem thêm quốc gia này trong 80 thẻ →",
       ddayKicker: "🗓️ Checklist D-day visa·ổn định", ddayTitle: "14 ngày·15 ngày·90 ngày — hạn quyết định tư cách cư trú trong một màn hình",
       ddayLead: "8 quốc gia (Hàn·Nhật·Việt·Mỹ·Đức·Úc·Singapore·UAE): trước nhập cảnh → ngay sau nhập cảnh → D+14–15 → D+30 → D+90 → thường xuyên. Mục đã tích chỉ lưu trên trình duyệt này.",
@@ -687,10 +687,10 @@ window.JOB_I18N = {
       navHelp: "公式相談窓口 80カード", navDday: "定着D-dayチェックリスト", navScam: "詐欺・ブラック企業10サイン",
       helpKicker: "☎️ 8か国の公式相談窓口 ワンクリックガイド",
       helpTitle: "理不尽なことがあったとき、今どこに電話するか3分で",
-      helpLead: "韓国・日本・ベトナム・米国・ドイツ・豪州・シンガポール・UAE × 10状況 = 80カード。機関名・電話（tel:）・運営時間・対応言語・準備書類・現地語でそのまま読む文・公式URL — チャミ調査レポートで検証された値のみ。斡旋・代行ではなく、法的助言でもありません。",
+      helpLead: "韓国・日本・ベトナム・米国・ドイツ・豪州・シンガポール・UAE × 10状況 = 80カード。機関名・電話（tel:）・運営時間・対応言語・準備書類・現地語でそのまま読む文・公式URL — 公開された公式資料で確認した値のみ。斡旋・代行ではなく、法的助言でもありません。",
       helpCountTpl: "{n}カード", helpEmpty: "条件に合う相談窓口カードがありません。", helpAll: "すべて",
       helpHours: "運営時間", helpLangs: "対応言語", helpDocs: "準備書類", helpSay: "現地語でそのまま読む", helpOfficial: "公式サイトを開く", helpCall: "電話する", helpNoPhone: "電話番号は公式サイトで確認", helpNote: "参考",
-      helpDisc: "※ 確認基準日 2026-12-21 · チャミ調査（2026-12-21-job-life-info-scope）で検証された機関・番号のみ掲載。運営時間・番号・制度は変わることがあるため、電話・訪問前に公式サイトで確認してください。AIDODOは法的助言・有料職業紹介・ビザ代行を行いません。",
+      helpDisc: "※ 確認基準日 2026-12-21 · 公開された公式資料で確認した機関・番号のみ掲載。運営時間・番号・制度は変わることがあるため、電話・訪問前に公式サイトで確認してください。AIDODOは法的助言・有料職業紹介・ビザ代行を行いません。",
       helpFilterCountry: "国フィルター", helpFilterSit: "状況フィルター", helpMore: "80カードでこの国をもっと見る →",
       ddayKicker: "🗓️ ビザ・定着 D-dayチェックリスト", ddayTitle: "14日・15日・90日 — 逃すと在留資格が揺らぐ期限を一画面に",
       ddayLead: "8か国（韓国・日本・ベトナム・米国・ドイツ・豪州・シンガポール・UAE）の入国前 → 入国直後 → D+14~15 → D+30 → D+90 → 随時。チェックはこのブラウザにのみ保存されます。",
@@ -710,10 +710,10 @@ window.JOB_I18N = {
       navHelp: "80张官方求助卡", navDday: "安顿D-day清单", navScam: "诈骗·黑心企业10个信号",
       helpKicker: "☎️ 8国官方求助渠道 一键指南",
       helpTitle: "遇到不公平的事，3分钟内知道该打给谁",
-      helpLead: "韩国·日本·越南·美国·德国·澳大利亚·新加坡·UAE × 10种情况 = 80张卡。机构名·电话(tel:)·运营时间·支持语言·准备材料·当地语言直读句·官方URL — 只用调研报告中验证过的值。不提供中介·代办，也不是法律咨询。",
+      helpLead: "韩国·日本·越南·美国·德国·澳大利亚·新加坡·UAE × 10种情况 = 80张卡。机构名·电话(tel:)·运营时间·支持语言·准备材料·当地语言直读句·官方URL — 只用官方公开资料中核实过的值。不提供中介·代办，也不是法律咨询。",
       helpCountTpl: "{n}张卡", helpEmpty: "没有符合条件的求助卡。", helpAll: "全部",
       helpHours: "运营时间", helpLangs: "支持语言", helpDocs: "准备材料", helpSay: "用当地语言照读", helpOfficial: "打开官方网站", helpCall: "拨打电话", helpNoPhone: "电话号码请在官网查询", helpNote: "备注",
-      helpDisc: "※ 确认基准日 2026-12-21 · 仅收录调研报告(2026-12-21-job-life-info-scope)中验证过的机构·号码。运营时间·号码·制度可能变化，拨打·到访前请在官网确认。AIDODO不提供法律咨询、收费职业介绍或签证代办。",
+      helpDisc: "※ 确认基准日 2026-12-21 · 仅收录官方公开资料中核实过的机构·号码。运营时间·号码·制度可能变化，拨打·到访前请在官网确认。AIDODO不提供法律咨询、收费职业介绍或签证代办。",
       helpFilterCountry: "国家筛选", helpFilterSit: "情况筛选", helpMore: "在80张卡中查看该国更多 →",
       ddayKicker: "🗓️ 签证·安顿 D-day清单", ddayTitle: "14天·15天·90天 — 错过的决定居留身份的期限，一屏看清",
       ddayLead: "8国（韩国·日本·越南·美国·德国·澳大利亚·新加坡·UAE）：入境前 → 入境后 → D+14–15 → D+30 → D+90 → 随时。勾选内容仅保存在本浏览器。",
@@ -733,25 +733,12 @@ window.JOB_I18N = {
   Object.keys(k).forEach(function (l) { if (window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], k[l]); });
 })();
 
-/* 2026-12-21 — 제12본부 전문 영업(Job 제휴) 5명 명함 */
+/* 2026-12-21 — Job 제휴 영업 5명 명함 */
 (function(){
-  var lead = {
-    ko: ["제12본부(3석)입니다.", "제12본부(8석 = 본부장 1 · 매니저 2 · Job 제휴 영업 5)입니다."],
-    en: ["Division 12 (3 seats)", "Division 12 (8 seats: head 1, managers 2, Job partner sales 5)"],
-    vi: ["Bộ phận 12 (3 ghế)", "Bộ phận 12 (8 ghế: trưởng bộ phận 1, quản lý 2, kinh doanh đối tác Job 5)"],
-    ja: ["第12本部（3席）", "第12本部（8席：本部長1・マネージャー2・Job提携営業5）"],
-    zh: ["第12本部（3席）", "第12本部（8席：本部长1·经理2·Job合作销售5）"]
-  };
-  Object.keys(lead).forEach(function(l){
-    if (window.JOB_I18N && window.JOB_I18N[l] && typeof window.JOB_I18N[l].teamLead === 'string') {
-      window.JOB_I18N[l].teamLead = window.JOB_I18N[l].teamLead.split(lead[l][0]).join(lead[l][1]);
-    }
-  });
-  var add = {"ko": {"__leadOld": "제12본부(3석)입니다.", "__leadNew": "제12본부(8석 = 본부장 1 · 매니저 2 · Job 제휴 영업 5)입니다.", "teamSalesH": "Job 제휴 영업 5명 — 기업·기관·어학원·송금·정착 스폰서", "teamSalesLead": "8개국 기업·기관·어학원·송금·정착 스폰서 제휴 영업을 맡습니다. 취업 알선(한국 E-9 영구 제외), 2단계 기업-구직자 직접 연결, 비자 판단은 하지 않습니다.", "tSK1": "Job 제휴 영업", "tSN1": "김나연", "tSR1": "한국·일본 취업·체류 생활 제휴 영업 대표", "tSK2": "Job 제휴 영업", "tSN2": "박지수", "tSR2": "독일·EU 취업·체류 제휴 영업 대표", "tSK3": "Job 제휴 영업", "tSN3": "이태윤", "tSR3": "미국·호주 취업·워홀·생활 제휴 영업 대표", "tSK4": "Job 제휴 영업", "tSN4": "최서준", "tSR4": "싱가포르·UAE 현장인력 생활 제휴 영업 대표", "tSK5": "Job 제휴 영업", "tSN5": "정다현", "tSR5": "해외 어학원·송금·정착 스폰서 제휴 영업 대표"}, "en": {"__leadOld": "Division 12 (3 seats)", "__leadNew": "Division 12 (8 seats: head 1, managers 2, Job partner sales 5)", "teamSalesH": "5 Job partnership sales leads — companies, institutions, language schools, remittance & settlement sponsors", "teamSalesLead": "They cover partnership sales with companies, institutions, language schools, remittance providers and settlement sponsors in 8 countries. They do not place workers (Korea E-9 permanently excluded), run Stage-2 direct company–jobseeker matching, or decide visas.", "tSK1": "Job partner sales", "tSN1": "Kim Na-yeon", "tSR1": "Korea & Japan employment, stay & living partnership sales lead", "tSK2": "Job partner sales", "tSN2": "Park Ji-soo", "tSR2": "Germany & EU employment and stay partnership sales lead", "tSK3": "Job partner sales", "tSN3": "Lee Tae-yoon", "tSR3": "US & Australia employment, working-holiday & living partnership sales lead", "tSK4": "Job partner sales", "tSN4": "Choi Seo-jun", "tSR4": "Singapore & UAE on-site workforce living partnership sales lead", "tSK5": "Job partner sales", "tSN5": "Jeong Da-hyun", "tSR5": "Overseas language schools, remittance & settlement sponsor partnership sales lead"}, "vi": {"__leadOld": "Bộ phận 12 (3 ghế)", "__leadNew": "Bộ phận 12 (8 ghế: trưởng bộ phận 1, quản lý 2, kinh doanh đối tác Job 5)", "teamSalesH": "5 trưởng kinh doanh hợp tác Job — doanh nghiệp, tổ chức, trường ngoại ngữ, chuyển tiền & nhà tài trợ định cư", "teamSalesLead": "Phụ trách kinh doanh hợp tác với doanh nghiệp, tổ chức, trường ngoại ngữ, đơn vị chuyển tiền và nhà tài trợ định cư tại 8 quốc gia. Không giới thiệu việc làm (E-9 Hàn Quốc loại trừ vĩnh viễn), không kết nối trực tiếp doanh nghiệp–người lao động giai đoạn 2, không phán quyết thị thực.", "tSK1": "Kinh doanh đối tác Job", "tSN1": "Kim Na-yeon", "tSR1": "Trưởng kinh doanh hợp tác việc làm, lưu trú & sinh hoạt Hàn Quốc·Nhật Bản", "tSK2": "Kinh doanh đối tác Job", "tSN2": "Park Ji-soo", "tSR2": "Trưởng kinh doanh hợp tác việc làm·lưu trú Đức·EU", "tSK3": "Kinh doanh đối tác Job", "tSN3": "Lee Tae-yoon", "tSR3": "Trưởng kinh doanh hợp tác việc làm·working holiday·sinh hoạt Mỹ·Úc", "tSK4": "Kinh doanh đối tác Job", "tSN4": "Choi Seo-jun", "tSR4": "Trưởng kinh doanh hợp tác sinh hoạt cho lao động hiện trường Singapore·UAE", "tSK5": "Kinh doanh đối tác Job", "tSN5": "Jeong Da-hyun", "tSR5": "Trưởng kinh doanh hợp tác trường ngoại ngữ·chuyển tiền·nhà tài trợ định cư"}, "ja": {"__leadOld": "第12本部（3席）", "__leadNew": "第12本部（8席：本部長1・マネージャー2・Job提携営業5）", "teamSalesH": "Job提携営業5名 — 企業・機関・語学学校・送金・定住スポンサー", "teamSalesLead": "8か国の企業・機関・語学学校・送金・定住スポンサーとの提携営業を担当します。職業紹介（韓国E-9は永久除外）、第2段階の企業・求職者直接接続、ビザ判定は行いません。", "tSK1": "Job提携営業", "tSN1": "キム・ナヨン", "tSR1": "韓国・日本 就職・滞在・生活提携 営業代表", "tSK2": "Job提携営業", "tSN2": "パク・ジス", "tSR2": "ドイツ・EU 就職・滞在提携 営業代表", "tSK3": "Job提携営業", "tSN3": "イ・テユン", "tSR3": "米国・オーストラリア 就職・ワーホリ・生活提携 営業代表", "tSK4": "Job提携営業", "tSN4": "チェ・ソジュン", "tSR4": "シンガポール・UAE 現場人材 生活提携 営業代表", "tSK5": "Job提携営業", "tSN5": "チョン・ダヒョン", "tSR5": "海外語学学校・送金・定住スポンサー提携 営業代表"}, "zh": {"__leadOld": "第12本部（3席）", "__leadNew": "第12本部（8席：本部长1·经理2·Job合作销售5）", "teamSalesH": "Job 合作销售 5 名 — 企业·机构·语言学校·汇款·定居赞助", "teamSalesLead": "负责 8 个国家的企业、机构、语言学校、汇款和定居赞助合作销售。不从事职业介绍（韩国 E-9 永久排除）、第二阶段企业–求职者直接连接和签证判定。", "tSK1": "Job合作销售", "tSN1": "金娜妍", "tSR1": "韩国·日本 就业·居留·生活合作 销售代表", "tSK2": "Job合作销售", "tSN2": "朴智秀", "tSR2": "德国·EU 就业·居留合作 销售代表", "tSK3": "Job合作销售", "tSN3": "李泰允", "tSR3": "美国·澳大利亚 就业·打工度假·生活合作 销售代表", "tSK4": "Job合作销售", "tSN4": "崔瑞俊", "tSR4": "新加坡·UAE 现场劳动力生活合作 销售代表", "tSK5": "Job合作销售", "tSN5": "郑多贤", "tSR5": "海外语言学校·汇款·定居赞助合作 销售代表"}};
+  var add = {"ko": {"teamSalesH": "Job 제휴 영업 5명 — 기업·기관·어학원·송금·정착 스폰서", "teamSalesLead": "8개국 기업·기관·어학원·송금·정착 스폰서 제휴 영업을 맡습니다. 취업 알선(한국 E-9 영구 제외), 2단계 기업-구직자 직접 연결, 비자 판단은 하지 않습니다.", "tSK1": "Job 제휴 영업", "tSN1": "김나연", "tSR1": "한국·일본 취업·체류 생활 제휴 영업 대표", "tSK2": "Job 제휴 영업", "tSN2": "박지수", "tSR2": "독일·EU 취업·체류 제휴 영업 대표", "tSK3": "Job 제휴 영업", "tSN3": "이태윤", "tSR3": "미국·호주 취업·워홀·생활 제휴 영업 대표", "tSK4": "Job 제휴 영업", "tSN4": "최서준", "tSR4": "싱가포르·UAE 현장인력 생활 제휴 영업 대표", "tSK5": "Job 제휴 영업", "tSN5": "정다현", "tSR5": "해외 어학원·송금·정착 스폰서 제휴 영업 대표"}, "en": {"teamSalesH": "5 Job partnership sales leads — companies, institutions, language schools, remittance & settlement sponsors", "teamSalesLead": "They cover partnership sales with companies, institutions, language schools, remittance providers and settlement sponsors in 8 countries. They do not place workers (Korea E-9 permanently excluded), run Stage-2 direct company–jobseeker matching, or decide visas.", "tSK1": "Job partner sales", "tSN1": "Kim Na-yeon", "tSR1": "Korea & Japan employment, stay & living partnership sales lead", "tSK2": "Job partner sales", "tSN2": "Park Ji-soo", "tSR2": "Germany & EU employment and stay partnership sales lead", "tSK3": "Job partner sales", "tSN3": "Lee Tae-yoon", "tSR3": "US & Australia employment, working-holiday & living partnership sales lead", "tSK4": "Job partner sales", "tSN4": "Choi Seo-jun", "tSR4": "Singapore & UAE on-site workforce living partnership sales lead", "tSK5": "Job partner sales", "tSN5": "Jeong Da-hyun", "tSR5": "Overseas language schools, remittance & settlement sponsor partnership sales lead"}, "vi": {"teamSalesH": "5 trưởng kinh doanh hợp tác Job — doanh nghiệp, tổ chức, trường ngoại ngữ, chuyển tiền & nhà tài trợ định cư", "teamSalesLead": "Phụ trách kinh doanh hợp tác với doanh nghiệp, tổ chức, trường ngoại ngữ, đơn vị chuyển tiền và nhà tài trợ định cư tại 8 quốc gia. Không giới thiệu việc làm (E-9 Hàn Quốc loại trừ vĩnh viễn), không kết nối trực tiếp doanh nghiệp–người lao động giai đoạn 2, không phán quyết thị thực.", "tSK1": "Kinh doanh đối tác Job", "tSN1": "Kim Na-yeon", "tSR1": "Trưởng kinh doanh hợp tác việc làm, lưu trú & sinh hoạt Hàn Quốc·Nhật Bản", "tSK2": "Kinh doanh đối tác Job", "tSN2": "Park Ji-soo", "tSR2": "Trưởng kinh doanh hợp tác việc làm·lưu trú Đức·EU", "tSK3": "Kinh doanh đối tác Job", "tSN3": "Lee Tae-yoon", "tSR3": "Trưởng kinh doanh hợp tác việc làm·working holiday·sinh hoạt Mỹ·Úc", "tSK4": "Kinh doanh đối tác Job", "tSN4": "Choi Seo-jun", "tSR4": "Trưởng kinh doanh hợp tác sinh hoạt cho lao động hiện trường Singapore·UAE", "tSK5": "Kinh doanh đối tác Job", "tSN5": "Jeong Da-hyun", "tSR5": "Trưởng kinh doanh hợp tác trường ngoại ngữ·chuyển tiền·nhà tài trợ định cư"}, "ja": {"teamSalesH": "Job提携営業5名 — 企業・機関・語学学校・送金・定住スポンサー", "teamSalesLead": "8か国の企業・機関・語学学校・送金・定住スポンサーとの提携営業を担当します。職業紹介（韓国E-9は永久除外）、第2段階の企業・求職者直接接続、ビザ判定は行いません。", "tSK1": "Job提携営業", "tSN1": "キム・ナヨン", "tSR1": "韓国・日本 就職・滞在・生活提携 営業代表", "tSK2": "Job提携営業", "tSN2": "パク・ジス", "tSR2": "ドイツ・EU 就職・滞在提携 営業代表", "tSK3": "Job提携営業", "tSN3": "イ・テユン", "tSR3": "米国・オーストラリア 就職・ワーホリ・生活提携 営業代表", "tSK4": "Job提携営業", "tSN4": "チェ・ソジュン", "tSR4": "シンガポール・UAE 現場人材 生活提携 営業代表", "tSK5": "Job提携営業", "tSN5": "チョン・ダヒョン", "tSR5": "海外語学学校・送金・定住スポンサー提携 営業代表"}, "zh": {"teamSalesH": "Job 合作销售 5 名 — 企业·机构·语言学校·汇款·定居赞助", "teamSalesLead": "负责 8 个国家的企业、机构、语言学校、汇款和定居赞助合作销售。不从事职业介绍（韩国 E-9 永久排除）、第二阶段企业–求职者直接连接和签证判定。", "tSK1": "Job合作销售", "tSN1": "金娜妍", "tSR1": "韩国·日本 就业·居留·生活合作 销售代表", "tSK2": "Job合作销售", "tSN2": "朴智秀", "tSR2": "德国·EU 就业·居留合作 销售代表", "tSK3": "Job合作销售", "tSN3": "李泰允", "tSR3": "美国·澳大利亚 就业·打工度假·生活合作 销售代表", "tSK4": "Job合作销售", "tSN4": "崔瑞俊", "tSR4": "新加坡·UAE 现场劳动力生活合作 销售代表", "tSK5": "Job合作销售", "tSN5": "郑多贤", "tSR5": "海外语言学校·汇款·定居赞助合作 销售代表"}};
   Object.keys(add).forEach(function(l){
     if (!window.JOB_I18N[l]) return;
-    var d = add[l]; delete d.__leadOld; delete d.__leadNew;
-    Object.assign(window.JOB_I18N[l], d);
+    Object.assign(window.JOB_I18N[l], add[l]);
   });
 })();
 

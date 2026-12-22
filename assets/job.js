@@ -539,7 +539,7 @@
     if (state.lang === "vi") return "116 triệu+";
     return "116M+";
   }
-  /* ── 통합 DB 정본 실시간 총합 — /v1/public/stats.unified_total (어드민·aidodo.kr·kamf 와 같은 값) ── */
+  /* ── 통합 기업 정보 실시간 총합 — /v1/public/stats.unified_total (어드민·aidodo.kr·kamf 와 같은 값) ── */
   var PUBLIC_STATS_URL = "https://api.aidodo.kr/v1/public/stats";
   function liveShort(n) {
     if (typeof n !== "number" || !isFinite(n)) return "";
