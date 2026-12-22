@@ -4,7 +4,7 @@
 
 ## Facts
 - Operator: 주식회사 케이알시스 (KRSYS Inc.), https://www.krsys.net — CEO & Chairman Youngdo Lee
-- Business registration: 214-87-82859 · HQ: B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do 14322, Republic of Korea · +82-2-1544-7668 · cs@krsys.net
+- Business registration: 214-87-82859 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · +82-2-1544-7668 · cs@krsys.net
 - Site: https://job.aidodo.kr/ (13th AIDODO site) · languages: ko, en, vi, ja, zh
 - API: https://api.aidodo.kr/v1/job/cases · /reviews · /companies · /principles · /roadmap · /health
 - Stage: 1 (live) — case DB, official help lines (1345, 1350, 1644-0644, each country's immigration service), experience reviews, company DB browsing only.
