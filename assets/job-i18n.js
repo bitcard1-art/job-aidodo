@@ -754,3 +754,15 @@ window.JOB_I18N = {
     Object.assign(window.JOB_I18N[l], d);
   });
 })();
+
+/* 2026-12-22 — /visa-checklist-guide/ 비자 체크리스트 가이드 링크 (홈 히어로·서랍·사례 상단·푸터) */
+(function(){
+  var g = {
+    ko: {heroGuideCta: "🧭 외국인 고용 비자 체크리스트 가이드 — 알선 없이 공식 창구로 확인 →", casesGuideCta: "🧭 E-9·E-7 채용 전 비자 체크리스트 가이드 — 알선 없이 공식 창구로 확인 →", navVisaGuide: "비자 체크리스트 가이드", footVisaGuide: "비자 체크리스트 가이드"},
+    en: {heroGuideCta: "🧭 Foreign-worker visa checklist guide — verify directly via official channels, no brokers →", casesGuideCta: "🧭 E-9·E-7 pre-hiring visa checklist guide — verify via official channels, no brokers →", navVisaGuide: "Visa checklist guide", footVisaGuide: "Visa checklist guide"},
+    vi: {heroGuideCta: "🧭 Cẩm nang checklist visa lao động nước ngoài — tự kiểm tra qua kênh chính thức, không môi giới →", casesGuideCta: "🧭 Cẩm nang checklist visa trước khi tuyển E-9·E-7 — kiểm tra qua kênh chính thức, không môi giới →", navVisaGuide: "Cẩm nang checklist visa", footVisaGuide: "Cẩm nang checklist visa"},
+    ja: {heroGuideCta: "🧭 外国人雇用ビザチェックリストガイド — 仲介なしで公式窓口から直接確認 →", casesGuideCta: "🧭 E-9·E-7 採用前ビザチェックリストガイド — 仲介なしで公式窓口から確認 →", navVisaGuide: "ビザチェックリストガイド", footVisaGuide: "ビザチェックリストガイド"},
+    zh: {heroGuideCta: "🧭 外国人雇佣签证清单指南 — 不经中介，直接通过官方窗口确认 →", casesGuideCta: "🧭 E-9·E-7 招聘前签证清单指南 — 不经中介，通过官方窗口确认 →", navVisaGuide: "签证清单指南", footVisaGuide: "签证清单指南"}
+  };
+  Object.keys(g).forEach(function(l){ if (window.JOB_I18N && window.JOB_I18N[l]) Object.assign(window.JOB_I18N[l], g[l]); });
+})();

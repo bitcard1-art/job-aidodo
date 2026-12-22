@@ -26,4 +26,5 @@
 ## 구조
 - `index.html` — 단일 페이지 (hero·사례 DB·글로벌 채용 큐레이션·모의면접·대기업·외국계 공식 채용관·도시별 방값·의료·정착 가이드·리뷰 보드·Pay/Pro 연결·기업 탐색·로드맵/10단계·5대 원칙·제12본부)
 - `assets/job.css` · `assets/job.js` · `assets/job-i18n.js` · `assets/job-careers.js`(공식 채용관 54곳) · `assets/job-settle-{ko,en,vi,ja,zh}.js`(도시별 정착 가이드 9개 도시×5개국어) · `assets/job-help-{1,2}.js`(8개국 공식 호소처 80카드) · `assets/job-dday.js`(8개국 정착 D-day 체크리스트) · `assets/job-scam.js`(사기·블랙기업 10신호)
-- `terms.html` · `privacy.html` · `404.html` · `robots.txt` · `sitemap.xml` · `llms.txt`
+- `visa-checklist-guide/index.html` — 외국인 고용 비자 체크리스트 정적 가이드(실행 JS 0, 2026-12-22 신설): 1단계 안전 원칙(직접 알선·브로커·취업 알선비·한국 E-9 알선 없음) · 공식 창구 6곳 · E-9 6단계·전용 보험 4종·E-7 개요 · 처음 채용 사업주 준비물 5가지 · 경험 리뷰 실제 상태 정직 표기 · 5개국어 무료 열람
+- `terms.html` · `privacy.html` · `404.html` · `robots.txt` · `sitemap.xml` · `llms.txt` · `llms-full.txt`

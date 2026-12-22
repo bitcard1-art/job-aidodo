@@ -100,6 +100,10 @@ section.block{padding:44px 0 8px}
 .btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
 .btn.block{width:100%}
 .btn:disabled{opacity:.55;cursor:not-allowed}
+.hero-guide{margin:16px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.hero-guide .btn{white-space:normal;text-align:center;line-height:1.45;font-size:13.5px;padding:11px 18px}
+.cases-guide{margin:0 0 12px}
+.cases-guide .btn{white-space:normal;text-align:left;line-height:1.45}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:980px;margin:24px auto 0}
 .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 10px;text-align:center}
 .hstat b{display:block;font-size:17px;font-weight:900;color:#fff}

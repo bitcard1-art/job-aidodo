@@ -2,6 +2,19 @@
 
 > Global AI employment & stay case hub operated by KRSYS Inc. (AIDODO). Country- and visa-level work, stay and immigration cases with checked dates and official links, a live member experience review board, and read-only search over a 116M+ company/store DB. Stage 1 only: no direct employer–job-seeker connection yet (Stage 2 opens after legal review of job-placement licensing).
 
+## 외국인 고용 비자 체크리스트 가이드 (`/visa-checklist-guide/`, 2026-12-22 신설)
+
+- **페이지**: https://job.aidodo.kr/visa-checklist-guide/ — 정적 HTML 1장(실행 JS 0개, 20~35KB), canonical https://job.aidodo.kr/visa-checklist-guide/, dateModified 2026-12-22, FAQPage JSON-LD 포함.
+- **1단계 안전 원칙**: 직접 알선·브로커·취업 알선비·한국 E-9 알선 절대 없음 — 기업–구직자 직접 연결 잠금 유지. "E-9은 정부 간 체계로 민간 브로커 개입 및 알선비 수취가 불법입니다." "본 안내는 일반 정보이며 법률 판정이 아닙니다. 개별 사안은 관할 고용센터·출입국·외국인관서·노무사·행정사에게 확인하세요." 운영 주체: 주식회사 케이알시스(KRSYS Inc.).
+- **공식 창구 한눈에 보기(브로커 없이 직접 확인)**: EPS 고용허가제 누리집 eps.go.kr(E-9 공식 포털, 16개 언어) · 고용24 work24.go.kr(내국인 구인노력·고용허가 신청) · 고용노동부 moel.go.kr(☎1350, 회차별 일정·쿼터 공고) · 하이코리아 hikorea.go.kr(☎1345, 체류 연장·E-7 사증발급인정·외국인등록) · 외국인력지원센터(☎1577-0071, 체류·노무·급여 분쟁 상담 다국어) · 찾기쉬운 생활법령정보 easylaw.go.kr(단계별 구인 절차).
+- **E-9 절차 6단계**: 구인노력 → 고용허가 신청 → 구직자 추천 → 허가서 발급 → 근로계약 → 사증발급인정서. 내국인 구인노력 일수·연도별 쿼터는 회차별 공식 공고로 반드시 재확인(페이지는 쿼터 수치를 단정하지 않음).
+- **E-9 전용 보험 4종**: 출국만기보험 · 보증보험 · 귀국비용보험 · 상해보험. **E-7 개요**: 해외 인력 사증발급인정서 신청 체계, 직종 고시·급여 기준 매년 조정 — 2026년 기준도 공식 고시 확인, 2027년 채용은 최신 공식 공고 재확인 필요.
+- **공통 필수**: 표준근로계약서(모국어 병기 권장) · 최저임금·임금명세서 교부 · 4대 보험 · 입국 후 기한(취업교육 16시간·외국인등록 90일 이내·고용변동 신고 15일 이내·기숙사 기준). **지방 소상공인·제조업체 흔한 위반 4가지**: 체류자격 외 업무 투입 · 허가 없는 사업장 간 이동 · 임금명세서 미교부 · 숙식비 과다 공제.
+- **처음 채용하는 사업주 5가지 준비물**: 사업자등록증 · 실제 맡길 업무 한 문단 · 근무지 주소 · 예정 급여 · 채용 희망일. 질문 예시 — 고용센터: "우리 사업장이 이 업무로 E-9 고용허가를 신청할 수 있는지" · 1345: "이 후보자가 이 직무·근무지에서 언제부터 합법적으로 일할 수 있는지".
+- **5개국어 사례 열람 무료 오픈**: 한국어·영어·베트남어·일본어·중국어(`?lang=ko|en|vi|ja|zh`) — 사례 열람 무료, 자동 결제 없음(수수료 0원).
+- **경험 리뷰 정직 표기(2026-12-22)**: 게시된 리뷰 0건 · 작성은 AIDODO 통합회원(Google OAuth) 로그인 후 계정 연결 · 별도 신원 검증 없음(닉네임 자유 입력) · 자동 필터(PII 6종 패턴·브로커/대행 광고·욕설/비방) 통과 시 즉시 공개(사전 사람 심사 없음) · 신고 시 관리자 확인 후 차단 가능 · 도움됐어요 IP당 1회.
+- **본문·FAQ**: https://job.aidodo.kr/visa-checklist-guide/
+
 ## Facts
 - Operator: 주식회사 케이알시스 (KRSYS Inc.), https://www.krsys.net — CEO & Chairman Youngdo Lee
 - Business registration: 214-87-82859 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · +82-2-1544-7668 · cs@krsys.net

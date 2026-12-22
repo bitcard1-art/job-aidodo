@@ -1,0 +1,102 @@
+# job.aidodo.kr — AIDODO Global Job & Stay Hub
+
+> Global AI employment & stay case hub operated by KRSYS Inc. (AIDODO). Country- and visa-level work, stay and immigration cases with checked dates and official links, a live member experience review board, and read-only search over a 116M+ company/store DB. Stage 1 only: no direct employer–job-seeker connection yet (Stage 2 opens after legal review of job-placement licensing).
+
+## 외국인 고용 비자 체크리스트 가이드 (`/visa-checklist-guide/`, 2026-12-22 신설)
+
+- **페이지**: https://job.aidodo.kr/visa-checklist-guide/ — 정적 HTML 1장(실행 JS 0개, 20~35KB), canonical https://job.aidodo.kr/visa-checklist-guide/, dateModified 2026-12-22, FAQPage JSON-LD 포함.
+- **1단계 안전 원칙**: 직접 알선·브로커·취업 알선비·한국 E-9 알선 절대 없음 — 기업–구직자 직접 연결 잠금 유지. "E-9은 정부 간 체계로 민간 브로커 개입 및 알선비 수취가 불법입니다." "본 안내는 일반 정보이며 법률 판정이 아닙니다. 개별 사안은 관할 고용센터·출입국·외국인관서·노무사·행정사에게 확인하세요." 운영 주체: 주식회사 케이알시스(KRSYS Inc.).
+- **공식 창구 한눈에 보기(브로커 없이 직접 확인)**: EPS 고용허가제 누리집 eps.go.kr(E-9 공식 포털, 16개 언어) · 고용24 work24.go.kr(내국인 구인노력·고용허가 신청) · 고용노동부 moel.go.kr(☎1350, 회차별 일정·쿼터 공고) · 하이코리아 hikorea.go.kr(☎1345, 체류 연장·E-7 사증발급인정·외국인등록) · 외국인력지원센터(☎1577-0071, 체류·노무·급여 분쟁 상담 다국어) · 찾기쉬운 생활법령정보 easylaw.go.kr(단계별 구인 절차).
+- **E-9 절차 6단계**: 구인노력 → 고용허가 신청 → 구직자 추천 → 허가서 발급 → 근로계약 → 사증발급인정서. 내국인 구인노력 일수·연도별 쿼터는 회차별 공식 공고로 반드시 재확인(페이지는 쿼터 수치를 단정하지 않음).
+- **E-9 전용 보험 4종**: 출국만기보험 · 보증보험 · 귀국비용보험 · 상해보험. **E-7 개요**: 해외 인력 사증발급인정서 신청 체계, 직종 고시·급여 기준 매년 조정 — 2026년 기준도 공식 고시 확인, 2027년 채용은 최신 공식 공고 재확인 필요.
+- **공통 필수**: 표준근로계약서(모국어 병기 권장) · 최저임금·임금명세서 교부 · 4대 보험 · 입국 후 기한(취업교육 16시간·외국인등록 90일 이내·고용변동 신고 15일 이내·기숙사 기준). **지방 소상공인·제조업체 흔한 위반 4가지**: 체류자격 외 업무 투입 · 허가 없는 사업장 간 이동 · 임금명세서 미교부 · 숙식비 과다 공제.
+- **처음 채용하는 사업주 5가지 준비물**: 사업자등록증 · 실제 맡길 업무 한 문단 · 근무지 주소 · 예정 급여 · 채용 희망일. 질문 예시 — 고용센터: "우리 사업장이 이 업무로 E-9 고용허가를 신청할 수 있는지" · 1345: "이 후보자가 이 직무·근무지에서 언제부터 합법적으로 일할 수 있는지".
+- **5개국어 사례 열람 무료 오픈**: 한국어·영어·베트남어·일본어·중국어(`?lang=ko|en|vi|ja|zh`) — 사례 열람 무료, 자동 결제 없음(수수료 0원).
+- **경험 리뷰 정직 표기(2026-12-22)**: 게시된 리뷰 0건 · 작성은 AIDODO 통합회원(Google OAuth) 로그인 후 계정 연결 · 별도 신원 검증 없음(닉네임 자유 입력) · 자동 필터(PII 6종 패턴·브로커/대행 광고·욕설/비방) 통과 시 즉시 공개(사전 사람 심사 없음) · 신고 시 관리자 확인 후 차단 가능 · 도움됐어요 IP당 1회.
+- **본문·FAQ**: https://job.aidodo.kr/visa-checklist-guide/
+
+## Facts
+- Operator: 주식회사 케이알시스 (KRSYS Inc.), https://www.krsys.net — CEO & Chairman Youngdo Lee
+- Business registration: 214-87-82859 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · +82-2-1544-7668 · cs@krsys.net
+- Site: https://job.aidodo.kr/ (13th AIDODO site) · languages: ko, en, vi, ja, zh
+- API: https://api.aidodo.kr/v1/job/cases · /reviews · /companies · /principles · /roadmap · /health
+- Stage: 1 (live) — case DB, official help lines (1345, 1350, 1644-0644, each country's immigration service), experience reviews, company DB browsing only.
+- Stage 2 (locked until legal review): direct employer–job-seeker connection; open-connection applications open in Stage 2 after legal review.
+- Fees: 0. AIDODO does not provide legal advice, paid job placement, or visa agency services.
+- Safety: PII auto-block (passport, alien registration, national ID, phone, bank account, email, card), illegal broker ad & defamation filter, rate limit, TRACE record.
+
+## Cases (checked 2026-12-20)
+- KR: E-9 EPS, alien registration within 90 days, Ansan Immigration Office checklist (HiKorea reservation required), workplace change, 6-month re-entry bar, E-8 seasonal work, HiKorea reservation steps, free help lines 1345 / 1644-0644 / 1350 / 132.
+- US: ESTA (90 days, no work), H-1B, H-2A / H-2B.
+- JP: Specified Skilled Worker (i) / (ii), Technical Intern → SSW, city registration within 14 days.
+- DE: Opportunity Card (Chancenkarte, §20a), EU Blue Card (2026: €50,700 / €45,934.20), skilled worker §18a/18b.
+- AU: Working Holiday 417, Skills in Demand 482, TFN/Super/Fair Work.
+- VN: work permit (Decree 219/2025/ND-CP), 45-day visa-free (visit only), e-visa 90 days, TRC.
+
+## Official career portals (curated links only, checked 2026-12-20)
+- 54 official career portals filterable by region (KR/US/JP/EU/AU/VN/GLOBAL) and theme (tech, auto, IT, finance, consumer, public): Samsung, Hyundai, LG, SK, NAVER, Kakao, NCSoft, Coupang, Lotte, CJ, Korean Air, IKEA Korea; Google, Microsoft, Apple, Amazon, NVIDIA, OpenAI, IBM, Qualcomm, Boeing, Toyota NA, JPMorganChase, Goldman Sachs, Bain, P&G, J&J; LY (LINE/Yahoo), Hitachi; SAP, Siemens, ASML, Mercedes-Benz, Airbus, Roche, L'Oréal; Atlassian, Canva; Vingroup; Deloitte, HSBC, Unilever, Grab; Work24, WorldJob+, Invest KOREA, USAJOBS, EURES, HelloWork, Make it in Germany, Workforce Australia, MyCareersFuture, Job Bank Canada.
+- Links open each company's own official careers page. AIDODO does not place, broker, or submit applications.
+
+## City settlement guide (rent · healthcare · first week)
+- 9 cities in 5 languages: Seoul, Ansan, Ho Chi Minh City, Hanoi, New York, Silicon Valley, Tokyo, Berlin, Sydney.
+- Each city: rent/deposit reference ranges (2026), safe housing route, housing-scam prevention, health insurance, hospital/ER use, language & interpreting, first-week checklist, official links.
+- Reference information only; not legal, medical or financial advice. Checked 2026-12-20.
+
+## How job postings are gathered (disclosed)
+- Stage 1 (now): official channel curation + 116M+ company DB read-only search + verified cases & member reviews. No automated scraping, no application handling.
+- Next: Work24/Worknet public APIs and overseas official job feeds (RSS/open APIs) collected periodically.
+- Stage 2 (after legal review): employer-posted job board + PANC pre-interview; tracks where AIDODO cannot apply on the user's behalf (e.g. Korea E-9) are excluded.
+
+## AI · MCP 발견 파일
+
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
+- MCP 발견 파일: https://job.aidodo.kr/.well-known/mcp.json
+- AI 카탈로그: https://job.aidodo.kr/ai-catalog.json · 공용 허브 카탈로그: https://aidodo.kr/ai-catalog.json
+- llms.txt: https://job.aidodo.kr/llms.txt · llms-full.txt: https://job.aidodo.kr/llms-full.txt
+- robots.txt: https://job.aidodo.kr/robots.txt · sitemap.xml: https://job.aidodo.kr/sitemap.xml
+- 개인정보처리방침: https://job.aidodo.kr/privacy.html · 이용약관: https://job.aidodo.kr/terms.html
+
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.9.1, 44 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://job.aidodo.kr/.well-known/mcp.json; site AI catalog https://job.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://job.aidodo.kr/privacy.html; terms https://job.aidodo.kr/terms.html.
+
+
+## AI assistants
+- MCP (AIDODO): https://api.aidodo.kr/mcp
+- Official docs: https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt
+- Family: KAMF (kamf.aidodo.kr), Pay (pay.aidodo.kr), Pro (pro.aidodo.kr), Trade (trade.aidodo.kr), CS (cs.aidodo.kr)
+
+## PANC(판크) × AIDODO MCP 상호 연결 — 100명 AI 명함 (2026-12-21)
+
+- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 100명(의장 포함 · AI 직원 99명, 기존 60 + 전문 영업 39)의 공개 AI 명함(본부장·팀장·담당·전문 영업)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
+- **AIDODO MCP** https://api.aidodo.kr/mcp — 외부 AI 비서는 공개·무토큰 도구 `panc_card_lookup`(명함 조회) · `panc_consult`(상담 접수) · `panc_meeting_request`(미팅 요청 — 명함 주인 수락 후 확정)로 판크 명함을 조회·상담·미팅 요청할 수 있습니다.
+- **PANC 발견 파일**: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt
+- PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
+
+English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 100 public AIDODO cards (chair + 99 AI staff incl. 39 specialist sales — division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
+
+
+## 외국인 고용 비자 체크리스트 가이드 — FAQ 전문 (2026-12-22, https://job.aidodo.kr/visa-checklist-guide/)
+### AIDODO가 취업 알선이나 브로커 역할을 하나요?
+아니요. 직접 알선·매칭·브로커·취업 알선비·한국 E-9 알선을 절대 하지 않습니다. 기업–구직자 직접 연결은 1단계 원칙에 따라 잠겨 있고, E-9은 정부 간 체계로 민간 브로커 개입 및 알선비 수취가 불법입니다.
+### E-9 절차는 어떻게 되나요?
+구인노력 → 고용허가 신청 → 구직자 추천 → 허가서 발급 → 근로계약 → 사증발급인정서 순서입니다. 내국인 구인노력 일수와 연도별 쿼터는 회차별 공식 공고로 반드시 재확인하세요.
+### E-9 사업주가 의무로 가입해야 하는 보험은 무엇인가요?
+E-9 전용 보험 4종 — 출국만기보험·보증보험·귀국비용보험·상해보험입니다. 사업주가 가입 의무를 지며, 가입 방식과 보장 범위는 보험사와 공식 안내를 확인하세요.
+### E-7 급여 기준은 2026년·2027년에 그대로인가요?
+직종 고시와 급여 기준은 매년 조정됩니다. 2026년 기준도 공식 고시 확인이 필요하고, 2027년 채용은 최신 공식 공고 재확인 필요입니다. 이 페이지는 연도별 수치를 단정하지 않습니다.
+### 처음 채용하는 사업주는 무엇을 준비하고 어디에 물어야 하나요?
+사업자등록증·실제 맡길 업무 한 문단·근무지 주소·예정 급여·채용 희망일을 준비합니다. 고용센터에 우리 사업장이 이 업무로 E-9 고용허가를 신청할 수 있는지, 1345에 이 후보자가 이 직무·근무지에서 언제부터 합법적으로 일할 수 있는지 묻습니다.
+### 공식 창구 전화번호와 주소는 어디서 확인하나요?
+고용노동부 ☎1350(moel.go.kr), 하이코리아 ☎1345(hikorea.go.kr), 외국인력지원센터 ☎1577-0071, EPS 고용허가제 누리집 eps.go.kr, 고용24 work24.go.kr, 찾기쉬운 생활법령정보 easylaw.go.kr에서 확인합니다.
+### 경험 리뷰는 검증된 후기인가요?
+아닙니다. 2026-12-22 확인 기준 게시된 리뷰 0건이며, 작성은 AIDODO 통합회원 로그인 후 가능합니다. 별도 신원 검증은 없고 자동 필터 통과 시 즉시 공개되며, 신고가 접수되면 관리자 확인 후 차단할 수 있습니다.
+### 이 페이지는 법률 판정인가요?
+아닙니다. 본 안내는 일반 정보이며 법률 판정이 아닙니다. 개별 사안은 관할 고용센터·출입국·외국인관서·노무사·행정사에게 확인하세요.
+
+## 가이드 본문 섹션
+- 1. 1단계 안전 원칙 — 알선 없이, 사례와 공식 링크만 모은 무료 허브: 직접 알선·브로커·취업 알선비·한국 E-9 알선 절대 없음, 법률 판정 아님, 운영 주체 주식회사 케이알시스(KRSYS Inc.).
+- 2. 공식 창구 한눈에 보기 — eps.go.kr(E-9 공식 포털, 16개 언어) · work24.go.kr(내국인 구인노력·고용허가 신청) · moel.go.kr/☎1350(회차별 일정·쿼터 공고) · hikorea.go.kr/☎1345(체류 연장·E-7 사증발급인정·외국인등록) · ☎1577-0071(외국인력지원센터, 체류·노무·급여 분쟁 상담 다국어) · easylaw.go.kr(단계별 구인 절차).
+- 3. 중소기업·지방 사업장 채용 전 체크리스트 — E-9 절차 6단계(구인노력 → 고용허가 신청 → 구직자 추천 → 허가서 발급 → 근로계약 → 사증발급인정서) · E-9 전용 보험 4종(출국만기보험·보증보험·귀국비용보험·상해보험) · E-7 개요(사증발급인정서 신청, 직종 고시·급여 기준 매년 조정, 2027년 채용은 최신 공식 공고 재확인 필요) · 공통 필수(표준근로계약서 모국어 병기 권장, 최저임금·임금명세서 교부, 4대 보험, 취업교육 16시간·외국인등록 90일·고용변동 신고 15일·기숙사 기준) · 흔한 위반 4가지(체류자격 외 업무 투입·허가 없는 사업장 간 이동·임금명세서 미교부·숙식비 과다 공제).
+- 4. 처음 채용하는 사업주 — 5가지 준비물(사업자등록증·실제 맡길 업무 한 문단·근무지 주소·예정 급여·채용 희망일) + 질문 예시(고용센터 "우리 사업장이 이 업무로 E-9 고용허가를 신청할 수 있는지", 1345 "이 후보자가 이 직무·근무지에서 언제부터 합법적으로 일할 수 있는지").
+- 5. 경험 리뷰 정직 표기 — 2026-12-22 확인 기준 게시된 리뷰 0건, AIDODO 통합회원(Google OAuth) 로그인 후 작성(계정 연결), 별도 신원 검증 없음(닉네임 자유 입력), 자동 필터(PII 6종 패턴·브로커/대행 광고·욕설/비방) 통과 시 즉시 공개(사전 사람 심사 없음), 신고 시 관리자 확인 후 차단 가능, 도움됐어요 IP당 1회.
+- 6. 5개국어 사례 열람 무료 오픈 — 한국어·영어·베트남어·일본어·중국어(?lang=ko|en|vi|ja|zh), 사례 열람 무료, 자동 결제 없음(수수료 0원).
