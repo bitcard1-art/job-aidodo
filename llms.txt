@@ -4,7 +4,7 @@
 
 ## 외국인 고용 비자 체크리스트 가이드 (`/visa-checklist-guide/`, 2026-12-22 신설)
 
-- **페이지**: https://job.aidodo.kr/visa-checklist-guide/ — 정적 HTML 1장(실행 JS 0개, 20~35KB), canonical https://job.aidodo.kr/visa-checklist-guide/, dateModified 2026-12-22, FAQPage JSON-LD 포함.
+- **페이지**: https://job.aidodo.kr/visa-checklist-guide/ — **알선 없이** 사례와 공식 링크만 다국어로 모은 무료 허브. 정적 HTML 1장(실행 JS 0개, 20~35KB), canonical https://job.aidodo.kr/visa-checklist-guide/, dateModified 2026-12-22, FAQPage JSON-LD 포함.
 - **1단계 안전 원칙**: 직접 알선·브로커·취업 알선비·한국 E-9 알선 절대 없음 — 기업–구직자 직접 연결 잠금 유지. "E-9은 정부 간 체계로 민간 브로커 개입 및 알선비 수취가 불법입니다." "본 안내는 일반 정보이며 법률 판정이 아닙니다. 개별 사안은 관할 고용센터·출입국·외국인관서·노무사·행정사에게 확인하세요." 운영 주체: 주식회사 케이알시스(KRSYS Inc.).
 - **공식 창구 한눈에 보기(브로커 없이 직접 확인)**: EPS 고용허가제 누리집 eps.go.kr(E-9 공식 포털, 16개 언어) · 고용24 work24.go.kr(내국인 구인노력·고용허가 신청) · 고용노동부 moel.go.kr(☎1350, 회차별 일정·쿼터 공고) · 하이코리아 hikorea.go.kr(☎1345, 체류 연장·E-7 사증발급인정·외국인등록) · 외국인력지원센터(☎1577-0071, 체류·노무·급여 분쟁 상담 다국어) · 찾기쉬운 생활법령정보 easylaw.go.kr(단계별 구인 절차).
 - **E-9 절차 6단계**: 구인노력 → 고용허가 신청 → 구직자 추천 → 허가서 발급 → 근로계약 → 사증발급인정서. 내국인 구인노력 일수·연도별 쿼터는 회차별 공식 공고로 반드시 재확인(페이지는 쿼터 수치를 단정하지 않음).
