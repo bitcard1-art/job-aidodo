@@ -19,6 +19,9 @@
     caseMeta: null,
     caseFilters: { country: "", situation: "", q: "" },
     expanded: {},
+    caseLimit: 6,
+    careerLimit: 8,
+    helpLimit: 6,
     reviews: [],
     reviewTotal: 0,
     reviewsLoaded: false,
@@ -285,6 +288,7 @@
     if (f.q) qs.set("q", f.q);
     var wantLang = state.lang;
     var key = caseCacheKey();
+    if (state.casesKey && state.casesKey !== key) state.caseLimit = 6;
     var listEl = $("caseList");
     if (state.casesCache[key]) applyCasesPayload(state.casesCache[key]);
     else if (listEl && (!state.cases.length || !state.casesKey || state.casesKey.split("|")[0] !== wantLang)) listEl.innerHTML = '<p class="case-empty">' + esc(t("casesLoading")) + '</p>';
@@ -340,11 +344,13 @@
     if (!state.cases.length) {
       listEl.innerHTML = "";
       if (empty) empty.classList.remove("hidden");
+      var more0 = $("caseMore"); if (more0) more0.classList.add("hidden");
       return;
     }
     if (empty) empty.classList.add("hidden");
+    var visibleCases = state.cases.slice(0, state.caseLimit || 6);
     var html = "";
-    state.cases.forEach(function (c) {
+    visibleCases.forEach(function (c) {
       var cn = countryName(c.country);
       var open = Boolean(state.expanded[c.id]);
       html += '<article class="case-card' + (open ? " open" : "") + '" data-id="' + esc(c.id) + '">';
@@ -376,6 +382,15 @@
       html += '</div></div></article>';
     });
     listEl.innerHTML = html;
+    var moreBox = $("caseMore"), moreBtn = $("caseMoreBtn");
+    if (moreBox && moreBtn) {
+      if (state.cases.length > visibleCases.length) {
+        moreBox.classList.remove("hidden");
+        moreBtn.textContent = t("moreCasesTpl", { shown: visibleCases.length, total: state.cases.length });
+      } else {
+        moreBox.classList.add("hidden");
+      }
+    }
     listEl.querySelectorAll("[data-toggle]").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = this.getAttribute("data-toggle");
@@ -698,7 +713,7 @@
       });
       rBox.innerHTML = rh;
       rBox.querySelectorAll(".fchip").forEach(function (b) {
-        b.addEventListener("click", function () { state.careerRegion = this.getAttribute("data-career-region") || ""; renderCareers(); });
+        b.addEventListener("click", function () { state.careerRegion = this.getAttribute("data-career-region") || ""; state.careerLimit = 8; renderCareers(); });
       });
     }
     if (tBox) {
@@ -709,7 +724,7 @@
       });
       tBox.innerHTML = th;
       tBox.querySelectorAll(".fchip").forEach(function (b) {
-        b.addEventListener("click", function () { state.careerTheme = this.getAttribute("data-career-theme") || ""; renderCareers(); });
+        b.addEventListener("click", function () { state.careerTheme = this.getAttribute("data-career-theme") || ""; state.careerLimit = 8; renderCareers(); });
       });
     }
     if (!listEl) return;
@@ -717,9 +732,10 @@
       return (!state.careerRegion || c.region === state.careerRegion) && (!state.careerTheme || c.theme === state.careerTheme);
     });
     if (cnt) cnt.textContent = t("careerCountTpl", { n: list.length });
-    if (!list.length) { listEl.innerHTML = ""; if (empty) empty.classList.remove("hidden"); return; }
+    if (!list.length) { listEl.innerHTML = ""; if (empty) empty.classList.remove("hidden"); var crm0 = $("careerMore"); if (crm0) crm0.classList.add("hidden"); return; }
     if (empty) empty.classList.add("hidden");
-    listEl.innerHTML = list.map(function (c) {
+    var visibleCareers = list.slice(0, state.careerLimit || 8);
+    listEl.innerHTML = visibleCareers.map(function (c) {
       var loc = careerLoc(c);
       return '<a class="channel-card career-card" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-career="' + esc(c.key) + '" data-region="' + esc(c.region) + '" data-theme="' + esc(c.theme) + '">' +
         '<div class="channel-top"><span class="pill gray">' + esc(regionLabel(c.region)) + '</span><span class="pill gold">' + esc(themeLabel(c.theme)) + '</span></div>' +
@@ -727,6 +743,15 @@
         '<span class="channel-desc">' + esc(loc.desc) + '</span>' +
         '<span class="channel-url">' + esc(careerHost(c)) + ' ↗</span></a>';
     }).join("");
+    var crm = $("careerMore"), crmB = $("careerMoreBtn");
+    if (crm && crmB) {
+      if (list.length > visibleCareers.length) {
+        crm.classList.remove("hidden");
+        crmB.textContent = t("moreCareersTpl", { shown: visibleCareers.length, total: list.length });
+      } else {
+        crm.classList.add("hidden");
+      }
+    }
   }
 
   /* ── 🏙️ 도시별 방값 · 의료 · 초기 정착 가이드 ─────────── */
@@ -841,7 +866,7 @@
       });
       cBox.innerHTML = ch;
       cBox.querySelectorAll(".fchip").forEach(function (b) {
-        b.addEventListener("click", function () { state.helpCountry = this.getAttribute("data-help-country") || ""; renderHelp(); });
+        b.addEventListener("click", function () { state.helpCountry = this.getAttribute("data-help-country") || ""; state.helpLimit = 6; renderHelp(); });
       });
     }
     var sBox = $("helpSitChips");
@@ -852,7 +877,7 @@
       });
       sBox.innerHTML = sh;
       sBox.querySelectorAll(".fchip").forEach(function (b) {
-        b.addEventListener("click", function () { state.helpSit = this.getAttribute("data-help-sit") || ""; renderHelp(); });
+        b.addEventListener("click", function () { state.helpSit = this.getAttribute("data-help-sit") || ""; state.helpLimit = 6; renderHelp(); });
       });
     }
     var cards = [];
@@ -866,9 +891,10 @@
     });
     var cnt = $("helpCount"); if (cnt) cnt.textContent = t("helpCountTpl", { n: cards.length });
     var empty = $("helpEmpty");
-    if (!cards.length) { box.innerHTML = ""; if (empty) empty.classList.remove("hidden"); return; }
+    if (!cards.length) { box.innerHTML = ""; if (empty) empty.classList.remove("hidden"); var hm0 = $("helpMore"); if (hm0) hm0.classList.add("hidden"); return; }
     if (empty) empty.classList.add("hidden");
-    box.innerHTML = cards.map(function (item) {
+    var visibleCards = cards.slice(0, state.helpLimit || 6);
+    box.innerHTML = visibleCards.map(function (item) {
       var c = item.country, card = item.card, ag = (c.agencies || {})[card.a] || {};
       var phones = ag.phones || [];
       var phoneHtml = phones.length
@@ -892,6 +918,15 @@
         (url ? '<div class="help-foot"><a class="btn sm" href="' + esc(url) + '" target="_blank" rel="noopener">↗ ' + esc(t("helpOfficial")) + '<span class="help-host">' + esc(ag.site || "") + '</span></a></div>' : '') +
       '</article>';
     }).join("");
+    var hm = $("helpMore"), hmB = $("helpMoreBtn");
+    if (hm && hmB) {
+      if (cards.length > visibleCards.length) {
+        hm.classList.remove("hidden");
+        hmB.textContent = t("moreHelpTpl", { shown: visibleCards.length, total: cards.length });
+      } else {
+        hm.classList.add("hidden");
+      }
+    }
   }
 
   /* ── 🗓️ 비자·정착 D-day 체크리스트 ─────────────────────── */
@@ -1113,8 +1148,46 @@
     });
   }
 
+  /* ── 접힘(details) 안 앵커로 이동하면 먼저 펼치고 스크롤 ── */
+  function openHashTarget(hash, scroll) {
+    var id = String(hash || location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.closest ? el.closest("details") : null;
+    if (d && !d.open) d.open = true;
+    if (scroll) {
+      var go = function () { try { el.scrollIntoView(); } catch (e) {} };
+      setTimeout(go, 20);
+      setTimeout(go, 650);
+    }
+  }
+  function bindHashDetails() {
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.length < 2) return;
+      var el = document.getElementById(href.slice(1));
+      if (!el) return;
+      var d = el.closest ? el.closest("details") : null;
+      if (d && !d.open) {
+        d.open = true;
+        setTimeout(function () { try { el.scrollIntoView(); } catch (err) {} }, 30);
+        setTimeout(function () { try { el.scrollIntoView(); } catch (err) {} }, 650);
+      }
+    });
+    window.addEventListener("hashchange", function () { openHashTarget(location.hash, true); });
+    if (location.hash) setTimeout(function () { openHashTarget(location.hash, true); }, 60);
+  }
+
   /* ── init ───────────────────────────────────────────── */
   function bind() {
+    bindHashDetails();
+    var cmb = $("caseMoreBtn"); if (cmb) cmb.addEventListener("click", function () { state.caseLimit = (state.caseLimit || 6) + 6; renderCases(); });
+    var crb = $("careerMoreBtn"); if (crb) crb.addEventListener("click", function () { state.careerLimit = (state.careerLimit || 8) + 8; renderCareers(); });
+    var hmb = $("helpMoreBtn"); if (hmb) hmb.addEventListener("click", function () { state.helpLimit = (state.helpLimit || 6) + 6; renderHelp(); });
     var ro = $("railOpen"); if (ro) ro.addEventListener("click", function () { var r = $("jobRail"); if (r && r.classList.contains("open")) closeRail(); else openRail(); });
     document.querySelectorAll("[data-rail-close]").forEach(function (el) { el.addEventListener("click", closeRail); });
     var sel = $("langSelect"); if (sel) sel.addEventListener("change", function () { applyLang(this.value, { push: true }); });
@@ -1304,6 +1377,7 @@
     window.addEventListener("pageshow", function (ev) { if (ev.persisted) resyncOnRestore(); });
     loadSession().then(renderMember);
     await Promise.all([loadCases(), loadRoadmap(), loadReviews()]);
+    if (location.hash) openHashTarget(location.hash, true);
     prefetchLangs();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

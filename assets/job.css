@@ -462,3 +462,103 @@ html{scroll-padding-top:76px}
 .team-grid--sales{grid-template-columns:repeat(5,minmax(0,1fr));}
 @media(max-width:1100px){.team-grid--sales{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:760px){.team-grid--sales{grid-template-columns:1fr;}}
+
+/* ── 2026-12-24 · UI 단순화·하단 캄프식 ─────────────────────────── */
+/* 핵심 동선 바로가기 (hero 아래 1줄 · 모바일은 가로 스크롤) */
+.journey{background:#fff;border-bottom:1px solid var(--line)}
+.journey-in{display:flex;align-items:center;gap:8px;padding:10px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.journey-in::-webkit-scrollbar{display:none}
+.journey-label{flex:0 0 auto;font-size:11.5px;font-weight:850;letter-spacing:.06em;color:var(--muted);padding-right:4px;white-space:nowrap}
+.jchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7f9fd;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;text-decoration:none;line-height:1.2}
+.jchip:hover{border-color:var(--gold);text-decoration:none}
+@media(min-width:1121px){
+  .journey-in{justify-content:center;flex-wrap:wrap;overflow:visible}
+}
+/* 더 보기 버튼 (사례·채용관·호소처 목록 접기) */
+.list-more{display:flex;justify-content:center;margin:14px 0 4px}
+.list-more .btn{white-space:normal;text-align:center}
+/* hero 모바일 압축 — 첫 화면에 핵심 동선이 들어오게 */
+@media(max-width:760px){
+  .hero{padding:22px 0 20px}
+  .hero h1{margin:10px 0 8px}
+  .hero .sub{font-size:13.5px;margin-bottom:14px}
+  .hero-guide{margin-top:12px}
+  .search-box{padding:8px}
+  .quick-chips{padding-top:8px;gap:5px}
+  .chip{padding:4px 8px;font-size:11.5px}
+  .hero-stats{margin-top:14px;gap:6px}
+  .hstat{padding:8px 5px;border-radius:11px}
+  .hstat b{font-size:15px}
+  .hstat span{font-size:10px}
+  .journey-in{padding:9px 14px;gap:6px}
+  .jchip{padding:6px 10px;font-size:12px}
+}
+/* 하단 캄프식 푸터 — 필수 링크 1줄 → 접힘 2단 → 법정 사업자 고지 2줄 */
+footer.job-foot{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:26px 0 104px;color:var(--muted);font-size:12.5px}
+@media(max-width:768px){footer.job-foot{padding-bottom:96px}}
+footer.job-foot .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+footer.job-foot .foot-brand{font-weight:850;font-size:14px;letter-spacing:.1em;color:var(--ink);display:block}
+footer.job-foot .foot-brand span{color:var(--muted);font-weight:700;letter-spacing:.04em;margin-left:4px;font-size:12.5px}
+footer.job-foot .foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0}
+footer.job-foot .foot-links .foot-link{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;min-width:0}
+footer.job-foot .foot-links .foot-link:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.foot-fold{border-top:1px solid var(--line)}
+.foot-top + .foot-fold{border-top:0}
+.foot-fold + .foot-fold{border-top:1px solid var(--line)}
+.foot-fold > summary{display:flex;align-items:center;gap:8px;padding:13px 0;list-style:none;cursor:pointer;font-size:12.8px;font-weight:750;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;user-select:none}
+.foot-fold > summary::-webkit-details-marker{display:none}
+.foot-fold > summary::before{content:"\25B8";display:inline-block;font-size:11px;line-height:1;color:var(--gold);transition:transform .16s ease}
+.foot-fold[open] > summary::before{transform:rotate(90deg)}
+.foot-fold > summary:hover{color:var(--gold)}
+.foot-fold > summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px}
+.foot-fold-body{padding:2px 0 16px;min-width:0}
+.foot-dev{margin:4px 0 12px;font-size:11.5px;line-height:1.85;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.foot-dev a{color:var(--slate, var(--muted));text-decoration:none;border-bottom:1px solid rgba(90,104,132,.4)}
+.foot-dev a:hover{color:var(--gold)}
+/* 접힘 안 이동 컨텐츠 — 흰 종이 위에 원래 모양대로 렌더(텍스트 삭제 0) */
+.dev-paper{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:2px 18px 12px;margin:8px 0 10px;overflow:hidden}
+.dev-paper .container{padding:0;max-width:none}
+.dev-paper .dev-lead{margin:12px 0 0;font-size:13px;line-height:1.72;color:#33415e;word-break:keep-all;overflow-wrap:anywhere}
+.dev-paper .dev-note{margin:8px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.dev-paper section.block{padding:20px 0 8px;border-top:1px solid var(--line);margin-top:16px}
+.dev-paper .sec-head h2{font-size:20px}
+.dev-paper .sec-head p{font-size:12.5px}
+.dev-paper .kicker{font-size:11px}
+.dev-paper .process-wrap{margin-top:12px}
+.dev-paper .collect-box{margin-top:16px}
+.dev-paper .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.dev-paper .grid5{grid-template-columns:1fr}}
+/* 패밀리 사이트 카드 (기본 접힘 안) */
+.fam-sites .eco-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0 10px}
+.fam-sites .eco-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:0}
+.fam-sites .eco-lead{font-size:11.5px;color:var(--muted);margin:0}
+.fam-sites .eco-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
+.fam-sites .eco-card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;text-decoration:none;color:inherit}
+.fam-sites .eco-card:hover,.fam-sites .eco-card:focus-visible{border-color:var(--gold);background:#f7f9fd;outline:none}
+.fam-sites .eco-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.8px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.fam-sites .eco-role{font-size:11.2px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.fam-sites .eco-dom{font-size:10.6px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.fam-sites .eco-tag{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#fff;background:var(--gold);border-radius:999px;padding:1px 6px}
+.fam-sites .eco-card.is-current{border-color:#e7d6bc;background:#fbf5ea}
+/* 법정 사업자 고지 — 2줄 + © */
+footer.job-foot .foot-legal{margin:0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:flex-start;font-size:11px;line-height:1.65;color:var(--muted)}
+footer.job-foot .foot-legal .biz{flex:1 1 760px;min-width:0;font-size:11px;line-height:1.65;color:var(--muted)}
+footer.job-foot .foot-legal .biz p{margin:0 0 2px;max-width:none;font-size:11px;line-height:1.65;color:var(--muted)}
+footer.job-foot .foot-legal .biz .sep{opacity:.5;margin:0 3px;color:inherit}
+footer.job-foot .foot-legal .biz a{color:var(--muted);text-decoration:none}
+footer.job-foot .foot-legal .biz a:hover{color:var(--gold);text-decoration:underline}
+footer.job-foot .foot-legal .foot-copy{margin:0;font-size:11px;color:var(--muted);white-space:nowrap}
+@media (max-width:760px){
+  .foot-fold > summary{padding:12px 0}
+  .dev-paper{padding:2px 12px 12px}
+  .fam-sites .eco-grid{grid-template-columns:1fr 1fr}
+  footer.job-foot .foot-legal .biz{flex-basis:100%;font-size:10.5px}
+  footer.job-foot .foot-legal .biz p{font-size:10.5px}
+  footer.job-foot .foot-legal .foot-copy{white-space:normal;font-size:10.5px}
+}
+@media (max-width:480px){ .fam-sites .eco-grid{grid-template-columns:1fr} }
+
+.fam-quick{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.8;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.fam-quick b{display:inline-block;min-width:52px;margin-right:6px;font-size:10.6px;font-weight:850;letter-spacing:.06em;color:var(--muted)}
+.fam-quick a{color:var(--slate, var(--muted));text-decoration:none;margin-right:2px}
+.fam-quick a:hover{color:var(--gold);text-decoration:underline}
